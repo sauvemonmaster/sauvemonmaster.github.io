@@ -101,7 +101,9 @@ header{background:var(--band);color:#fff;position:sticky;top:0;z-index:20}
 .part{margin-top:18px;border-radius:20px;padding:6px 8px 8px;background:light-dark(#f4f4f6b3,#1c1c20b3);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border:1px solid light-dark(#ffffffcc,#ffffff12)}
 .part>h3{font-size:15px;font-weight:700;color:var(--mute);padding:10px 10px 6px;font-family:Inter}
 .chrow{display:grid;grid-template-columns:34px minmax(0,1fr) auto;gap:12px;align-items:center;padding:10px 12px;border-radius:14px;text-decoration:none;font-size:15px;line-height:1.3;background:light-dark(#ffffffa6,#ffffff0d);border:1px solid light-dark(#ffffffcc,#ffffff14);box-shadow:0 1px 3px #0000000d;transition:transform .12s}
-.chrow+.chrow{margin-top:6px}.chrow:hover{transform:translateY(-1px);background:light-dark(#ffffffe6,#ffffff17)}.chrow .n{display:grid;place-items:center;width:34px;height:34px;border-radius:50%;background:var(--red);color:#fff;font-family:Barlow;font-weight:800;font-size:16px}.chrow .r{display:flex;align-items:center;gap:6px;white-space:nowrap}.chrow .r::after{content:'›';font-size:22px;line-height:1;color:var(--mute)}.chrow .tag{font-size:12px;padding:1px 8px}.chrow .bar{height:4px;margin-top:6px;max-width:220px}
+.chrow+.chrow{margin-top:6px}.chrow:hover{transform:translateY(-1px);background:light-dark(#ffffffe6,#ffffff17)}.chrow .n{display:grid;place-items:center;width:34px;height:34px;border-radius:50%;background:var(--red);color:#fff;font-family:Barlow;font-weight:800;font-size:16px}.chrow .r{display:flex;align-items:center;gap:6px;white-space:nowrap}.chrow .r::after{content:'›';font-size:22px;line-height:1;color:var(--mute)}.chrow .tag{font-size:12px;padding:1px 8px}.okc{color:var(--ok)}.koc{color:var(--red)}
+.use{display:block;margin-top:8px;padding-top:6px;border-top:1px dashed var(--line);font-size:14px;color:var(--mute)}.use b{color:var(--red)}
+.chrow .kw{display:block;margin-top:2px;font-size:12px;font-weight:500;color:var(--red);opacity:.6;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.chrow.guide .kw{color:#fff}.chrow .bar{height:4px;margin-top:6px;max-width:220px}
 .chrow.off{opacity:.55}
 .sec{margin:26px 0 8px}
 .not{border:1px solid var(--line);border-radius:14px;padding:16px 18px;margin-bottom:12px}
@@ -162,6 +164,10 @@ input[type=number],input[type=date],select{min-height:44px;border:1px solid var(
 .steps b{display:block}.steps li span:not(.si){font-size:14px;color:var(--mute);line-height:1.4}
 .htips{margin-top:4px;font-size:14px}.htips p{margin:6px 0}.hend{margin:12px 0 0;padding:12px 14px;border-radius:14px;border:1px solid var(--line);background:light-dark(#f5f5f7,#ffffff0a);font-size:14px}
 .hometop{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:12px}.help.pill{border:1px solid var(--line);background:light-dark(#ffffffcc,#ffffff12);border-radius:99px;padding:7px 14px;font:500 14px Inter;color:var(--ink);cursor:pointer}.help.pill:hover{border-color:var(--red);color:var(--red)}
+.uh{display:flex;align-items:flex-start;justify-content:space-between;gap:12px}.uh h1{margin-bottom:0}.qbtn{flex:none;margin-top:8px;width:34px;height:34px;border-radius:50%;border:1px solid var(--line);background:light-dark(#ffffffb3,#ffffff10);color:var(--mute);display:grid;place-items:center;cursor:pointer}.qbtn:hover{color:var(--red);border-color:var(--red)}
+.srch[hidden]{display:none}.srch{display:flex;align-items:center;gap:8px;margin:10px 0 6px;padding:0 12px;border-radius:12px;border:1px solid var(--line);background:light-dark(#ffffffcc,#ffffff0d)}.srch:focus-within{border-color:var(--red);box-shadow:0 0 0 3px var(--redbg)}.srch svg{color:var(--mute);flex:none}.srch input{flex:1;min-width:0;border:0;background:transparent;height:38px;font-size:16px;outline:none;color:var(--ink)}
+.qsr{display:grid;gap:4px;margin-bottom:10px}.qhit{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:8px;align-items:center;padding:6px 10px;font-size:14px;border-radius:10px;background:light-dark(#ffffffd9,#ffffff0d);border:1px solid var(--line);text-decoration:none}.qhit:hover{border-color:var(--red)}.qhit b{display:block}.qhit .tag{font-size:11px;padding:1px 7px}.qhit .small{font-size:12px;display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.qhit .go{color:var(--mute);font-size:20px}
+.not.hit{outline:3px solid var(--red);outline-offset:3px;transition:outline-color .6s}
 .btn.ghost{background:light-dark(#ffffffb3,#ffffff12);color:var(--ink);border:1px solid var(--line)}
 .agsum{display:flex;flex-wrap:wrap;gap:8px 20px;align-items:center;padding:14px 18px;margin:14px 0 12px}.agsum>div b{font-family:Barlow;font-size:28px;margin-right:8px}.agsum p{margin:0;flex:1 1 260px}.agsum .ok{color:var(--ok)}
 .set h4{margin:12px 0 6px;font-size:15px}.pre{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin-bottom:8px}
@@ -216,10 +222,13 @@ const loaded={};
 const norm=d=>{if(!d||d._n)return d;d._n=1;
   d.notions=(d.notions||[]).map(n=>Array.isArray(n)?{t:n[0],x:n[1],s:n[2]}:n);
   const id=Object.keys(SMM.chap).find(k=>SMM.chap[k]===d)||'';const tr=(SMM.trAng||{})[id];if(tr)d.notions.forEach((n,i)=>{if(tr[i])n.tr=tr[i]});
+  {const F=(SMM.fix||{})[id]||{},Us=(SMM.use||{})[id]||{};d.notions.forEach(n=>{const f=F[n.t];if(f){n.x=f[0].replace(/<br><b>À l'examen<\/b>[^<]*$/,'');if(f[1])n.s=f[1]}})}
+  for(const x of ((SMM.notionsPlus||{})[id]||[])){if(d.notions.some(n=>n.t===x[0]))continue;const o={t:x[0],x:x[1],s:x[2]};if(x[3])o.tr=x[3];d.notions.push(o)}
   d.fiche=(d.fiche||[]).map(f=>Array.isArray(f)?{h:f[0],b:f[1]}:f);
   d.flash=d.flash||[];d.pieges=d.pieges||[];
   d.qcm=(d.qcm||[]).map(q=>Array.isArray(q)?{q:q[0],o:q[1],a:q[2],e:q[3]}:q);
-  d.exos=(d.exos||[]).map(x=>Array.isArray(x)?{n:x[0],t:x[1],e:x[2],c:x[3]}:x);
+  {const Us=(SMM.use||{})[Object.keys(SMM.chap).find(k=>SMM.chap[k]===d)||'']||{};d.notions.forEach(n=>{if(Us[n.t]&&!n.u){n.u=1;n.x+=`<span class="use"><b>Sert à</b> : ${Us[n.t]}</span>`}})}
+  d.exos=(d.exos||[]).concat(((SMM.exosPlus||{})[(Object.keys(SMM.chap).find(k=>SMM.chap[k]===d)||'')]||[]).filter(x=>!(d.exos||[]).some(e=>(Array.isArray(e)?e[1]:e.t)===x[1]))).map(x=>Array.isArray(x)?{n:x[0],t:x[1],e:x[2],c:x[3]}:x);
   d.mini=(d.mini||[]).map(g=>Array.isArray(g)?{g:g[0],items:g[1].map(i=>Array.isArray(i)?{n:i[0],q:i[1],r:i[2]}:i)}:g);
   {const all=d.mini.flatMap(g=>g.items).concat(((SMM.miniPlus||{})[id]||[]).map(i=>({n:i[0],q:i[1],r:i[2]})));
    const by=d.notions.map((n,i)=>({g:n.t,ni:i,items:all.filter(x=>x.n===n.t)})).filter(g=>g.items.length);
@@ -269,13 +278,27 @@ async function vUE(u){
   const rows=[];
   for(const p of u.parties){rows.push(`<div class="part"><h3>${esc(p.nom)}</h3>`);
     for(const c of p.chapitres){const d=await loadCh(c.id);const ok=!!d;
-      rows.push(`<a class="chrow ${ok?'':'off'}" href="#${c.id}"><span class="n">${c.num}</span><span><b>${esc(c.titre)}</b>${c.dossier?` <span class="tag dos">${esc(c.dossier)}</span>`:''}${ok&&prog(c.id,d)>0?`<div class="bar"><span style="width:${Math.round(prog(c.id,d)*100)}%"></span></div>`:''}</span><span class="r">${ok?`<span class="tag ${prog(c.id,d)===1?'g':''}">${Math.round(prog(c.id,d)*100)} %</span>`:'<span class="tag">en préparation</span>'}</span></a>`)}if(u.id==='anglais'&&p===u.parties[0])rows.push(`<a class="chrow guide" href="#reussir-anglais"><span class="n"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m12 2 3 6.5 7 .8-5.2 4.8 1.4 7L12 17.6 5.8 21l1.4-7L2 9.3l7-.8z"/></svg></span><span><b>Réussir l'épreuve : méthode, phrases types, vocabulaire</b></span><span class="r"><span class="tag">Guide</span></span></a>`);rows.push('</div>')}
+      rows.push(`<a class="chrow ${ok?'':'off'}" href="#${c.id}"><span class="n">${c.num}</span><span><b>${esc(c.titre)}</b>${c.dossier?` <span class="tag dos">${esc(c.dossier)}</span>`:''}${ok?`<span class="kw">${((SMM.kw||{})[c.id]||d.notions.slice(0,5).map(n=>String(n.t).replace(/<[^>]+>/g,''))).map(esc).join(' · ')}</span>`:''}${ok&&prog(c.id,d)>0?`<div class="bar"><span style="width:${Math.round(prog(c.id,d)*100)}%"></span></div>`:''}</span><span class="r">${ok?`<span class="tag ${prog(c.id,d)===1?'g':''}">${Math.round(prog(c.id,d)*100)} %</span>`:'<span class="tag">en préparation</span>'}</span></a>`)}if(u.id==='anglais'&&p===u.parties[0])rows.push(`<a class="chrow guide" href="#reussir-anglais"><span class="n"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m12 2 3 6.5 7 .8-5.2 4.8 1.4 7L12 17.6 5.8 21l1.4-7L2 9.3l7-.8z"/></svg></span><span><b>Réussir l'épreuve : méthode, phrases types, vocabulaire</b></span><span class="r"><span class="tag">Guide</span></span></a>`);rows.push('</div>')}
   const nx=SMM.dates.filter(e=>e.ue===u.id);
   app.innerHTML=`<div class="crumb"><a href="#accueil">Accueil</a> › ${esc(u.court)}</div>
-  <h1>${esc(u.nom)}</h1><p class="mute">${u.code} · ${nx.map(e=>esc(e.type)+' '+fd(e.date)).join(' · ')}</p>
+  <div class="uh"><h1>${esc(u.nom)}</h1><button class="qbtn" id="qbtn" aria-label="Rechercher une notion" title="Rechercher une notion"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg></button></div><p class="mute">${u.code} · ${nx.map(e=>esc(e.type)+' '+fd(e.date)).join(' · ')}</p>
+  <div class="srch" role="search" hidden><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg><input id="qs" type="search" autocomplete="off" placeholder="Un mot, une formule, un auteur…" aria-label="Rechercher une notion en ${esc(u.court)}"></div><div id="qsr" class="qsr" aria-live="polite"></div>
   <div class="panel" style="margin-top:18px"><h3>Ce qu'on attend de toi à l'examen</h3><p class="small mute" style="margin:6px 0">${esc(u.examen.format)}</p><ul style="margin:8px 0 0;padding-left:20px">${u.examen.attendus.map(a=>`<li>${esc(a)}</li>`).join('')}</ul>
   <div class="acts"><a class="btn s" href="#annales">Voir les annales</a>${allCh(u).some(c=>SMM.dispo.includes(c.id))?`<a class="btn s" href="#${u.id}-test">QCU blanc · conditions d'examen</a>`:''}</div></div>
   ${rows.join('')}`;
+  {const ix=[];const nz=x=>String(x||'').replace(/<[^>]+>/g,' ').normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase();
+   const cl=x=>String(x||'').replace(/<[^>]+>/g,' ').replace(/\s+/g,' ');
+   for(const p of u.parties)for(const c of p.chapitres){const d=await loadCh(c.id);if(!d)continue;
+     d.notions.forEach((n,k)=>ix.push({ty:'Notion',tab:'notions',id:c.id,num:c.num,ch:c.titre,i:k,t:n.t,T:nz(n.t),X:nz(n.x+' '+(n.s||'')+' '+(n.tr||'')),x:cl(n.x+' '+(n.s||''))}));
+     (d.fiche||[]).forEach(f=>ix.push({ty:'Fiche',tab:'fiche',id:c.id,num:c.num,ch:c.titre,t:f.h,T:nz(f.h),X:nz(f.b),x:cl(f.b),w:-1}));}
+   const q=$('#qs'),r=$('#qsr');
+   const run=()=>{const v=nz(q.value).trim();if(v.length<2){r.innerHTML='';return}const w=v.split(/\s+/);
+     const hits=ix.map(o=>{let sc=(o.w||0);for(const x of w){if(o.T.includes(x))sc+=4;else if(o.X.includes(x))sc+=2;else return null}if(o.T.startsWith(w[0]))sc+=2;return [sc,o]}).filter(Boolean).sort((a,b)=>b[0]-a[0]).slice(0,15);
+     r.innerHTML=hits.length?hits.map(([,o])=>{const p=Math.max(0,o.x.normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().indexOf(w[0]));const st=Math.max(0,p-35);const sn=esc(o.x.slice(st,st+130));return `<a class="qhit" href="#${o.id}-${o.tab}" ${o.i!=null?`data-ni="${o.i}"`:''}><span class="tag">Ch. ${o.num}</span><span><b>${esc(o.t)}</b><span class="small mute">${o.ty} · ${st?'…':''}${sn}…</span></span><span class="go">›</span></a>`}).join(''):`<p class="small mute" style="margin:8px 4px">Aucune notion trouvée pour « ${esc(q.value)} ».</p>`;
+     math(r)};
+   const sb=$('.srch');$('#qbtn').onclick=()=>{sb.hidden=!sb.hidden;if(!sb.hidden)q.focus();else{q.value='';r.innerHTML=''}};
+   q.oninput=run;q.onkeydown=e=>{if(e.key==='Enter'){const a=r.querySelector('.qhit');if(a)a.click()}};
+   r.onclick=e=>{const a=e.target.closest('.qhit');if(a&&a.dataset.ni!=null){window.__ni=+a.dataset.ni;nFilter='toutes'}};}
 }
 /* ----- chapitre ----- */
 const BULB='<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M9 18h6M10 22h4M12 2a7 7 0 0 0-4 12.7c.6.5 1 1.3 1 2.3h6c0-1 .4-1.8 1-2.3A7 7 0 0 0 12 2z"/></svg>';
@@ -306,10 +329,11 @@ function tNotions(el,id,d){
     const acqN=d.notions.filter((_,i)=>S.acq[id+':'+i]).length;
     el.innerHTML=`<div class="fs">${['toutes','à revoir','acquises'].map(f=>`<button class="btn s ${f===nFilter?'p':''}" data-f="${f}">${f[0].toUpperCase()+f.slice(1)}</button>`).join('')}<span class="sp"></span><span class="tag ${acqN===d.notions.length?'g':''}" style="align-self:center">${acqN} / ${d.notions.length} acquises</span></div>
     ${d.notions.map((n,i)=>{const k=id+':'+i,a=!!S.acq[k];if(nFilter==='à revoir'&&a||nFilter==='acquises'&&!a)return'';
-      return `<div class="not ${a?'acq':''}"><div class="h"><h3>${n.t}</h3><span class="num">Notion ${i+1}</span></div>
+      return `<div class="not ${a?'acq':''}" id="n${i}"><div class="h"><h3>${n.t}</h3><span class="num">Notion ${i+1}</span></div>
       ${S.deb?`<div class="simple"><b class="k">En simple :</b> ${n.s}</div><details style="margin-top:8px"><summary class="small mute">Version du cours</summary><p>${n.x}</p></details>`:`<p style="margin:8px 0 0">${n.x}</p><div class="simple" hidden data-s="${i}"><b class="k">En simple :</b> ${n.s}</div>`}
       ${n.tr?`<div class="trx" hidden data-trx="${i}"><b class="k">En français :</b> ${n.tr}</div>`:''}<div class="acts">${S.deb?'':`<button class="btn s sim" data-t="${i}">${BULB}Explique-moi simplement</button>`}${n.tr?`<button class="btn s trb" data-tr="${i}">${TRSVG}Traduire</button>`:''}<button class="btn s acq push${a?' on':''}" data-a="${i}" aria-pressed="${a}"><span class="ck">${a?'✓':''}</span>Acquise</button></div></div>`}).join('')}`;
     math(el);
+    if(window.__ni!=null){const t=el.querySelector('#n'+window.__ni);window.__ni=null;if(t){setTimeout(()=>{t.scrollIntoView({behavior:'smooth',block:'center'});t.classList.add('hit');setTimeout(()=>t.classList.remove('hit'),2200)},80)}}
   };
   el.onclick=async e=>{const b=e.target.closest('button');if(!b)return;
     if(b.dataset.f){nFilter=b.dataset.f;draw();return}
@@ -352,7 +376,7 @@ function runQcm(el,pool,key){
     if(b.dataset.n){qs=pool.slice().sort(()=>Math.random()-.5).slice(0,+b.dataset.n);i=0;score=0;answered=false;draw();return}
     if(b.dataset.o!==undefined&&!answered){answered=true;const x=qs[i],j=+b.dataset.o;if(j===x.a)score++;
       el.querySelectorAll('.opt').forEach((o,k)=>{o.disabled=true;if(k===x.a)o.classList.add('good');else if(k===j)o.classList.add('bad')});
-      const ex=$('#ex');ex.innerHTML=`<div class="panel" style="margin-top:10px"><b>${j===x.a?'Bien vu.':'Pas tout à fait.'}</b> ${x.e}</div><div class="acts"><button class="btn p" data-next="1">${i<qs.length-1?'Question suivante':'Voir mon score'}</button></div>`;math(ex);return}
+      const ex=$('#ex');ex.innerHTML=`<div class="panel" style="margin-top:10px">${j===x.a?`<b class="okc">Bonne réponse.</b> ${x.e}`:`<b class="koc">Faux.</b> La bonne réponse est : <b>${x.o[x.a]}</b>.<br><span class="small">Pourquoi : ${x.e}</span>`}</div><div class="acts"><button class="btn p" data-next="1">${i<qs.length-1?'Question suivante':'Voir mon score'}</button></div>`;math(ex);return}
     if(b.dataset.next){answered=false;i++;if(i<qs.length){draw();return}
       const p=Math.round(score/qs.length*100);const o=S.qcm[key]||{best:0};o.best=Math.max(o.best,p);o.last=p;S.qcm[key]=o;save();
       el.innerHTML=`<div class="panel"><div class="res">${p} %</div><p>${score} / ${qs.length} bonnes réponses. ${p>=80?'Solide : passe aux exercices.':p>=50?'Correct : relis les notions ratées.':'Reprends la fiche puis les notions en mode débutant.'}</p><div class="acts"><button class="btn p" data-n="${qs.length}">Recommencer</button></div></div>`}};
