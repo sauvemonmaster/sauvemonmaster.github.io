@@ -19,7 +19,8 @@
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
 [hidden]{display:none!important}
-html{scroll-padding-top:80px}
+html{scroll-padding-top:80px;overflow-x:hidden}
+html,body{max-width:100%}
 body{margin:0;background:radial-gradient(900px 500px at 105% -10%,color-mix(in srgb,var(--red) 10%,transparent),transparent 70%),radial-gradient(700px 500px at -10% 40%,color-mix(in srgb,var(--red) 6%,transparent),transparent 70%),var(--bg);background-attachment:fixed;color:var(--ink);font:16px/1.6 Inter,system-ui,sans-serif;overflow-x:clip}
 h1,h2,h3{font-family:Barlow,Inter,sans-serif;line-height:1.08;letter-spacing:-.01em;text-wrap:balance;margin:0}
 h1{font-size:clamp(30px,4.6vw,46px);font-weight:800}h2{font-size:24px;font-weight:700}h3{font-size:19px;font-weight:700}
@@ -138,7 +139,9 @@ input[type=number],input[type=date],select{min-height:44px;border:1px solid var(
 .task{display:flex;gap:10px;align-items:flex-start;padding:4px 0}.task input{width:20px;height:20px;margin-top:3px;accent-color:var(--red)}
 .task.done span{text-decoration:line-through;color:var(--mute)}
 .res{font-family:Barlow;font-weight:800;font-size:clamp(56px,10vw,96px);line-height:1}
-.sim td input{width:4.1em;padding:0 6px}.sim td,.sim th{padding:6px 5px}
+.sim td input{width:4.1em;padding:0 6px}
+@media(min-width:701px){.simw{grid-template-columns:minmax(0,1.9fr) minmax(0,1fr)}}
+@media(max-width:700px){.simw>.panel{order:-1;padding:14px}.simw .res{font-size:56px}.sim thead{display:none}.sim,.sim tbody{display:block}.sim tr{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px 10px;padding:14px 0;border-bottom:1px solid var(--line)}.sim td{border:0;padding:0!important;text-align:left!important}.sim td:first-child{grid-column:1/-1}.sim td[data-l]::before{content:attr(data-l);display:block;font-size:12px;color:var(--mute);margin-bottom:2px}.sim td input{width:100%!important}.tw{overflow-x:visible}}.sim td,.sim th{padding:6px 5px}
 .two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:20px}
 @media(max-width:700px){.two{grid-template-columns:1fr}.chrow{grid-template-columns:2em minmax(0,1fr)}.chrow .r{grid-column:2}}
 </style>
@@ -412,9 +415,9 @@ function vSimu(){
   const N=SMM.notation;const f=['d1','d2','qcu','ex'];const L=['Devoir 1','Devoir 2','QCU','Examen'];
   app.innerHTML=`<div class="crumb"><a href="#accueil">Accueil</a> › Simulateur</div><h1>Simulateur de moyenne</h1>
   <p class="mute">Note d'UE = 70 % examen + 30 % contrôle continu (moyenne des 2 devoirs et du QCU). ${esc(N.regle)}</p>
-  <div class="two" style="margin-top:16px;grid-template-columns:minmax(0,1.9fr) minmax(0,1fr)">
+  <div class="two simw" style="margin-top:16px">
   <div class="tw"><table class="sim"><thead><tr><th>UE</th>${L.map(l=>`<th>${l}</th>`).join('')}<th>Coef.</th><th style="text-align:right">Note</th></tr></thead><tbody>
-  ${SMM.ues.map(u=>`<tr><td><b>${esc(u.court)}</b><div class="small mute" id="need-${u.id}"></div></td>${f.map((k,i)=>`<td><input type="number" min="0" max="20" step="0.25" inputmode="decimal" aria-label="${L[i]} ${esc(u.court)}" data-u="${u.id}" data-k="${k}" value="${S.notes[u.id]&&S.notes[u.id][k]!=null?S.notes[u.id][k]:''}"></td>`).join('')}<td><input type="number" min="0" step="1" aria-label="Coefficient ${esc(u.court)}" data-c="${u.id}" value="${S.coef[u.id]||1}" style="width:4em"></td><td style="text-align:right;white-space:nowrap" id="n-${u.id}">—</td></tr>`).join('')}
+  ${SMM.ues.map(u=>`<tr><td><b>${esc(u.court)}</b><div class="small mute" id="need-${u.id}"></div></td>${f.map((k,i)=>`<td data-l="${L[i]}"><input type="number" min="0" max="20" step="0.25" inputmode="decimal" aria-label="${L[i]} ${esc(u.court)}" data-u="${u.id}" data-k="${k}" value="${S.notes[u.id]&&S.notes[u.id][k]!=null?S.notes[u.id][k]:''}"></td>`).join('')}<td data-l="Coef."><input type="number" min="0" step="1" aria-label="Coefficient ${esc(u.court)}" data-c="${u.id}" value="${S.coef[u.id]||1}" style="width:4em"></td><td data-l="Note d'UE" style="text-align:right;white-space:nowrap" id="n-${u.id}">—</td></tr>`).join('')}
   </tbody></table><p class="small mute">Coefficients à 1 par défaut : modifie-les si ton relevé indique des crédits différents. Laisse vide une note que tu n'as pas encore.</p><button class="btn s" id="rz">Tout effacer</button></div>
   <div class="panel" style="text-align:center"><div class="small mute">Moyenne du semestre</div><div class="res" id="moy">—</div><div id="verd" style="margin-top:8px"></div></div></div>`;
   const num=v=>v===''||v==null?null:Math.max(0,Math.min(20,+v));
