@@ -77,8 +77,9 @@ header{background:var(--band);color:#fff;position:sticky;top:0;z-index:20}
 .hero{display:grid;grid-template-columns:auto minmax(0,1fr);gap:18px;align-items:stretch}
 .count{background:var(--band);color:#fff;border-radius:18px;padding:16px 20px;display:flex;flex-direction:column;justify-content:center;gap:4px;min-width:190px}
 .count .big{font-family:Barlow;font-weight:800;font-size:46px;line-height:1;letter-spacing:-.03em}
-.cal{display:grid;grid-template-columns:repeat(auto-fill,minmax(170px,1fr));gap:6px;align-content:start}
-.cal div{display:flex;gap:8px;align-items:center;font-size:14px;padding:7px 10px;border-radius:10px;background:light-dark(#f5f5f7cc,#1d1d21cc)}.cal b{font-family:Barlow;white-space:nowrap}.cal .past{opacity:.4}
+.cal{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 18px;align-content:start;background:light-dark(#f5f5f7b3,#1d1d21b3);border-radius:16px;padding:6px 14px}
+.cal div{display:grid;grid-template-columns:4.2em 10px minmax(0,1fr) auto;gap:8px;align-items:center;font-size:14px;padding:7px 0;border-bottom:1px solid var(--line)}.cal div:nth-last-child(-n+2){border-bottom:0}.cal b{font-family:Barlow;white-space:nowrap}.cal .past{opacity:.4}.cal .h{color:var(--mute);font-size:12px;white-space:nowrap}.cal .chip{width:10px;height:10px;border-radius:50%;margin:0}
+@media(max-width:640px){.cal{grid-template-columns:1fr}.cal div:nth-last-child(2){border-bottom:1px solid var(--line)}.count{flex-direction:row;align-items:center;justify-content:space-between;padding:12px 16px;min-width:0}.count .big{font-size:38px}.grid.ues{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.ue{padding:12px}.ue .bar{margin-top:8px}.ue h3{font-size:15px}.ue .sub{display:none}}
 .tl{display:flex;flex-direction:column;gap:0}
 .tl li{list-style:none;display:grid;grid-template-columns:5.6em minmax(0,1fr) auto;gap:12px;padding:9px 0;border-bottom:1px solid var(--line);align-items:baseline}
 .tl ul{margin:0;padding:0}.tl b{font-family:Barlow;font-size:20px;white-space:nowrap}.tl .past{opacity:.45}
@@ -98,8 +99,8 @@ header{background:var(--band);color:#fff;position:sticky;top:0;z-index:20}
 .tabs a.on{color:var(--ink);border-color:var(--red)}
 .part{margin-top:18px;border-radius:20px;padding:6px 8px 8px;background:light-dark(#f4f4f6b3,#1c1c20b3);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border:1px solid light-dark(#ffffffcc,#ffffff12)}
 .part>h3{font-size:15px;font-weight:700;color:var(--mute);padding:10px 10px 6px;font-family:Inter}
-.chrow{display:grid;grid-template-columns:2em minmax(0,1fr) auto;gap:12px;align-items:center;padding:9px 10px;border-radius:12px;text-decoration:none;font-size:15px}
-.chrow+.chrow{margin-top:2px}.chrow:hover{background:light-dark(#ffffffcc,#ffffff10)}.chrow .n{font-family:Barlow;font-weight:800;font-size:19px;color:var(--red)}.chrow .bar{height:5px;margin-top:6px}
+.chrow{display:grid;grid-template-columns:34px minmax(0,1fr) auto;gap:12px;align-items:center;padding:10px 12px;border-radius:14px;text-decoration:none;font-size:15px;line-height:1.3;background:light-dark(#ffffffa6,#ffffff0d);border:1px solid light-dark(#ffffffcc,#ffffff14);box-shadow:0 1px 3px #0000000d;transition:transform .12s}
+.chrow+.chrow{margin-top:6px}.chrow:hover{transform:translateY(-1px);background:light-dark(#ffffffe6,#ffffff17)}.chrow .n{display:grid;place-items:center;width:34px;height:34px;border-radius:50%;background:var(--red);color:#fff;font-family:Barlow;font-weight:800;font-size:16px}.chrow .r{display:flex;align-items:center;gap:6px;white-space:nowrap}.chrow .r::after{content:'›';font-size:22px;line-height:1;color:var(--mute)}.chrow .tag{font-size:12px;padding:1px 8px}.chrow .bar{height:4px;margin-top:6px;max-width:220px}
 .chrow.off{opacity:.55}
 .sec{margin:26px 0 8px}
 .not{border:1px solid var(--line);border-radius:14px;padding:16px 18px;margin-bottom:12px}
@@ -134,16 +135,16 @@ input[type=number],input[type=date],select{min-height:44px;border:1px solid var(
 .ring{width:min(320px,80vw);aspect-ratio:1;position:relative;margin:10px auto}
 .ring svg{position:absolute;inset:0;width:100%;height:100%;transform:rotate(-90deg)}
 .ring .t{position:absolute;inset:0;display:grid;place-items:center;font-family:Barlow;font-weight:800;font-size:clamp(54px,12vw,76px)}
-.day{display:grid;grid-template-columns:6.5em minmax(0,1fr);gap:14px;padding:12px 0;border-bottom:1px solid var(--line)}
-.day .d{font-family:Barlow;font-weight:700;font-size:18px;line-height:1.2}.day.today .d{color:var(--red)}
-.task{display:flex;gap:10px;align-items:flex-start;padding:4px 0}.task input{width:20px;height:20px;margin-top:3px;accent-color:var(--red)}
+.day{background:light-dark(#f5f5f7b3,#1d1d21b3);border-radius:16px;padding:10px 14px;margin-bottom:10px}
+.day .d{font-family:Barlow;font-weight:700;font-size:16px;line-height:1.2;margin-bottom:4px}.day.today{outline:2px solid var(--red)}.day.today .d{color:var(--red)}
+.task{display:grid;grid-template-columns:20px minmax(0,1fr);gap:10px;align-items:start;padding:5px 0;font-size:15px;line-height:1.35}.task input{width:18px;height:18px;margin:2px 0 0;accent-color:var(--red)}.task .small{font-size:13px}
 .task.done span{text-decoration:line-through;color:var(--mute)}
 .res{font-family:Barlow;font-weight:800;font-size:clamp(56px,10vw,96px);line-height:1}
 .sim td input{width:4.1em;padding:0 6px}
 @media(min-width:701px){.simw{grid-template-columns:minmax(0,1.9fr) minmax(0,1fr)}}
 @media(max-width:700px){.simw>.panel{order:-1;padding:14px}.simw .res{font-size:56px}.sim thead{display:none}.sim,.sim tbody{display:block}.sim tr{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px 10px;padding:14px 0;border-bottom:1px solid var(--line)}.sim td{border:0;padding:0!important;text-align:left!important}.sim td:first-child{grid-column:1/-1}.sim td[data-l]::before{content:attr(data-l);display:block;font-size:12px;color:var(--mute);margin-bottom:2px}.sim td input{width:100%!important}.tw{overflow-x:visible}}.sim td,.sim th{padding:6px 5px}
 .two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:20px}
-@media(max-width:700px){.two{grid-template-columns:1fr}.chrow{grid-template-columns:2em minmax(0,1fr)}.chrow .r{grid-column:2}}
+@media(max-width:700px){.two{grid-template-columns:1fr}.chrow{gap:10px;padding:9px 10px;font-size:14px}.chrow .dos{display:none}}
 </style>
 
 <script src="meta.js"></script>
@@ -209,21 +210,21 @@ async function vHome(){
   app.innerHTML=`
   <div class="hero">
     <div class="count"><div class="small" style="opacity:.9">${esc(UE(next.ue).court)} · ${esc(next.type)}</div><div class="big">${j>0?'J−'+j:j===0?'Jour J':'Fini'}</div><div class="small">${fd(next.date)}</div></div>
-    <div class="cal">${ev.map(e=>`<div class="${e.date<t?'past':''}"><b>${fd(e.date).replace(/^\S+ /,'')}</b><span class="chip" style="background:${UE(e.ue).couleur};margin:0"></span><span>${esc(UE(e.ue).abr)} · ${esc(e.type)}</span></div>`).join('')}</div>
+    <div class="cal">${ev.map(e=>`<div class="${e.date<t?'past':''}"><b>${fd(e.date).replace(/^\S+ /,'')}</b><span class="chip" style="background:${UE(e.ue).couleur}"></span><span>${esc(UE(e.ue).abr)} · ${esc(e.type)}</span><span class="h">${e.type==='QCU'?'Moodle':esc(e.h.split(' ')[0])}</span></div>`).join('')}</div>
   </div>
   <div class="grid two" style="margin-top:20px">
-    <div class="panel"><h3>Aujourd'hui</h3>${tdy===null?`<p class="mute">Tu n'as pas encore d'agenda. Il répartit tes chapitres jusqu'aux examens et planifie les révisions J+1, J+3, J+7.</p><a class="btn p" href="#agenda">Créer mon agenda</a>`:tdy.length?tdy.map(x=>taskHTML(t,x)).join(''):'<p class="mute">Rien de prévu aujourd\'hui. Profite ou avance un chapitre.</p>'}</div>
-    <div class="panel"><h3>Reprendre</h3>${last?`<p>${esc(last.u.court)} · ch. ${last.c.num}<br><b>${esc(last.c.titre)}</b></p><a class="btn p" href="#${esc(S.last)}">Continuer</a>`:'<p class="mute">Toutes les matières du S1 sont prêtes. Commence par celle de ton prochain QCU, avec sa fiche, leurs notions, leurs flashcards, leur QCM et des exercices au format de l\'examen.</p><a class="btn p" href="#fin-1">Ouvrir le chapitre 1</a>'}</div>
+    <div class="panel"><h3>Aujourd'hui</h3>${tdy===null?`<p class="mute">Tu n'as pas encore d'agenda. Il répartit tes chapitres jusqu'aux examens et planifie les révisions J+1, J+3, J+7.</p><a class="btn p" href="#agenda">Créer mon agenda</a>`:tdy.length?tdy.slice(0,4).map(x=>taskHTML(t,x)).join('')+(tdy.length>4?`<a class="small" href="#agenda">+ ${tdy.length-4} autres dans l'agenda</a>`:''):'<p class="mute">Rien de prévu aujourd\'hui. Profite ou avance un chapitre.</p>'}</div>
+    <div class="panel"><h3>Reprendre</h3>${last?`<p>${esc(last.u.court)} · ch. ${last.c.num}<br><b>${esc(last.c.titre)}</b></p><a class="btn p" href="#${esc(S.last)}">Continuer</a>`:'<p class="mute small" style="margin:6px 0 10px">Commence par la matière de ton prochain QCU.</p><a class="btn p s" href="#fin-1">Finance · chapitre 1</a>'}</div>
   </div>
   <h2 class="sec">Tes matières</h2>
-  <div class="grid ues">${SMM.ues.map((u,i)=>`<a class="ue" href="#${u.id}"><div class="code"><span class="chip" style="background:${u.couleur}"></span>${u.code}</div><h3 style="margin:6px 0 4px">${esc(u.nom)}</h3><div class="small mute">${allCh(u).length} chapitres · ${allCh(u).filter(c=>SMM.dispo.includes(c.id)).length} prêts · ${Math.round(ups[i]*100)} % acquis</div><div class="bar"><span style="width:${Math.round(ups[i]*100)}%;background:${u.couleur}"></span></div></a>`).join('')}</div>`;
+  <div class="grid ues">${SMM.ues.map((u,i)=>`<a class="ue" href="#${u.id}"><div class="code"><span class="chip" style="background:${u.couleur}"></span>${u.code}</div><h3 style="margin:6px 0 4px">${esc(u.nom)}</h3><div class="small mute">${Math.round(ups[i]*100)} % acquis<span class="sub"> · ${allCh(u).length} chapitres</span></div><div class="bar"><span style="width:${Math.round(ups[i]*100)}%;background:${u.couleur}"></span></div></a>`).join('')}</div>`;
   bindTasks();
 }
 async function vUE(u){
   const rows=[];
   for(const p of u.parties){rows.push(`<div class="part"><h3>${esc(p.nom)}</h3>`);
     for(const c of p.chapitres){const d=await loadCh(c.id);const ok=!!d;
-      rows.push(`<a class="chrow ${ok?'':'off'}" href="#${c.id}"><span class="n">${c.num}</span><span><b>${esc(c.titre)}</b>${c.dossier?` <span class="tag">${esc(c.dossier)}</span>`:''}${ok?`<div class="bar" style="max-width:260px"><span style="width:${Math.round(prog(c.id,d)*100)}%"></span></div>`:''}</span><span class="r">${ok?`<span class="tag ${prog(c.id,d)===1?'g':''}">${Math.round(prog(c.id,d)*100)} %</span>`:'<span class="tag">en préparation</span>'}</span></a>`)}rows.push('</div>')}
+      rows.push(`<a class="chrow ${ok?'':'off'}" href="#${c.id}"><span class="n">${c.num}</span><span><b>${esc(c.titre)}</b>${c.dossier?` <span class="tag dos">${esc(c.dossier)}</span>`:''}${ok&&prog(c.id,d)>0?`<div class="bar"><span style="width:${Math.round(prog(c.id,d)*100)}%"></span></div>`:''}</span><span class="r">${ok?`<span class="tag ${prog(c.id,d)===1?'g':''}">${Math.round(prog(c.id,d)*100)} %</span>`:'<span class="tag">en préparation</span>'}</span></a>`)}rows.push('</div>')}
   const nx=SMM.dates.filter(e=>e.ue===u.id);
   app.innerHTML=`<div class="crumb"><a href="#accueil">Accueil</a> › ${esc(u.court)}</div>
   <h1>${esc(u.nom)}</h1><p class="mute">${u.code} · ${nx.map(e=>esc(e.type)+' '+fd(e.date)).join(' · ')}</p>
@@ -392,7 +393,7 @@ function vAgenda(){
     ${SMM.ues.map(u=>`<div style="display:flex;gap:10px;align-items:center;margin-top:10px;flex-wrap:wrap"><label style="flex:1;min-width:150px"><input type="checkbox" name="u" value="${u.id}" ${A.ues.includes(u.id)?'checked':''} style="accent-color:var(--red);width:18px;height:18px;vertical-align:-3px"> ${esc(u.court)}</label><input type="date" aria-label="Date d'examen ${esc(u.court)}" data-ex="${u.id}" value="${A.ex[u.id]||''}"></div>`).join('')}
     <p class="small mute">Dates pré-remplies avec le calendrier officiel. Modifie-les si besoin.</p>
     <button class="btn p" type="submit">${S.agenda?'Mettre à jour':'Créer mon agenda'}</button></form>
-   <div>${plan?(days.length?days.slice(0,21).map(d=>`<div class="day ${d===t?'today':''}"><div class="d">${d===t?'Aujourd\'hui':fd(d)}</div><div>${plan[d].map(x=>taskHTML(d,x)).join('')}</div></div>`).join(''):'<p class="mute">Plus rien de prévu : tous tes examens sont passés.</p>'):'<div class="panel"><p>Ton programme s\'affichera ici, jour par jour, dès que tu valides tes dates.</p></div>'}</div>
+   <div>${plan?(days.length?days.slice(0,14).map(d=>`<div class="day ${d===t?'today':''}"><div class="d">${d===t?'Aujourd\'hui':fd(d)}</div><div>${plan[d].map(x=>taskHTML(d,x)).join('')}</div></div>`).join(''):'<p class="mute">Plus rien de prévu : tous tes examens sont passés.</p>'):'<div class="panel"><p>Ton programme s\'affichera ici, jour par jour, dès que tu valides tes dates.</p></div>'}</div>
   </div>`;
   $('#af').onsubmit=e=>{e.preventDefault();S.agenda={start:$('#ast').value||today(),ues:[...app.querySelectorAll('[name=u]:checked')].map(x=>x.value),ex:Object.fromEntries([...app.querySelectorAll('[data-ex]')].map(x=>[x.dataset.ex,x.value]))};save();vAgenda()};
   bindTasks();
