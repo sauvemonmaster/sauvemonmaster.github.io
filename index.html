@@ -143,7 +143,7 @@ input[type=number],input[type=date],select{min-height:44px;border:1px solid var(
 @media(max-width:700px){.two{grid-template-columns:1fr}.chrow{grid-template-columns:2em minmax(0,1fr)}.chrow .r{grid-column:2}}
 </style>
 
-<script src="data/meta.js"></script>
+<script src="meta.js"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/katex.min.js"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/contrib/auto-render.min.js"></script>
 <script>
@@ -179,7 +179,7 @@ const norm=d=>{if(!d||d._n)return d;d._n=1;
   return d};
 const fileOf=id=>/^fin-/.test(id)?id:id.split('-')[0];
 const fileP={};
-const loadFile=f=>fileP[f]||(fileP[f]=new Promise(ok=>{const s=document.createElement('script');s.src='data/'+f+'.js';s.onload=ok;s.onerror=ok;document.head.appendChild(s)}));
+const loadFile=f=>fileP[f]||(fileP[f]=new Promise(ok=>{const s=document.createElement('script');s.src=f+'.js';s.onload=ok;s.onerror=ok;document.head.appendChild(s)}));
 const loadCh=id=>loaded[id]||(loaded[id]=(async()=>{if(!SMM.dispo.includes(id))return null;if(!(SMM.chap&&SMM.chap[id]))await loadFile(fileOf(id));return norm(SMM.chap&&SMM.chap[id])})());
 const prog=(id,d)=>{if(!d)return 0;const n=d.notions.length;let a=0;d.notions.forEach((_,i)=>{if(S.acq[id+':'+i])a++});return n?a/n:0};
 const ueProg=async u=>{const ids=allCh(u).map(c=>c.id);let t=0;for(const id of ids){t+=prog(id,await loadCh(id))}return ids.length?t/ids.length:0};
