@@ -1,0 +1,163 @@
+/* sauvemonmaster — structure du semestre 1 (Master CCA Cnam-Intec 2026-2027) */
+window.SMM = window.SMM || {};
+SMM.semestre = "Semestre 1 · 2026-2027";
+
+/* Dates officielles (Calendrier examens & QCU MCCA 26-27, heure de Paris) */
+SMM.dates = [
+  { ue: "anglais", type: "QCU", date: "2027-01-06", h: "7h – 23h59" },
+  { ue: "msi", type: "QCU", date: "2027-01-07", h: "7h – 23h59" },
+  { ue: "cg", type: "QCU", date: "2027-01-08", h: "7h – 23h59" },
+  { ue: "finance", type: "QCU", date: "2027-01-09", h: "7h – 23h59" },
+  { ue: "finance", type: "Examen", date: "2027-01-13", h: "9h00 · 3 h" },
+  { ue: "cg", type: "Examen", date: "2027-01-13", h: "14h00 · 3 h" },
+  { ue: "msi", type: "Examen", date: "2027-01-15", h: "9h00 · 3 h" },
+  { ue: "anglais", type: "Examen", date: "2027-01-15", h: "14h00 · 3 h" }
+];
+
+/* Modalités (identiques pour les 4 UE, cf. présentation des cours) */
+SMM.notation = {
+  examen: 0.7, cc: 0.3,
+  ccDetail: ["Devoir 1 (Deli)", "Devoir 2 (Deli)", "QCU Moodle"],
+  regle: "Semestre validé avec une moyenne générale ≥ 10/20 et aucune note d'UE < 6/20. Les semestres ne se compensent pas."
+};
+
+SMM.ues = [
+  {
+    id: "finance", abr: "Finance", code: "UE 532", nom: "Finance", court: "Finance", couleur: "#c1002a",
+    examen: {
+      format: "Écrit de 3 h · aucun document · calculatrice interdite (session 2026)",
+      attendus: [
+        "3 dossiers indépendants, toujours les mêmes : actifs financiers (≈ 45 pts), projets d'investissement (≈ 28 pts), évaluation d'entreprise (≈ 27 pts).",
+        "« Posez le calcul » : sans calculatrice, on te note sur la formule correctement posée, pas sur le résultat.",
+        "« Explicitez les erreurs / incohérences » : un calcul ou un texte faux est donné, tu dois dire ce qui cloche et pourquoi.",
+        "Toutes les réponses doivent être justifiées. Répartis ton temps selon le barème (≈ 1 min 45 par point)."
+      ]
+    },
+    parties: [
+      { nom: "Cours 1 · Partie 1 — La valeur", chapitres: [
+        { id: "fin-1", num: 1, titre: "La valeur et le temps", dossier: "Dossier 1" },
+        { id: "fin-2", num: 2, titre: "La valeur, la performance et les risques d'une obligation", dossier: "Dossier 1" },
+        { id: "fin-3", num: 3, titre: "La valeur, la performance et les risques d'une action", dossier: "Dossier 1" },
+        { id: "fin-4", num: 4, titre: "La valeur et l'information", dossier: "Dossier 1" },
+        { id: "fin-5", num: 5, titre: "Les innovations financières", dossier: "Cours / QCU" }
+      ]},
+      { nom: "Cours 2 · Partie 2 — Investissement et financement", chapitres: [
+        { id: "fin-6", num: 6, titre: "La politique d'investissement", dossier: "Dossier 2" },
+        { id: "fin-7", num: 7, titre: "La politique de financement", dossier: "Dossier 2" }
+      ]},
+      { nom: "Cours 2 · Partie 3 — Évaluation de l'entreprise", chapitres: [
+        { id: "fin-8", num: 8, titre: "Le contexte et la démarche de l'évaluation", dossier: "Dossier 3" },
+        { id: "fin-9", num: 9, titre: "L'évaluation par les flux", dossier: "Dossier 3" },
+        { id: "fin-10", num: 10, titre: "L'évaluation par l'approche comparative", dossier: "Dossier 3" },
+        { id: "fin-11", num: 11, titre: "Les approches patrimoniales et mixtes", dossier: "Dossier 3" },
+        { id: "fin-12", num: 12, titre: "Autres évaluations particulières", dossier: "Dossier 3" },
+        { id: "fin-13", num: 13, titre: "Synthèse et comparaison des méthodes", dossier: "Dossier 3" }
+      ]}
+    ]
+  },
+  {
+    id: "cg", abr: "CG", code: "UE 533", nom: "Contrôle de gestion et stratégie", court: "Contrôle de gestion", couleur: "#1d4e89",
+    examen: { format: "Écrit de 3 h · aucun document · calculatrice « mode examen » autorisée", attendus: ["2 dossiers sur une étude de cas réelle (Adidas 2026, Michelin 2025) : Gouvernance et stratégie (25 à 28 pts) puis Calcul de coûts (12 à 15 pts), sur 40.", "Dossier 1 : définir puis appliquer au cas (gouvernance, coalitions de Mintzberg, parties prenantes, RSE, loi PACTE, DAS, 5 forces, chaîne de valeur, stratégies génériques, diversification, Goold et Campbell).", "Dossier 2 : tableau de répartition des charges indirectes, marges, seuil et marge de sécurité, ou écarts sur matières et main-d'œuvre.", "Toujours : définir la notion avant de l'appliquer, et justifier avec des éléments du cas."] },
+    parties: [
+      { nom: "Cours 1 · Partie 1 — Gouvernance et contrôle de gestion", chapitres: [
+        { id: "cg-1", num: 1, titre: "Contrôle de gestion, contrôle organisationnel et contrôleur de gestion" },
+        { id: "cg-2", num: 2, titre: "Exercice du pouvoir et contrôle de gestion" },
+        { id: "cg-3", num: 3, titre: "Gouvernance d'entreprise et contrôle de gestion" }
+      ]},
+      { nom: "Cours 2 · Partie 2 — Management stratégique et contrôle de gestion", chapitres: [
+        { id: "cg-4", num: 4, titre: "La stratégie et le management stratégique" },
+        { id: "cg-5", num: 5, titre: "Le management stratégique et le SCDG" },
+        { id: "cg-6", num: 6, titre: "Le « pilotage » stratégique et ses outils" }
+      ]}
+    ]
+  },
+  {
+    id: "msi", abr: "MSI", code: "UE 535", nom: "Management des systèmes d'information", court: "MSI", couleur: "#2f6b4f",
+    examen: { format: "Écrit de 3 h · aucun document · calculatrice interdite", attendus: ["2 ou 3 dossiers sur un cas d'entreprise, notés sur 20 : alignement / réalignement du SI, gouvernance du SI, projet (SIRH, PGI, CRM) et son suivi.", "Il faut définir les termes techniques et expliciter tes démarches, même quand la question ne le demande pas.", "Classiques : modèle SAM, organisation de la DSI, MOA/MOE, planification (tâches, antériorités, chemin critique), suivi de projet, choix d'un progiciel."] },
+    parties: [
+      { nom: "Cours 1 · Partie 1 — Les SI et leur impact", chapitres: [
+        { id: "msi-1", num: 1, titre: "Introduction à la MSI" },
+        { id: "msi-2", num: 2, titre: "La maturité numérique" },
+        { id: "msi-3", num: 3, titre: "Les processus et le SI" },
+        { id: "msi-4", num: 4, titre: "La gouvernance SI et la fonction SI" },
+        { id: "msi-5", num: 5, titre: "Le système d'information et la stratégie" },
+        { id: "msi-6", num: 6, titre: "L'alignement stratégique" },
+        { id: "msi-7", num: 7, titre: "L'urbanisation du SI" },
+        { id: "msi-8", num: 8, titre: "Le schéma directeur" }
+      ]},
+      { nom: "Cours 2 · Partie 2 — Le projet SI et la performance", chapitres: [
+        { id: "msi-9", num: 9, titre: "La mise en place d'un projet SI" },
+        { id: "msi-10", num: 10, titre: "Le suivi d'un projet SI" },
+        { id: "msi-11", num: 11, titre: "Les logiciels métiers" },
+        { id: "msi-12", num: 12, titre: "Relations contractuelles avec des ESN" },
+        { id: "msi-13", num: 13, titre: "La gestion des connaissances" },
+        { id: "msi-14", num: 14, titre: "La mesure de la performance informatique" },
+        { id: "msi-15", num: 15, titre: "Démarche d'audit" }
+      ]}
+    ]
+  },
+  {
+    id: "anglais", abr: "Anglais", code: "UE 536", nom: "Anglais des affaires", court: "Anglais", couleur: "#8a5a00",
+    examen: { format: "Écrit de 3 h · aucun document · un article de presse et 4 questions en anglais, sur 20", attendus: ["Q1 : présenter les arguments du texte et le ton du journaliste (6-10 lignes, 4 pts).", "Q2 et Q3 : répondre en reformulant le texte ET en ajoutant tes connaissances (8-14 lignes, 5-6 pts).", "Q4 : expliquer un paragraphe en le reformulant puis le commenter (10-14 lignes, 5 pts).", "Full sentences, reformulation (pas de copier-coller du texte), mots de liaison, connaissances du thème (2026 : audit, Big Four, rémunération des dirigeants)."] },
+    parties: [
+      { nom: "Toolbox — méthode et grammaire", chapitres: [
+        { id: "ang-1", num: 1, titre: "Méthodologie : synthèse, reformulation, mots de liaison" },
+        { id: "ang-2", num: 2, titre: "Grammaire : temps, passif, futur, articles, adjectifs, adverbes" },
+        { id: "ang-3", num: 3, titre: "Facts you should know : théories économiques et médias" }
+      ]},
+      { nom: "Thèmes du semestre", chapitres: [
+        { id: "ang-4", num: 4, titre: "Money, money, money : banking, funding, fintech, markets, ESG" },
+        { id: "ang-5", num: 5, titre: "Accounting and auditing" },
+        { id: "ang-6", num: 6, titre: "Governance, stakeholders and CSR" }
+      ]}
+    ]
+  }
+];
+
+/* Chapitres déjà rédigés (les autres affichent « en préparation ») */
+SMM.dispo = ["fin-1", "fin-2", "fin-3", "fin-4", "fin-5", "fin-6", "fin-7", "fin-8", "fin-9", "fin-10", "fin-11", "fin-12", "fin-13", "cg-1", "cg-2", "cg-3", "cg-4", "cg-5", "cg-6", "msi-1", "msi-2", "msi-3", "msi-4", "msi-5", "msi-6", "msi-7", "msi-8", "msi-9", "msi-10", "msi-11", "msi-12", "msi-13", "msi-14", "msi-15", "ang-1", "ang-2", "ang-3", "ang-4", "ang-5", "ang-6"];
+
+/* Annales présentes dans ton dossier Cnam (S = sujet, C = corrigé) */
+SMM.annales = {
+  finance: {
+    analyse: "Analyse des 8 sujets de ton dossier (2023 → 2026).",
+    tombe: [
+      { d: "Dossier 1 · Actifs financiers", pts: "42 à 50 pts", ch: ["fin-1","fin-2","fin-3","fin-4"], items: "valeur acquise et actuelle, taux équivalent, sensibilité, Trab, prime de risque, courbe des taux, rendement et rentabilité d'une action, écart-type, bêta, Medaf, ETF et diversification" },
+      { d: "Dossier 2 · Projets d'investissement", pts: "21 à 34 pts", ch: ["fin-6","fin-7"], items: "tableau des flux, CAF d'exploitation, bêta désendetté puis réendetté, coût du capital du projet, TIR global, hypothèses justifiant un choix" },
+      { d: "Dossier 3 · Évaluation d'entreprise", pts: "20 à 34 pts", ch: ["fin-9","fin-10","fin-11","fin-13"], items: "VCP par les FTDE, endettement en valeur de marché, décote d'illiquidité, PER, ANCC, Gordon-Shapiro" }
+    ],
+    avertissement: "L'examen de Finance évolue : de moins en moins de questions trop calculatoires, plus de raisonnement, de justifications et de calculs à poser. Priorité aux exercices autocorrigés de fin de cours (ce sont les devoirs toujours d'actualité) et aux sujets 2025-2026. Les sujets plus anciens restent une base, mais leurs gros calculs ne reflètent plus l'examen.",
+    liste: [
+      { s: "Exercices autocorrigés · fin du cours 1 et du cours 2", f: "S C", note: "Priorité n°1 : les devoirs toujours d'actualité. Repris dans les exercices du site.", prio: true },
+      { s: "Examen final 2026", f: "S C", note: "Sans calculatrice : « posez le calcul », « explicitez les erreurs ». Le modèle à suivre.", prio: true },
+      { s: "Examen final 2025", f: "S", note: "Format récent.", prio: true },
+      { s: "Rattrapage 2026 (S1) · Rattrapage 2025", f: "S", note: "Format récent.", prio: true },
+      { s: "Examen final 2024 · Rattrapage 2024 (S1)", f: "S", note: "Base utile, plus calculatoire que l'examen actuel." },
+      { s: "Examen janvier 2023 · Rattrapage 2023", f: "S", note: "Base utile, plus calculatoire que l'examen actuel." },
+      { s: "Devoirs 1 et 2 · 2026-2027", f: "S", note: "Dossier Deli." },
+      { s: "Applications · séries 1 et 2", f: "S C", note: "Dossier Exercices et fiches." }
+    ]
+  },
+  cg: { analyse: "Analyse des sujets 2025 (Michelin) et 2026 (Adidas).", tombe: [{ d: "Dossier 1 · Gouvernance et stratégie", pts: "25 à 28 pts / 40", ch: ["cg-2","cg-3","cg-4","cg-5"], items: "gouvernance et parties prenantes, coalitions et configurations de Mintzberg, RSE et loi PACTE, PESTEL, 5 forces, chaîne de valeur, DAS, stratégies génériques, diversification, Goold et Campbell" }, { d: "Dossier 2 · Calcul de coûts", pts: "12 à 15 pts / 40", ch: ["cg-1","cg-6"], items: "répartition des charges indirectes, marges et profitabilité, seuil de rentabilité et marge de sécurité, écarts sur matières et main-d'œuvre" }], liste: [
+    { s: "Examens finaux 2018 → 2022, 2025, 2026", f: "S C" }, { s: "Examen final 2017", f: "S" },
+    { s: "Janvier 2023 · Rattrapage 2023 · Rattrapage 2024 (S1)", f: "S C" },
+    { s: "Septembre 2018, 2019, 2022", f: "S C" }, { s: "Septembre 2021", f: "S" },
+    { s: "Examens d'essai 2018, 2019", f: "S C" }, { s: "Examen d'essai 2020", f: "S" },
+    { s: "Devoir de synthèse 2021", f: "S C" },
+    { s: "Devoirs et contrôles · 2022-2023 → 2025-2026", f: "S" }
+  ]},
+  msi: { analyse: "Analyse des sujets 2025 et 2026.", tombe: [{ d: "Alignement et gouvernance du SI", pts: "6 à 10 pts / 20", ch: ["msi-4","msi-6","msi-7","msi-8"], items: "modèle SAM et réalignement, organisation et gouvernance de la DSI, MOA/MOE, schéma directeur" }, { d: "Projet SI et suivi", pts: "7 à 10 pts / 20", ch: ["msi-9","msi-10","msi-11"], items: "projet SIRH, PGI ou CRM, planification (antériorités, chemin critique), suivi des coûts et délais, choix de progiciel" }], liste: [
+    { s: "Examens finaux 2018 → 2026", f: "S C" },
+    { s: "Rattrapage 2023 · Rattrapage 2024 (S1)", f: "S C" },
+    { s: "Septembre 2018, 2019, 2021, 2022", f: "S C" },
+    { s: "Sujet d'essai 2022", f: "S C" },
+    { s: "Devoirs et contrôles · 2020-2021 → 2025-2026", f: "S" }
+  ]},
+  anglais: { analyse: "Analyse des sujets 2025 et 2026.", tombe: [{ d: "Q1 · Présenter le texte", pts: "4 pts", ch: ["ang-1"], items: "arguments principaux et ton du journaliste, sans recopier" }, { d: "Q2-Q3 · Répondre avec ses connaissances", pts: "11 pts", ch: ["ang-4","ang-5","ang-6"], items: "reformuler le texte et ajouter des faits du thème (audit, Big Four, gouvernance, finance)" }, { d: "Q4 · Expliquer et commenter", pts: "5 pts", ch: ["ang-1","ang-2"], items: "reformuler un paragraphe puis donner son avis argumenté" }], liste: [
+    { s: "Examens finaux 2020, 2021, 2022, 2025, 2026", f: "S C" },
+    { s: "Janvier 2023 · Rattrapage 2023", f: "S C" },
+    { s: "Septembre 2021, 2022", f: "S C" },
+    { s: "Sujet « Audits »", f: "S C" },
+    { s: "Devoirs et contrôles · 2019-2020 → 2025-2026", f: "S" }
+  ]}
+};
