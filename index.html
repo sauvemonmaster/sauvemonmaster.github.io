@@ -135,6 +135,18 @@ input[type=number],input[type=date],select{min-height:44px;border:1px solid var(
 .ring{width:min(320px,80vw);aspect-ratio:1;position:relative;margin:10px auto}
 .ring svg{position:absolute;inset:0;width:100%;height:100%;transform:rotate(-90deg)}
 .ring .t{position:absolute;inset:0;display:grid;place-items:center;font-family:Barlow;font-weight:800;font-size:clamp(54px,12vw,76px)}
+.btn.ghost{background:light-dark(#ffffffb3,#ffffff12);color:var(--ink);border:1px solid var(--line)}
+.agsum{display:flex;flex-wrap:wrap;gap:8px 20px;align-items:center;padding:14px 18px;margin:14px 0 12px}.agsum>div b{font-family:Barlow;font-size:28px;margin-right:8px}.agsum p{margin:0;flex:1 1 260px}.agsum .ok{color:var(--ok)}
+.set h4{margin:12px 0 6px;font-size:15px}.pre{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin-bottom:8px}
+.wk{display:grid;gap:4px}.wr{display:grid;grid-template-columns:3em minmax(0,1fr) minmax(0,1fr) 7em;gap:8px;align-items:center}.wr.wh{font-size:12px}
+.set select,.set input[type=date],.set input[type=time]{min-height:40px;border:1px solid var(--line);border-radius:10px;padding:0 8px;background:var(--bg);font-size:15px;width:100%;min-width:0}
+.pr{display:grid;grid-template-columns:1fr 1fr 1fr 1fr 6.5em 40px;gap:6px;align-items:center;margin-bottom:8px}
+.exr{display:flex;gap:10px;align-items:center;margin-top:8px}.exr label{flex:1}.exr input[type=checkbox]{accent-color:var(--red);width:18px;height:18px;vertical-align:-3px}.exr input[type=date]{max-width:11em}
+#ast{max-width:11em}#adur{max-width:11em}
+.day .dm{font-family:Inter;font-weight:400;font-size:12px;color:var(--mute);margin-left:8px}.day .over{color:var(--red);font-weight:600}
+.day.off{padding:8px 14px;opacity:.7}.day.off .d{margin:0;font-size:14px}
+.task .tm{font-weight:600;color:var(--ink)}.task.rv{padding:2px 0}.task.rv a{text-decoration:none}.rvh{color:var(--mute);margin:2px 0 2px}.rvh .tm{font-weight:600;color:var(--ink)}.task.rv b{font-weight:600}.task .small a{color:inherit}
+@media(max-width:640px){.pr{grid-template-columns:1fr 1fr;padding:10px;border-radius:12px;background:light-dark(#ffffff99,#ffffff0a)}.pr [data-del]{justify-self:end}.wr{grid-template-columns:2.6em minmax(0,1fr) minmax(0,1fr) 5.6em;gap:5px}.set select,.set input{font-size:14px;padding:0 5px}}
 .day{background:light-dark(#f5f5f7b3,#1d1d21b3);border-radius:16px;padding:10px 14px;margin-bottom:10px}
 .day .d{font-family:Barlow;font-weight:700;font-size:16px;line-height:1.2;margin-bottom:4px}.day.today{outline:2px solid var(--red)}.day.today .d{color:var(--red)}
 .task{display:grid;grid-template-columns:20px minmax(0,1fr);gap:10px;align-items:start;padding:5px 0;font-size:15px;line-height:1.35}.task input{width:18px;height:18px;margin:2px 0 0;accent-color:var(--red)}.task .small{font-size:13px}
@@ -364,38 +376,109 @@ function vFocus(){
   app.querySelectorAll('[data-w]').forEach(b=>b.onclick=()=>{tm.work=+b.dataset.w;tm.pause=+b.dataset.p;tm.on=false;clearInterval(tm.iv);tm.phase='travail';tm.total=tm.left=tm.work*60;vFocus()});
   upd();
 }
-/* ---------- Agenda (méthode des J) ---------- */
+/* ---------- Agenda (disponibilités + méthode des J) ---------- */
+const JL=['Lundi','Mardi','Mercredi','Jeudi','Vendredi','Samedi','Dimanche'];
+const PRESETS={
+  travail:{nom:'Je travaille en semaine',w:[['Travail',90,'19:30'],['Travail',90,'19:30'],['Travail',90,'19:30'],['Travail',90,'19:30'],['Travail',60,'19:30'],['Libre',240,'09:30'],['Libre',180,'14:00']]},
+  mitemps:{nom:'Travail 3 jours',w:[['Travail',90,'19:30'],['Travail',90,'19:30'],['Travail',90,'19:30'],['Libre',300,'09:00'],['Libre',300,'09:00'],['Libre',240,'09:30'],['Repos',0,'14:00']]},
+  etudes:{nom:'Je révise à temps plein',w:[['Libre',300,'09:00'],['Libre',300,'09:00'],['Libre',300,'09:00'],['Libre',300,'09:00'],['Libre',300,'09:00'],['Libre',240,'09:30'],['Repos',60,'17:00']]}
+};
+const PTYPES={Vacances:[300,'09:30'],Indisponible:[0,'09:00'],Autre:[120,'18:00']};
+const DISPO=[0,30,45,60,90,120,150,180,240,300,360,420,480];
+const fmin=m=>m<=0?'0 min':m<60?m+' min':Math.floor(m/60)+' h'+(m%60?' '+pad(m%60):'');
+const hm=(at,add)=>{const[h,m]=(at||'09:00').split(':').map(Number);const t=h*60+m+add;return pad(Math.floor(t/60)%24)+':'+pad(t%60)};
+const normA=A=>{A=A||{};const ex=Object.fromEntries(SMM.ues.map(u=>[u.id,(SMM.dates.find(e=>e.ue===u.id&&e.type==='Examen')||{}).date||'']));
+  return {start:A.start||today(),ues:A.ues||SMM.ues.map(u=>u.id),ex:Object.assign(ex,A.ex||{}),week:A.week||PRESETS.travail.w.map(x=>x.slice()),per:A.per||[],dur:A.dur||60}};
+const dayInfo=(A,d)=>{let p=null;for(const x of A.per)if(x.from&&d>=x.from&&d<=(x.to||x.from))p=x;
+  if(p)return {type:p.type,m:+p.m,at:p.at||'09:00',per:true};const w=A.week[(pd(d).getDay()+6)%7];return {type:w[0],m:+w[1],at:w[2]||'09:00'}};
+let PM={};
 function buildPlan(){
-  const A=S.agenda,plan={};const push=(d,x)=>{(plan[d]=plan[d]||[]).push(x)};
-  for(const u of SMM.ues){if(!A.ues.includes(u.id))continue;
-    const ex=(A.ex[u.id]||'');if(!ex)continue;const end=addD(ex,-3);
-    const chs=allCh(u);const days=Math.max(1,diff(A.start,end)+1);
-    chs.forEach((c,i)=>{const d=addD(A.start,Math.floor(i*days/chs.length));if(d>end)return;
-      push(d,{k:'n:'+c.id,t:`Apprendre · ${u.court} ch. ${c.num}`,h:c.id,l:c.titre});
-      [1,3,7].forEach(j=>{const r=addD(d,j);if(r<ex)push(r,{k:`r${j}:`+c.id,t:`Revoir J+${j} · ${u.court} ch. ${c.num}`,h:c.id+'-cartes',l:'flashcards + QCM'})})});
-    const q=SMM.dates.find(e=>e.ue===u.id&&e.type==='QCU');if(q&&q.date>=A.start)push(q.date,{k:'qcu:'+u.id,t:`QCU ${u.court} sur Moodle`,h:'',l:q.h});
-    push(addD(ex,-2),{k:'an:'+u.id,t:`Annale en conditions réelles · ${u.court}`,h:'annales',l:'3 h chrono, sans document'});
-    push(addD(ex,-1),{k:'pg:'+u.id,t:`Relire fiches et pièges · ${u.court}`,h:u.id,l:'pas de nouveau chapitre'});
-    push(ex,{k:'ex:'+u.id,t:`Examen ${u.court}`,h:'',l:(SMM.dates.find(e=>e.ue===u.id&&e.type==='Examen')||{}).h||''})}
+  const A=normA(S.agenda),plan={},cap={},info={},t0=A.start;PM={plan,cap,info,manque:0,reste:0,A};
+  const ues=SMM.ues.filter(u=>A.ues.includes(u.id)&&A.ex[u.id]);if(!ues.length)return plan;
+  const last=ues.map(u=>A.ex[u.id]).sort().pop(),exDays=new Set(ues.map(u=>A.ex[u.id]));
+  for(let d=t0;d<=last;d=addD(d,1)){info[d]=dayInfo(A,d);cap[d]=exDays.has(d)?0:info[d].m}
+  const put=(d,x)=>{(plan[d]=plan[d]||[]).push(x);if(d in cap)cap[d]-=x.m};
+  const best=(c,m)=>{c=c.filter(d=>d>=t0&&d in cap&&!exDays.has(d));if(!c.length)return null;return c.find(d=>cap[d]>=m)||c.slice().sort((a,b)=>cap[b]-cap[a])[0]};
+  const byEx=ues.slice().sort((a,b)=>A.ex[a.id]<A.ex[b.id]?-1:1);
+  for(const u of byEx){const ex=A.ex[u.id],e=SMM.dates.find(x=>x.ue===u.id&&x.type==='Examen')||{};
+    put(ex,{k:'ex:'+u.id,t:`Examen ${u.court}`,h:'',l:e.h||'',m:0,p:-1,fix:(e.h||'').split(' ')[0]});
+    const q=SMM.dates.find(x=>x.ue===u.id&&x.type==='QCU');if(q&&q.date>=t0)put(q.date,{k:'qcu:'+u.id,t:`QCU ${u.court} sur Moodle`,h:'',l:'ouvert de 7h à 23h59',m:60,p:3})}
+  for(const u of byEx){const ex=A.ex[u.id],d=best([-2,-3,-4,-1,-5,-6,-7,-8,-9,-10,-11,-12,-13,-14].map(n=>addD(ex,n)),180);
+    if(d)put(d,{k:'an:'+u.id,t:`Annale en conditions réelles · ${u.court}`,h:'annales',l:'3 h chrono, sans document',m:180,p:2})}
+  for(const u of byEx){const ex=A.ex[u.id],d=best([-1,-2,-3].map(n=>addD(ex,n)),60);
+    if(d)put(d,{k:'pg:'+u.id,t:`Relire fiches et pièges · ${u.court}`,h:u.id,l:'pas de nouveau chapitre',m:60,p:2})}
+  const queue={};ues.forEach(u=>queue[u.id]=allCh(u).map(c=>({u,c})));const rev=[];
+  for(let d=t0;d<=last;d=addD(d,1)){if(exDays.has(d))continue;
+    rev.sort((a,b)=>a.due<b.due?-1:1);
+    for(const r of rev.slice()){if(r.due>d)break;if(d>=r.lim){rev.splice(rev.indexOf(r),1);PM.reste+=r.x.m;continue}
+      if(cap[d]>=r.x.m-5){put(d,r.x);rev.splice(rev.indexOf(r),1)}}
+    const today_={};let g=0;
+    while(cap[d]>=A.dur-15&&g++<12){
+      const cand=ues.filter(u=>queue[u.id].length&&d<addD(A.ex[u.id],-1));if(!cand.length)break;
+      let bu=null,bs=-1;
+      for(const u of cand){const dl=addD(A.ex[u.id],-3);let c=0;for(let k=d;k<=dl;k=addD(k,1))c+=Math.max(0,info[k]?info[k].m:0);
+        let s=queue[u.id].length*A.dur/Math.max(c,1)+(d>dl?100:0);if(today_[u.id])s*=.5;if(s>bs){bs=s;bu=u}}
+      const{u,c}=queue[bu.id].shift();today_[u.id]=1;
+      put(d,{k:'n:'+c.id,t:`Apprendre · ${u.court} ch. ${c.num}`,h:c.id,l:c.titre,m:A.dur,p:1});
+      [[1,15],[3,10],[7,10]].forEach(([j,m])=>rev.push({due:addD(d,j),lim:A.ex[u.id],x:{k:`r${j}:`+c.id,t:`Revoir ${u.court} ch. ${c.num}`,h:c.id+'-cartes',l:`J+${j}`,m,p:0,rv:1}}))}}
+  const fc={};  for(let d=t0;d<=last;d=addD(d,1)){if(exDays.has(d))continue;const used={};
+    for(let g=0;g<2&&cap[d]>=30;g++){const c=ues.filter(u=>!queue[u.id].length&&A.ex[u.id]>d&&diff(d,A.ex[u.id])<=21&&!used[u.id]).sort((a,b)=>(fc[a.id]||0)-(fc[b.id]||0)||(A.ex[a.id]<A.ex[b.id]?-1:1));if(!c.length)break;
+      const u=c[0],m=Math.min(90,Math.floor(cap[d]/15)*15);used[u.id]=1;fc[u.id]=(fc[u.id]||0)+1;put(d,{k:'tr:'+u.id+':'+d,t:`S'entraîner · ${u.court}`,h:u.id,l:'exercices complets + QCM',m,p:1.5})}}
+  rev.forEach(r=>PM.reste+=r.x.m);ues.forEach(u=>PM.reste+=queue[u.id].length*A.dur);PM.nonAppris=ues.reduce((s,u)=>s+queue[u.id].length,0);
+  for(const d in cap)if(cap[d]<0&&!exDays.has(d))PM.manque+=-cap[d];PM.manque+=PM.reste;
+  for(const d in plan){plan[d].sort((a,b)=>a.p-b.p);let o=0;const at=(info[d]||{}).at||'09:00';
+    plan[d].forEach(x=>{if(x.fix)x.at=x.fix;else if(x.p===3)x.at='Moodle';else if(x.m){x.at=hm(at,o)+' – '+hm(at,o+x.m);o+=x.m}})}
   return plan;
 }
-const taskHTML=(d,x)=>{const k=d+'|'+x.k,on=!!S.done[k];return `<label class="task ${on?'done':''}"><input type="checkbox" data-k="${esc(k)}" ${on?'checked':''}><span><b>${esc(x.t)}</b>${x.l?`<br><span class="small mute">${esc(x.l)}</span>`:''}${x.h?` <a class="small" href="#${esc(x.h)}">ouvrir</a>`:''}</span></label>`};
-const bindTasks=()=>app.querySelectorAll('.task input').forEach(c=>c.onchange=()=>{S.done[c.dataset.k]=c.checked;save();c.closest('.task').classList.toggle('done',c.checked)});
+const taskHTML=(d,x)=>{const on=!!(S.done[x.k]||S.done[d+'|'+x.k]);const bits=[x.at?`<span class="tm">${esc(x.at)}</span>`:'',x.l?esc(x.l):'',x.m?fmin(x.m):'',x.h?`<a href="#${esc(x.h)}">ouvrir</a>`:''].filter(Boolean).join(' · ');if(x.rv)return `<label class="task rv ${on?'done':''}"><input type="checkbox" data-k="${esc(x.k)}" data-d="${esc(d)}" ${on?'checked':''}><span><a href="#${esc(x.h)}"><b>${esc(x.t)}</b></a> <span class="small mute">${esc(x.l)} · ${fmin(x.m)}</span></span></label>`;return `<label class="task ${on?'done':''} ${x.rv?'rv':''}"><input type="checkbox" data-k="${esc(x.k)}" data-d="${esc(d)}" ${on?'checked':''}><span><b>${esc(x.t)}</b>${x.rv?` <span class="small mute">${bits}</span>`:`<br><span class="small mute">${bits}</span>`}</span></label>`};
+const bindTasks=()=>app.querySelectorAll('.task input').forEach(c=>c.onchange=()=>{S.done[c.dataset.k]=c.checked;delete S.done[c.dataset.d+'|'+c.dataset.k];save();c.closest('.task').classList.toggle('done',c.checked)});
+let agN=14;
 function vAgenda(){
-  const A=S.agenda||{start:today(),ues:SMM.ues.map(u=>u.id),ex:Object.fromEntries(SMM.ues.map(u=>[u.id,(SMM.dates.find(e=>e.ue===u.id&&e.type==='Examen')||{}).date||'']))};
-  const plan=S.agenda?buildPlan():null;const t=today();
-  const days=plan?Object.keys(plan).sort().filter(d=>d>=t):[];
+  const A=normA(S.agenda);const plan=S.agenda?buildPlan():null;const t=today();
+  const last=Object.keys(PM.info||{}).sort().pop()||t;const days=[];if(plan)for(let d=t<A.start?A.start:t;d<=last;d=addD(d,1))days.push(d);
+  const optD=v=>DISPO.concat(DISPO.includes(+v)?[]:[+v]).sort((a,b)=>a-b).map(m=>`<option value="${m}" ${+v===m?'selected':''}>${m?fmin(m):'Aucune'}</option>`).join('');
+  const HRS=[];for(let h=6;h<=23;h++)HRS.push(pad(h)+':00',pad(h)+':30');const optH=v=>HRS.concat(HRS.includes(v)?[]:[v]).sort().map(x=>`<option ${x===v?'selected':''}>${x}</option>`).join('');
+  const optT=(v,L)=>L.map(x=>`<option ${x===v?'selected':''}>${x}</option>`).join('');
+  const perRow=p=>`<div class="pr"><input type="date" data-pf value="${p.from||''}" aria-label="Du"><input type="date" data-pt value="${p.to||''}" aria-label="Au"><select data-py>${optT(p.type,Object.keys(PTYPES))}</select><select data-pm>${optD(p.m)}</select><select data-pa aria-label="À partir de">${optH(p.at||'09:00')}</select><button type="button" class="btn s ghost" data-del aria-label="Supprimer">×</button></div>`;
+  let wk7=0;if(plan)for(let i=0;i<7;i++){const d=addD(t,i);(plan[d]||[]).forEach(x=>wk7+=x.m||0)}
+  const head=plan?`<div class="panel agsum"><div><b>${fmin(wk7)}</b><span class="small mute">de révision ces 7 prochains jours</span></div>${PM.manque>0?`<p class="warn">Il manque environ <b>${fmin(Math.round(PM.manque/30)*30||30)}</b> pour tout caser avant tes examens${PM.nonAppris?` (${PM.nonAppris} chapitre${PM.nonAppris>1?'s':''} non planifié${PM.nonAppris>1?'s':''})`:''}. Ajoute du temps dans ta semaine type, une période de vacances, ou réduis le temps par chapitre.</p>`:`<p class="ok small">Tout est planifié avant tes examens.</p>`}</div>`:'';
+  const dayHTML=d=>{const i=PM.info[d]||{},L=plan[d]||[],used=L.reduce((s,x)=>s+(x.m||0),0),lab=d===t?'Aujourd\'hui':fd(d);
+    if(!L.length)return `<div class="day off"><div class="d">${lab}<span class="dm">${esc(i.type||'')} · ${i.m?'rien de prévu':'pas de révision'}</span></div></div>`;
+    return `<div class="day ${d===t?'today':''}"><div class="d">${lab}<span class="dm">${esc(i.type||'')}${i.m?` · ${fmin(used)} / ${fmin(i.m)}`:''}${used>i.m+15?' <span class="over">chargé</span>':''}</span></div><div>${(()=>{const rv=L.filter(x=>x.rv);return (rv.length?`<div class="rvh small"><span class="tm">${rv[0].at.split(' – ')[0]} – ${rv[rv.length-1].at.split(' – ')[1]}</span> · Révisions rapides : flashcards + QCM</div>`:'')+L.map(x=>taskHTML(d,x)).join('')})()}</div></div>`};
   app.innerHTML=`<div class="crumb"><a href="#accueil">Accueil</a> › Agenda</div><h1>Agenda de révision</h1>
-  <p class="mute">Chaque chapitre est appris une fois, puis revu à J+1, J+3 et J+7 (méthode des J). Les 3 derniers jours avant un examen : annale chronométrée, puis relecture.</p>
-  <div class="two" style="margin-top:16px;align-items:start">
-   <form class="panel" id="af"><h3>Mes dates</h3>
-    <label class="small mute" for="ast">Je commence le</label><br><input type="date" id="ast" value="${A.start}"><br>
-    ${SMM.ues.map(u=>`<div style="display:flex;gap:10px;align-items:center;margin-top:10px;flex-wrap:wrap"><label style="flex:1;min-width:150px"><input type="checkbox" name="u" value="${u.id}" ${A.ues.includes(u.id)?'checked':''} style="accent-color:var(--red);width:18px;height:18px;vertical-align:-3px"> ${esc(u.court)}</label><input type="date" aria-label="Date d'examen ${esc(u.court)}" data-ex="${u.id}" value="${A.ex[u.id]||''}"></div>`).join('')}
-    <p class="small mute">Dates pré-remplies avec le calendrier officiel. Modifie-les si besoin.</p>
-    <button class="btn p" type="submit">${S.agenda?'Mettre à jour':'Créer mon agenda'}</button></form>
-   <div>${plan?(days.length?days.slice(0,14).map(d=>`<div class="day ${d===t?'today':''}"><div class="d">${d===t?'Aujourd\'hui':fd(d)}</div><div>${plan[d].map(x=>taskHTML(d,x)).join('')}</div></div>`).join(''):'<p class="mute">Plus rien de prévu : tous tes examens sont passés.</p>'):'<div class="panel"><p>Ton programme s\'affichera ici, jour par jour, dès que tu valides tes dates.</p></div>'}</div>
-  </div>`;
-  $('#af').onsubmit=e=>{e.preventDefault();S.agenda={start:$('#ast').value||today(),ues:[...app.querySelectorAll('[name=u]:checked')].map(x=>x.value),ex:Object.fromEntries([...app.querySelectorAll('[data-ex]')].map(x=>[x.dataset.ex,x.value]))};save();vAgenda()};
+  <p class="mute">Ton programme suit tes disponibilités : semaine type, vacances, jours sans révision. Chaque chapitre est appris puis revu à J+1, J+3 et J+7. Avant chaque examen : annale chronométrée et relecture.</p>
+  ${head}
+  <details class="grp set" ${S.agenda?'':'open'}><summary><span><b>Mes disponibilités</b><span class="small mute"> · semaine type, vacances, examens</span></span><span class="btn s go">${S.agenda?'Modifier':'Régler'}</span></summary>
+  <form id="af" class="grpin">
+   <h4>Ma semaine type</h4>
+   <div class="pre"><span class="small mute">Modèle :</span>${Object.entries(PRESETS).map(([k,p])=>`<button type="button" class="btn s ghost" data-pre="${k}">${p.nom}</button>`).join('')}</div>
+   <div class="wk"><div class="wr wh small mute"><span></span><span>Journée</span><span>Temps de révision</span><span>À partir de</span></div>
+   ${A.week.map((w,i)=>`<div class="wr"><b>${JL[i].slice(0,3)}.</b><select data-wt="${i}" aria-label="${JL[i]}">${optT(w[0],['Travail','Libre','Repos'])}</select><select data-wm="${i}" aria-label="Temps ${JL[i]}">${optD(w[1])}</select><select data-wa="${i}" aria-label="Début ${JL[i]}">${optH(w[2]||'09:00')}</select></div>`).join('')}</div>
+   <h4>Périodes particulières</h4>
+   <p class="small mute" style="margin:0 0 6px">Vacances, déplacement, semaine chargée au travail… Elles remplacent ta semaine type sur ces dates.</p>
+   <div id="pers">${A.per.map(perRow).join('')}</div>
+   <button type="button" class="btn s ghost" id="addp">+ Ajouter une période</button>
+   <h4>Mes examens</h4>
+   <label class="small mute" for="ast">Je commence le</label> <input type="date" id="ast" value="${A.start}">
+   ${SMM.ues.map(u=>`<div class="exr"><label><input type="checkbox" name="u" value="${u.id}" ${A.ues.includes(u.id)?'checked':''}> ${esc(u.court)}</label><input type="date" aria-label="Date d'examen ${esc(u.court)}" data-ex="${u.id}" value="${A.ex[u.id]||''}"></div>`).join('')}
+   <label class="small mute" for="adur" style="display:block;margin-top:10px">Temps pour apprendre un chapitre</label>
+   <select id="adur">${[45,60,75,90,120].map(m=>`<option value="${m}" ${A.dur===m?'selected':''}>${fmin(m)}</option>`).join('')}</select>
+   <div style="margin-top:14px"><button class="btn p" type="submit">${S.agenda?'Recalculer mon programme':'Créer mon programme'}</button></div>
+  </form></details>
+  <div class="days">${plan?(days.length?days.slice(0,agN).map(dayHTML).join('')+(days.length>agN?`<button class="btn s ghost" id="more">Voir les jours suivants</button>`:''):'<p class="mute">Plus rien de prévu : tous tes examens sont passés.</p>'):'<div class="panel"><p>Ton programme s\'affichera ici, jour par jour, dès que tu valides tes disponibilités.</p></div>'}</div>`;
+  const f=$('#af');
+  f.querySelectorAll('[data-pre]').forEach(b=>b.onclick=()=>{PRESETS[b.dataset.pre].w.forEach((w,i)=>{f.querySelector(`[data-wt="${i}"]`).value=w[0];f.querySelector(`[data-wm="${i}"]`).innerHTML=optD(w[1]);f.querySelector(`[data-wa="${i}"]`).innerHTML=optH(w[2])})});
+  f.querySelectorAll('[data-wt]').forEach(s=>s.onchange=()=>{const m=f.querySelector(`[data-wm="${s.dataset.wt}"]`);if(s.value==='Repos')m.value='0';else if(m.value==='0')m.value=s.value==='Libre'?'240':'90'});
+  const bindPer=()=>{f.querySelectorAll('[data-del]').forEach(b=>b.onclick=()=>b.closest('.pr').remove());
+    f.querySelectorAll('[data-py]').forEach(s=>s.onchange=()=>{const r=s.closest('.pr'),d=PTYPES[s.value];r.querySelector('[data-pm]').innerHTML=optD(d[0]);r.querySelector('[data-pa]').innerHTML=optH(d[1])})};
+  $('#addp').onclick=()=>{$('#pers').insertAdjacentHTML('beforeend',perRow({from:t,to:addD(t,6),type:'Vacances',m:300,at:'09:30'}));bindPer()};bindPer();
+  f.onsubmit=e=>{e.preventDefault();
+    S.agenda={start:$('#ast').value||today(),ues:[...f.querySelectorAll('[name=u]:checked')].map(x=>x.value),ex:Object.fromEntries([...f.querySelectorAll('[data-ex]')].map(x=>[x.dataset.ex,x.value])),
+      week:JL.map((_,i)=>[f.querySelector(`[data-wt="${i}"]`).value,+f.querySelector(`[data-wm="${i}"]`).value,f.querySelector(`[data-wa="${i}"]`).value||'09:00']),
+      per:[...f.querySelectorAll('.pr')].map(r=>({from:r.querySelector('[data-pf]').value,to:r.querySelector('[data-pt]').value||r.querySelector('[data-pf]').value,type:r.querySelector('[data-py]').value,m:+r.querySelector('[data-pm]').value,at:r.querySelector('[data-pa]').value})).filter(p=>p.from).map(p=>p.to<p.from?{...p,to:p.from}:p),
+      dur:+$('#adur').value};
+    save();agN=14;vAgenda();scrollTo(0,0)};
+  const mo=$('#more');if(mo)mo.onclick=()=>{agN+=14;vAgenda()};
   bindTasks();
 }
 /* ---------- Annales ---------- */
