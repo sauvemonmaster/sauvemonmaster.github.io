@@ -631,14 +631,14 @@ function vSimu(){
   </tbody></table><p class="small mute">Coefficients à 1 par défaut : modifie-les si ton relevé indique des crédits différents. Laisse vide une note que tu n'as pas encore.</p><button class="btn s" id="rz">Tout effacer</button></div>
   <div class="panel" style="text-align:center"><div class="small mute">Moyenne du semestre</div><div class="res" id="moy">—</div><div id="verd" style="margin-top:8px"></div></div></div>`;
   const num=v=>v===''||v==null?null:Math.max(0,Math.min(20,+v));
-  const calc=()=>{let tot=0,co=0,low=false,all=true;
+  const calc=()=>{let tot=0,co=0,low=false,lowEx=false,all=true;
     for(const u of SMM.ues){const n=S.notes[u.id]||{};const cc=['d1','d2','qcu'].map(k=>num(n[k])).filter(x=>x!=null);const ccm=cc.length?cc.reduce((a,b)=>a+b,0)/cc.length:null;const ex=num(n.ex);
       let note=null;if(ex!=null&&ccm!=null)note=N.examen*ex+N.cc*ccm;else if(ex!=null)note=ex;
       $('#n-'+u.id).innerHTML=note==null?'—':`<b class="${note<6?'':''}" style="color:${note<6?'var(--red)':note>=10?'var(--ok)':'inherit'}">${note.toFixed(2)}</b>`;
-      $('#need-'+u.id).textContent=ccm!=null&&ex==null?`CC ${ccm.toFixed(2)} · il te faut ${Math.max(0,(10-N.cc*ccm)/N.examen).toFixed(2)} à l'examen pour 10, ${Math.max(0,(6-N.cc*ccm)/N.examen).toFixed(2)} pour éviter la note éliminatoire`:'';
-      const c=+(S.coef[u.id]||1);if(note!=null){tot+=note*c;co+=c;if(note<6)low=true}else all=false}
+      $('#need-'+u.id).textContent=ccm!=null&&ex==null?`CC ${ccm.toFixed(2)} · il te faut ${Math.max(0,(10-N.cc*ccm)/N.examen).toFixed(2)} à l'examen pour 10, et au moins ${Math.max(6,(6-N.cc*ccm)/N.examen).toFixed(2)} à l'examen pour éviter l'élimination`:(ex!=null&&ex<6?'Examen sous 6 : éliminatoire':'');
+      const c=+(S.coef[u.id]||1);if(note!=null){tot+=note*c;co+=c;if(note<6)low=true;if(ex!=null&&ex<6)lowEx=true}else all=false}
     const m=co?tot/co:null;$('#moy').textContent=m==null?'—':m.toFixed(2);
-    $('#verd').innerHTML=m==null?'<span class="mute">Saisis tes notes.</span>':low?'<span class="tag r">Une note d\'UE sous 6 : semestre non validé</span>':m>=10?`<span class="tag g">${all?'Semestre validé':'En bonne voie'}</span>`:'<span class="tag r">Sous 10 : semestre non validé</span>'};
+    $('#verd').innerHTML=m==null?'<span class="mute">Saisis tes notes.</span>':lowEx?'<span class="tag r">Une note d\'examen écrit sous 6 : semestre non validé</span>':low?'<span class="tag r">Une note d\'UE sous 6 : semestre non validé</span>':m>=10?`<span class="tag g">${all?'Semestre validé':'En bonne voie'}</span>`:'<span class="tag r">Sous 10 : semestre non validé</span>'};
   app.querySelectorAll('[data-k]').forEach(i=>i.oninput=()=>{(S.notes[i.dataset.u]=S.notes[i.dataset.u]||{})[i.dataset.k]=i.value===''?null:+i.value;save();calc()});
   app.querySelectorAll('[data-c]').forEach(i=>i.oninput=()=>{S.coef[i.dataset.c]=+i.value||1;save();calc()});
   $('#rz').onclick=()=>{S.notes={};save();vSimu()};

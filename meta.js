@@ -18,7 +18,7 @@ SMM.dates = [
 SMM.notation = {
   examen: 0.7, cc: 0.3,
   ccDetail: ["Devoir 1 (Deli)", "Devoir 2 (Deli)", "QCU Moodle"],
-  regle: "Semestre validé avec une moyenne générale ≥ 10/20 et aucune note d'UE < 6/20. Les semestres ne se compensent pas."
+  regle: "Semestre validé avec une moyenne ≥ 10/20, aucune note d'examen écrit < 6/20 et aucune moyenne d'UE < 6/20. Ni les semestres ni les années ne se compensent."
 };
 
 SMM.ues = [
