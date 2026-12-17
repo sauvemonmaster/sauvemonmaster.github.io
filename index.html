@@ -314,13 +314,13 @@ async function vUE(u){
 const BULB='<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M9 18h6M10 22h4M12 2a7 7 0 0 0-4 12.7c.6.5 1 1.3 1 2.3h6c0-1 .4-1.8 1-2.3A7 7 0 0 0 12 2z"/></svg>';
 const TABS=[['fiche','Fiche'],['notions','Notions'],['cartes','Flashcards'],['qcm','QCM'],['exos','Exercices']];
 async function vChap(id,tab){
-  const f=findCh(id);const d=await loadCh(id);
+  const f=findCh(id);const d=await loadCh(id);if(d&&d.nofiche&&(tab==='fiche'||tab==='cartes'))tab='notions';
   S.last=id+'-'+tab;save();
   const head=`<div class="crumb"><a href="#accueil">Accueil</a> › <a href="#${f.u.id}">${esc(f.u.court)}</a> › Ch. ${f.c.num}</div>
   <h1>${esc(f.c.titre)}</h1>`;
   if(!d){app.innerHTML=head+`<div class="panel" style="margin-top:20px"><h3>En préparation</h3><p>Ce chapitre sera rédigé à partir de ton cours, comme la Finance. En attendant, travaille-le dans ton fascicule.</p><a class="btn" href="#${f.u.id}">Retour à la matière</a></div>`;return}
   app.innerHTML=head+`<p class="mute small" style="margin-top:6px">${esc(d.source)}</p>
-  <div class="tabs">${TABS.map(([k,l])=>`<a href="#${id}-${k}" class="${k===tab?'on':''}">${l}</a>`).join('')}</div><div id="tab"></div>
+  <div class="tabs">${TABS.filter(t=>!(d.nofiche&&(t[0]==='fiche'||t[0]==='cartes'))).map(([k,l])=>`<a href="#${id}-${k}" class="${k===tab?'on':''}">${l}</a>`).join('')}</div><div id="tab"></div>
   <div class="acts" style="margin-top:28px">${prevNext(f)}</div>`;
   const el=$('#tab');
   ({fiche:tFiche,notions:tNotions,cartes:tCartes,qcm:tQcm,exos:tExos})[tab](el,id,d);
