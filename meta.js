@@ -52,10 +52,8 @@ SMM.ues = [
         { id: "fin-11", num: 11, titre: "Les approches patrimoniales et mixtes", dossier: "Dossier 3" },
         { id: "fin-12", num: 12, titre: "Autres évaluations particulières", dossier: "Dossier 3" },
         { id: "fin-13", num: 13, titre: "Synthèse et comparaison des méthodes", dossier: "Dossier 3" }
-      ]},
-      { nom: "Cours prépa finance — Révisions et automatismes (webconférence S5)", chapitres: [
-        { id: "fin-14", num: 14, titre: "Cours prépa finance : révisions et automatismes", dossier: "Webconférence S5" }
       ]}
+
     ]
   },
   {
@@ -118,7 +116,7 @@ SMM.ues = [
 ];
 
 /* Chapitres déjà rédigés (les autres affichent « en préparation ») */
-SMM.dispo = ["fin-1", "fin-2", "fin-3", "fin-4", "fin-5", "fin-6", "fin-7", "fin-8", "fin-9", "fin-10", "fin-11", "fin-12", "fin-13", "fin-14", "cg-1", "cg-2", "cg-3", "cg-4", "cg-5", "cg-6", "msi-1", "msi-2", "msi-3", "msi-4", "msi-5", "msi-6", "msi-7", "msi-8", "msi-9", "msi-10", "msi-11", "msi-12", "msi-13", "msi-14", "msi-15", "ang-1", "ang-2", "ang-3", "ang-4", "ang-5", "ang-6"];
+SMM.dispo = ["fin-1", "fin-2", "fin-3", "fin-4", "fin-5", "fin-6", "fin-7", "fin-8", "fin-9", "fin-10", "fin-11", "fin-12", "fin-13", "cg-1", "cg-2", "cg-3", "cg-4", "cg-5", "cg-6", "msi-1", "msi-2", "msi-3", "msi-4", "msi-5", "msi-6", "msi-7", "msi-8", "msi-9", "msi-10", "msi-11", "msi-12", "msi-13", "msi-14", "msi-15", "ang-1", "ang-2", "ang-3", "ang-4", "ang-5", "ang-6"];
 
 /* Annales présentes dans ton dossier Cnam (S = sujet, C = corrigé) */
 SMM.annales = {
