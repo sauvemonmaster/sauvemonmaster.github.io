@@ -41,13 +41,13 @@ table{border-collapse:collapse;width:100%;font-size:15px}th,td{text-align:left;p
 .warn{background:var(--redbg);border-radius:10px;padding:10px 14px}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 
-#splash{position:fixed;inset:0;z-index:99999;background:linear-gradient(135deg,#b3002a,#d8123f);display:flex;flex-direction:column;align-items:center;justify-content:center;color:#fff;transition:opacity 1s ease,visibility 1s}
+#splash{position:fixed;inset:0;z-index:99999;background:linear-gradient(135deg,#b3002a,#d8123f);display:flex;flex-direction:column;align-items:center;justify-content:center;color:#fff;transition:opacity .7s ease,visibility .7s}
 #splash.out{opacity:0;visibility:hidden}
-#splash .lg{width:76px;height:76px;border-radius:20px;background:#fff;color:#c4002b;display:flex;align-items:center;justify-content:center;font:800 44px Inter,system-ui;animation:spPop 1.2s cubic-bezier(.2,1.4,.4,1) both}
+#splash .lg{width:76px;height:76px;border-radius:20px;background:#fff;color:#c4002b;display:flex;align-items:center;justify-content:center;font:800 44px Inter,system-ui;animation:spPop .9s cubic-bezier(.2,1.4,.4,1) both}
 #splash .nm{margin-top:22px;font:700 clamp(28px,7vw,52px) Inter,system-ui;letter-spacing:.01em;display:flex}
-#splash .nm span{opacity:0;transform:translateY(14px);animation:spL .8s ease forwards}
-#splash .sb{margin-top:10px;font:500 14px Inter,system-ui;letter-spacing:.14em;text-transform:uppercase;opacity:0;animation:spL .9s ease 3.6s forwards}
-#splash .sg{position:absolute;bottom:28px;left:0;right:0;text-align:center;font:500 13px Inter,system-ui;letter-spacing:.06em;opacity:0;animation:spL .9s ease 4.6s forwards}
+#splash .nm span{opacity:0;transform:translateY(14px);animation:spL .6s ease forwards}
+#splash .sb{margin-top:10px;font:500 14px Inter,system-ui;letter-spacing:.14em;text-transform:uppercase;opacity:0;animation:spL .6s ease 2.4s forwards}
+#splash .sg{position:absolute;bottom:28px;left:0;right:0;text-align:center;font:500 13px Inter,system-ui;letter-spacing:.06em;opacity:0;animation:spL .6s ease 2.9s forwards}
 @keyframes spPop{from{transform:scale(.3) rotate(-12deg);opacity:0}to{transform:none;opacity:1}}
 @keyframes spL{to{opacity:1;transform:none}}
 @media (prefers-reduced-motion:reduce){#splash *{animation-duration:.01s!important;animation-delay:0s!important}}
@@ -56,8 +56,8 @@ table{border-collapse:collapse;width:100%;font-size:15px}th,td{text-align:left;p
 <body>
 <div id="splash" aria-hidden="true"><div class="lg">S</div><div class="nm" id="spn"></div><div class="sb">Master CCA · Cnam-Intec</div><div class="sg">© 2026 Ali Mroivili Ela · Tous droits réservés</div></div>
 <script>(function(){var e=document.getElementById('splash');try{if(sessionStorage.getItem('smm.splash')){e.remove();return}sessionStorage.setItem('smm.splash','1')}catch(x){}
-var n=document.getElementById('spn');'sauvemonmaster'.split('').forEach(function(c,i){var s=document.createElement('span');s.textContent=c;s.style.animationDelay=(1.1+i*0.16)+'s';n.appendChild(s)});
-setTimeout(function(){e.classList.add('out');setTimeout(function(){e.remove()},1100)},7000)})();</script>
+var n=document.getElementById('spn');'sauvemonmaster'.split('').forEach(function(c,i){var s=document.createElement('span');s.textContent=c;s.style.animationDelay=(.5+i*0.1)+'s';n.appendChild(s)});
+var f=function(){e.classList.add('out');setTimeout(function(){e.remove()},800)};e.onclick=f;setTimeout(f,4500)})();</script>
 
 <style>
 header{background:var(--band);color:#fff;position:sticky;top:0;z-index:20}
