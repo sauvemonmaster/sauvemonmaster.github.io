@@ -111,9 +111,10 @@ header{background:var(--band);color:#fff;position:sticky;top:0;z-index:20}
 <main id="app" class="wrap" tabindex="-1"><p class="mute">Chargement…</p></main>
 
 <style>
-.tabs{display:flex;gap:4px;border-bottom:1px solid var(--line);margin:22px 0 22px;overflow-x:auto}
-.tabs a{padding:12px 14px;text-decoration:none;font-weight:600;color:var(--mute);border-bottom:3px solid transparent;white-space:nowrap}
+.tabs{display:flex;flex-wrap:wrap;gap:2px 8px;border-bottom:1px solid var(--line);margin:18px 0 20px}
+.tabs a{padding:8px 6px;font-size:13px;text-decoration:none;font-weight:600;color:var(--mute);border-bottom:3px solid transparent;white-space:nowrap}
 .tabs a.on{color:var(--ink);border-color:var(--red)}
+.src{font-size:10px;font-weight:600;color:var(--red);opacity:.55;margin-left:6px;white-space:nowrap;letter-spacing:.2px;font-family:Inter,system-ui,sans-serif}.fq{font-size:12px;color:var(--mute);margin:4px 0 2px}.fgh{color:var(--red)!important;border-bottom:2px solid var(--redbg);margin:0 6px 4px}.fcard{margin:10px 0;border-left:4px solid var(--red);background:var(--bg)}.fnm{color:var(--red)}.fform{background:var(--redbg);border-radius:10px;padding:8px 12px;margin:8px 0}.fex{margin-top:8px}.fex summary{color:var(--red);cursor:pointer}.fans{margin:6px 0 0;padding:8px 10px;border-left:3px solid var(--red);background:var(--redbg);border-radius:0 8px 8px 0}
 .part{margin-top:18px;border-radius:20px;padding:6px 8px 8px;background:light-dark(#f4f4f6b3,#1c1c20b3);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border:1px solid light-dark(#ffffffcc,#ffffff12)}
 .part>h3{font-size:15px;font-weight:700;color:var(--mute);padding:10px 10px 6px;font-family:Inter}
 .chrow{display:grid;grid-template-columns:34px minmax(0,1fr) auto;gap:12px;align-items:center;padding:10px 12px;border-radius:14px;text-decoration:none;font-size:15px;line-height:1.3;background:light-dark(#ffffffa6,#ffffff0d);border:1px solid light-dark(#ffffffcc,#ffffff14);box-shadow:0 1px 3px #0000000d;transition:transform .12s}
@@ -339,10 +340,10 @@ async function vChap(id,tab){
   <h1>${esc(f.c.titre)}</h1>`;
   if(!d){app.innerHTML=head+`<div class="panel" style="margin-top:20px"><h3>En préparation</h3><p>Ce chapitre sera rédigé à partir de ton cours, comme la Finance. En attendant, travaille-le dans ton fascicule.</p><a class="btn" href="#${f.u.id}">Retour à la matière</a></div>`;return}
   app.innerHTML=head+`<p class="mute small" style="margin-top:6px">${esc(d.source)}</p>
-  <div class="tabs">${[['fiche','Fiche'],['notions','Notions'],['qcm','QCM'],['@fo','Formules'],['exos','Exercices'],['@cas','Examen blanc']].filter(t=>!(d.nofiche&&t[0]==='fiche')).filter(t=>t[0]==='@fo'?(SMM.formules||{})[f.u.id]:t[0]==='@cas'?(SMM.cas||{})[f.u.id]:true).map(([k,l])=>`<a href="#${k==='@fo'?f.u.id+'-formules':k==='@cas'?f.u.id+'-cas':id+'-'+k}" class="${k===tab?'on':''}">${l}</a>`).join('')}</div><div id="tab"></div>
+  <div class="tabs">${[['fiche','Fiche'],['notions','Notions'],['qcm','QCM'],['fo','Formules'],['exos','Exercices'],['@cas','Examen blanc']].filter(t=>!(d.nofiche&&t[0]==='fiche')).filter(t=>t[0]==='fo'?chForm(f.u.id,id).length:t[0]==='@cas'?(SMM.cas||{})[f.u.id]:true).map(([k,l])=>`<a href="#${k==='@cas'?f.u.id+'-cas':id+'-'+k}" class="${k===tab?'on':''}">${l}</a>`).join('')}</div><div id="tab"></div>
   <div class="acts" style="margin-top:28px">${prevNext(f)}</div>`;
   const el=$('#tab');
-  ({fiche:tFiche,notions:tNotions,cartes:tCartes,qcm:tQcm,exos:tExos})[tab](el,id,d);
+  ({fiche:tFiche,notions:tNotions,cartes:tCartes,qcm:tQcm,exos:tExos,fo:tFo})[tab](el,id,d);
   math(el);
 }
 function prevNext(f){const l=allCh(f.u);const i=l.findIndex(c=>c.id===f.c.id);return (i>0?`<a class="btn" href="#${l[i-1].id}">← Ch. ${l[i-1].num}</a>`:'')+(i<l.length-1?`<a class="btn" href="#${l[i+1].id}">Ch. ${l[i+1].num} →</a>`:'')}
@@ -438,7 +439,7 @@ function tExos(el,id,d){
   const mini=(d.mini||[]).map((g,gi)=>`<details class="grp"><summary><span>${g.ni!==undefined?`<span class="num">Notion ${g.ni+1}</span> `:''}<b>${g.g}</b><span class="small mute"> · ${g.items.length} exercice${g.items.length>1?'s':''}</span></span><span class="btn s p go">S'exercer</span></summary><div class="grpin">${g.items.map((x,ii)=>`<div class="mi">${g.mix?`<div class="tag" style="margin-bottom:6px">${x.n}</div>`:''}<p style="margin:0">${x.q}</p><button class="btn s" data-mr="${gi}-${ii}">Voir la réponse</button><div class="mr" hidden data-mrr="${gi}-${ii}">${x.r}</div></div>`).join('')}</div></details>`).join('');
   el.innerHTML=(mini?`<h2 class="sec" style="margin-top:0">S'exercer sur les notions</h2><p class="mute small">Des petits exercices rapides pour chaque notion. Ouvre une notion, réponds de tête, puis vérifie.</p>${mini}`:'')+
   `<h2 class="sec">Exercices complets</h2><p class="mute small">Écris ta réponse au brouillon (ou dans la case), puis compare avec la correction. « Type examen » reprend le format actuel : poser le calcul, repérer l'erreur, justifier.</p>`+lv.map(l=>{const xs=d.exos.map((x,i)=>[x,i]).filter(([x])=>x.n===l);if(!xs.length)return'';
-    return `<h3 class="sec">${l}</h3>`+xs.map(([x,i])=>{const k=id+':'+i,st=S.exos[k];return `<div class="exo"><div class="h" style="display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap"><h3>${x.t}</h3>${st?`<span class="tag ${st==='ok'?'g':'r'}">${st==='ok'?'Réussi':'À retravailler'}</span>`:''}</div><p>${x.e}</p><textarea aria-label="Ma réponse" placeholder="Ma réponse…"></textarea><div class="acts"><button class="btn" data-c="${i}">Voir la correction</button></div><div class="cor" hidden data-cor="${i}"><b>Correction</b><p>${x.c}</p><div class="acts"><button class="btn s" data-st="ok" data-i="${i}">Je l'avais</button><button class="btn s" data-st="ko" data-i="${i}">À retravailler</button></div></div></div>`}).join('')}).join('');
+    return `<h3 class="sec">${l}</h3>`+xs.map(([x,i])=>{const k=id+':'+i,st=S.exos[k];return `<div class="exo"><div class="h" style="display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap"><h3>${exT(x.t)}</h3>${st?`<span class="tag ${st==='ok'?'g':'r'}">${st==='ok'?'Réussi':'À retravailler'}</span>`:''}</div><p>${x.e}</p><textarea aria-label="Ma réponse" placeholder="Ma réponse…"></textarea><div class="acts"><button class="btn" data-c="${i}">Voir la correction</button></div><div class="cor" hidden data-cor="${i}"><b>Correction</b><p>${x.c}</p><div class="acts"><button class="btn s" data-st="ok" data-i="${i}">Je l'avais</button><button class="btn s" data-st="ko" data-i="${i}">À retravailler</button></div></div></div>`}).join('')}).join('');
   el.onclick=e=>{const b=e.target.closest('button');if(!b)return;
     if(b.dataset.mr){const r=el.querySelector(`[data-mrr="${b.dataset.mr}"]`);r.hidden=!r.hidden;b.textContent=r.hidden?'Voir la réponse':'Masquer';return}
     if(b.dataset.c!==undefined){const c=el.querySelector(`[data-cor="${b.dataset.c}"]`);c.hidden=!c.hidden;b.textContent=c.hidden?'Voir la correction':'Masquer la correction';return}
@@ -691,34 +692,44 @@ async function vAnnale(u,id){
   <p class="mute small">${e.c?'Sujet retranscrit. Réponds d\'abord, puis clique sur « Corriger ».':'Sujet seul : ton dossier ne contient pas le corrigé officiel de cette session.'}</p>
   ${e.items.map(i=>{if(i.t==='h')return `<h3 style="margin:18px 0 6px">${esc(i.x)}</h3>`;
    if(i.t==='c')return `<div class="panel" style="margin:8px 0;max-height:320px;overflow:auto"><div style="${box}">${esc(i.x)}</div></div>`;
-   nq++;return `<div class="panel" style="margin:10px 0"><div style="${box}"><b>${esc(i.x)}</b></div>${i.c?`<details style="margin-top:8px"><summary><b>Corriger</b></summary><div style="${box};margin-top:8px;padding:8px;border-left:3px solid var(--acc,#2563eb)">${esc(i.c)}</div></details>`:''}</div>`}).join('')}
+   nq++;return `<div class="panel" style="margin:10px 0"><div style="${box}"><b>${esc(i.x)}</b></div>${i.c?`<details style="margin-top:8px"><summary><b>Corriger</b></summary><div style="${box};margin-top:8px;padding:8px;border-left:3px solid var(--red)">${esc(i.c)}</div></details>`:''}</div>`}).join('')}
   ${e.full?`<details class="panel" style="margin-top:14px"><summary><b>Corrigé complet de la session</b></summary><div style="${box};margin-top:8px">${esc(e.full)}</div></details>`:''}
   <div class="acts" style="margin-top:14px"><a class="btn s" href="#annales">← Toutes les annales</a></div>`;
 }
 /* ---------- Simulateur ---------- */
+const FCH={finance:{g:[['fin-1'],['fin-3'],['fin-2'],['fin-3'],['fin-6','fin-7'],['fin-6'],['fin-13']],i:{"Droit préférentiel de souscription (DPS)":['fin-7'],"Valeur de la dette financière (VDF)":['fin-9','fin-13'],"Endettement financier net (EFN)":['fin-9','fin-13'],"FTDE":['fin-9','fin-13'],"VGE à partir des FTDE":['fin-9','fin-13'],"VGE à partir de la VDF et de la VCP":['fin-9','fin-13'],"Valeur des capitaux propres (VCP)":['fin-9','fin-13'],"PER":['fin-10','fin-13'],"Méthode des comparables (multiple)":['fin-10','fin-13'],"Goodwill":['fin-11','fin-13'],"ANC, valeur de rendement, méthode des praticiens":['fin-11','fin-13']}},cg:{g:[['cg-6'],['cg-1'],['cg-1','cg-6']]},msi:{g:[['msi-10'],['msi-9','msi-10'],['msi-10']]},anglais:{g:[['ang-2']]}};
+function chForm(ue,id){const F=(SMM.formules||{})[ue],M=FCH[ue];if(!F||!M)return[];
+  return F.groupes.map((g,gi)=>({h:g.h,items:g.items.filter(it=>((M.i||{})[it.n]||M.g[gi]||[]).includes(id))})).filter(g=>g.items.length)}
+const fgroups=G=>G.map(g=>`<div class="part"><h3 class="fgh">${esc(g.h)}</h3>${g.items.map(it=>`<div class="panel fcard"><div style="display:flex;gap:8px;align-items:baseline;flex-wrap:wrap"><b class="fnm">${esc(it.n)}</b></div>
+    <div class="fform" style="overflow-x:auto;font-size:1.05em">$${it.f}$</div>
+    ${it.q?`<p class="fq">${esc(it.q)}</p>`:''}
+    ${(it.ex||[]).map(e=>`<details class="fex"><summary><b>Petit exercice</b> · ${esc(e[0].replace(/^\[[^\]]*\]\s*/,''))}</summary><p class="small fans">${esc(e[1])}</p></details>`).join('')}</div>`).join('')}</div>`).join('');
+function tFo(el,id,d){const f=findCh(id);const G=chForm(f.u.id,id);
+  el.innerHTML=`<p class="mute">Toutes les formules de ce chapitre, avec un petit exercice. Les formules des autres chapitres sont dans <a href="#${f.u.id}-formules">les formules de la matière</a>.</p>${fgroups(G)}`;}
 function vFormules(u){
   const F=(SMM.formules||{})[u.id];if(!F){location.hash='#'+u.id;return}
-  const grp=F.groupes.map(g=>`<div class="part"><h3>${esc(g.h)}</h3>${g.items.map(it=>`<div class="panel fcard" style="margin:10px 0"><div style="display:flex;gap:8px;align-items:baseline;flex-wrap:wrap"><b>${esc(it.n)}</b>${it.t?`<span class="tag">Examen blanc ${esc(it.t)}</span>`:''}</div>
-    <div class="fform" style="overflow-x:auto;padding:6px 0;font-size:1.05em">$${it.f}$</div>
-    <p class="small" style="margin:4px 0">${esc(it.q)}</p>
-    ${(it.ex||[]).map(e=>`<details class="fex" style="margin-top:8px"><summary><b>Petit exercice</b> · ${esc(e[0])}</summary><p class="small" style="margin:6px 0 0;padding:8px;border-left:3px solid var(--acc,#2563eb)">${esc(e[1])}</p></details>`).join('')}</div>`).join('')}</div>`).join('');
-  app.innerHTML=`<div class="crumb"><a href="#accueil">Accueil</a> › <a href="#${u.id}">${esc(u.court)}</a> › Formules</div><h1>${esc(u.nom)}</h1>${ueTabs(u,'fo')}<h2 class="sec">${esc(F.titre)}</h2><p class="mute">${esc(F.intro)}</p>${grp}`;
+  app.innerHTML=`<div class="crumb"><a href="#accueil">Accueil</a> › <a href="#${u.id}">${esc(u.court)}</a> › Formules</div><h1>${esc(u.nom)}</h1>${ueTabs(u,'fo')}<h2 class="sec">${esc(F.titre)}</h2><p class="mute">${esc(F.intro)}</p>${fgroups(F.groupes)}`;
 }
+const srcOf=t=>{const labs=[];const out=String(t).replace(/\s*\(((?:examens?|format|style)\b[^)]*)\)/gi,(m,g)=>{const l=g.toLowerCase(),yy=(g.match(/\b(20\d\d)\b/)||[])[1];
+  if(/^(examens?|format)\b/.test(l))labs.push('Annale'+(yy?' '+yy:''));else{if(/examens/.test(l))labs.push('Annale');if(/application/.test(l))labs.push('Application');if(/devoir|qcm/.test(l))labs.push('Devoir');if(/\bcas\b/.test(l))labs.push('Cours')}return''});
+  return{t:out,s:[...new Set(labs)]}};
+const exT=t=>{const q=srcOf(t);return q.t+(q.s.length?` <span class="src">${q.s.join(' · ')}</span>`:'')};
+const casH=h=>String(h).replace(/(<h4[^>]*>Exercice \d+ · )(.*?)(<\/h4>)/g,(m,a,b,c)=>a+exT(b)+c);
 function vCas(u,cid){
   const L=(SMM.cas||{})[u.id];if(!L){location.hash='#'+u.id;return}
   const c=cid&&L.find(x=>x.id===cid);
   if(!c){app.innerHTML=`<div class="crumb"><a href="#accueil">Accueil</a> › <a href="#${u.id}">${esc(u.court)}</a> › Examen blanc</div><h1>${esc(u.nom)}</h1>${ueTabs(u,'cas')}
   <p class="mute">${L.length} cas pour t'entraîner dans les conditions de l'examen, avec chronomètre et corrigé. Choisis un cas.</p>
-  ${L.map(x=>`<a class="chrow" href="#${u.id}-cas-${x.id}"><span class="n">${L.indexOf(x)+1}</span><span><b>${esc(x.titre.replace(/^Cas \d+ · /,''))}</b><span class="kw">${esc(x.dureeTxt)} · ${x.parties.length} parties</span></span></a>`).join('')}`;return}
+  ${L.map(x=>`<a class="chrow" href="#${u.id}-cas-${x.id}"><span class="n">${L.indexOf(x)+1}</span><span><b>${esc(srcOf(x.titre.replace(/^Cas \d+ · /,'')).t)}</b><span class="kw">${esc(x.dureeTxt)} · ${x.parties.length} parties</span></span></a>`).join('')}`;return}
   let tm=null;
   const fm=s=>{const h=Math.floor(s/3600),m=Math.floor(s%3600/60),x=s%60;return h+' h '+String(m).padStart(2,'0')+' min '+String(x).padStart(2,'0')+' s'};
-  app.innerHTML=`<div class="crumb"><a href="#accueil">Accueil</a> › <a href="#${u.id}">${esc(u.court)}</a> › <a href="#${u.id}-cas">Examen blanc</a></div><h1>${esc(c.titre)}</h1>
+  app.innerHTML=`<div class="crumb"><a href="#accueil">Accueil</a> › <a href="#${u.id}">${esc(u.court)}</a> › <a href="#${u.id}-cas">Examen blanc</a></div><h1>${esc(srcOf(c.titre).t)}</h1>
   <p class="mute">${esc(c.source)}</p>
   <div class="panel"><p class="small" style="margin:0 0 6px"><b>Conditions :</b> durée ${esc(c.dureeTxt)} · ${esc(c.docs)}</p><p class="small" style="margin:0">${esc(c.conseil)}</p>
   <div style="display:flex;gap:10px;align-items:center;margin-top:10px;flex-wrap:wrap"><button class="btn" id="cstart">Démarrer le chronomètre</button><span id="ctime" style="font-weight:700;font-size:1.2em">${fm(c.duree*60)}</span></div></div>
   ${c.article?`<details class="panel" style="margin-top:14px" open><summary><b>Texte de l'examen</b></summary>${c.article}</details>`:''}
-  ${c.parties.map(p=>`<div class="panel" style="margin-top:14px"><h3 style="margin:0 0 4px">${esc(p.h)}</h3><p class="small mute" style="margin:0 0 8px">${esc(p.pts)}${p.min?' · durée conseillée '+esc(p.min):''}</p><div class="cenonce">${p.e}</div>
-  <details style="margin-top:10px"><summary><b>Voir le corrigé</b></summary><div class="ccorr" style="margin-top:8px;padding:8px;border-left:3px solid var(--acc,#2563eb)">${p.c}</div></details></div>`).join('')}
+  ${c.parties.map(p=>`<div class="panel" style="margin-top:14px"><h3 style="margin:0 0 4px">${esc(p.h)}</h3><p class="small mute" style="margin:0 0 8px">${esc(p.pts)}${p.min?' · durée conseillée '+esc(p.min):''}</p><div class="cenonce">${casH(p.e)}</div>
+  <details style="margin-top:10px"><summary><b>Voir le corrigé</b></summary><div class="ccorr" style="margin-top:8px;padding:8px;border-left:3px solid var(--red)">${casH(p.c)}</div></details></div>`).join('')}
   <p class="small mute" style="margin-top:14px">${esc(c.note)}</p>`;
   const b=$('#cstart'),t=$('#ctime');let r=c.duree*60;
   b.onclick=()=>{if(tm){clearInterval(tm);tm=null;b.textContent='Reprendre';return}
@@ -765,7 +776,7 @@ async function route(){
   else if((m=h.match(/^([a-z]+)-ann-(.+)$/))&&UE(m[1]))await vAnnale(UE(m[1]),m[2]);
   else if((m=h.match(/^([a-z]+)-formules$/))&&UE(m[1]))vFormules(UE(m[1]));
   else if((m=h.match(/^([a-z]+)-cas(?:-(.+))?$/))&&UE(m[1]))vCas(UE(m[1]),m[2]);
-  else if((m=h.match(/^([a-z]+-\d+)(?:-(fiche|notions|cartes|qcm|exos))?$/))&&findCh(m[1]))await vChap(m[1],m[2]||'fiche');
+  else if((m=h.match(/^([a-z]+-\d+)(?:-(fiche|notions|cartes|qcm|exos|fo))?$/))&&findCh(m[1]))await vChap(m[1],m[2]||'fiche');
   else await vHome();
   math(app);
   window.scrollTo(0,0);
