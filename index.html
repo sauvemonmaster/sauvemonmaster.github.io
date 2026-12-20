@@ -72,20 +72,28 @@ header{background:var(--band);color:#fff;position:sticky;top:0;z-index:20}
 .menu{position:absolute;right:max(16px,4vw);top:60px;background:var(--bg);color:var(--ink);border:1px solid var(--line);border-radius:12px;box-shadow:0 12px 30px #0003;padding:6px;min-width:230px;display:none}
 .menu.o{display:block}.menu a{display:flex;justify-content:space-between;padding:11px 12px;border-radius:8px;text-decoration:none;font-weight:500}.menu a:hover{background:var(--panel)}
 @media(max-width:600px){.logo small{display:none}.hb .lb{display:none}.hd{gap:6px;flex-wrap:nowrap}.lb2{display:none}.logo{font-size:18px}.logo i{width:30px;height:30px}.hb{padding:0 9px}}
+
+.hb.ic{gap:6px;white-space:nowrap;text-decoration:none}.hb.ic svg{flex:none}.hb.ic .lb{font-size:13px}
+@media(max-width:1180px){.hb.ic .lb{display:none}.hb.ic{padding:0 9px}}
+@media(max-width:600px){.logo span{display:none}.hb.ic{padding:0 8px}.hd{gap:4px}}
+.sx{margin-left:auto;margin-top:8px;display:flex;align-items:center;width:34px;height:34px;border-radius:17px;overflow:hidden;border:1px solid var(--line);background:light-dark(#ffffffcc,#ffffff0d);transition:width .38s cubic-bezier(.2,.9,.3,1.1),border-color .2s}
+.sx .qbtn{margin:0;border:0;flex:none;background:transparent}.sx input{flex:1;min-width:0;border:0;background:transparent;height:32px;font-size:16px;outline:none;color:var(--ink);padding:0 12px 0 0;opacity:0;transition:opacity .2s}
+.sx.o{width:min(calc(100vw - 190px),300px);border-color:var(--red)}.sx.o input{opacity:1;transition-delay:.15s}
+.uh{flex-wrap:nowrap}.uh h1{flex:0 1 auto}
+.tabs{position:relative;gap:2px 4px;border-bottom:0!important}
+.tabs a{position:relative;z-index:1;padding:7px 13px!important;border-bottom:0!important;border-radius:999px}
+.tabs a.on{color:var(--red)!important}
+.tabs .bub{position:absolute;z-index:0;left:0;top:0;width:0;height:0;border-radius:999px;background:var(--redbg);pointer-events:none;will-change:transform,left,width}
 </style>
 <header><div class="wrap hd">
   <a class="logo" href="#accueil"><i>S</i><span>sauvemonmaster<small>Master CCA · Cnam-Intec · S1</small></span></a>
   <span class="sp"></span>
-  <button class="hb" id="bDeb" aria-pressed="false" title="Afficher partout les explications pour débutant"><span class="sw" aria-hidden="true"></span><span class="lb2">Débutant</span></button>
-  <button class="hb" style="white-space:nowrap" id="bOut" aria-expanded="false" aria-haspopup="true">Outils ▾</button>
+  <a class="hb ic" href="#agenda" title="Agenda de révision" aria-label="Agenda de révision"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></svg><span class="lb">Agenda</span></a>
+  <a class="hb ic" href="#reussir-examen" title="Réussir l'examen" aria-label="Réussir l'examen"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="m8 12 3 3 5-6"/></svg><span class="lb">Réussir</span></a>
+  <a class="hb ic" href="#" title="Comment réviser" aria-label="Comment réviser" data-help><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M9.5 9.5a2.5 2.5 0 1 1 3.5 2.3c-.7.4-1 .9-1 1.7M12 17h.01"/></svg><span class="lb">Aide</span></a>
+  <a class="hb ic" href="#annales" title="Annales" aria-label="Annales"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5M9 13h6M9 17h6"/></svg><span class="lb">Annales</span></a>
+  <a class="hb ic" href="#simulateur" title="Simulateur de moyenne" aria-label="Simulateur de moyenne"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="3" width="14" height="18" rx="2"/><path d="M8 7h8M8 11h.01M12 11h.01M16 11h.01M8 15h.01M12 15h.01M16 15h.01"/></svg><span class="lb">Moyenne</span></a>
   <button class="hb" id="bTheme" title="Changer le thème" aria-label="Changer le thème"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg><span id="thl" class="lb">Auto</span></button>
-  <nav class="menu" id="menu">
-    <a href="#agenda">Agenda de révision</a>
-    <a href="#reussir-examen">Réussir l'examen</a>
-    <a href="#" data-help>Comment réviser</a>
-    <a href="#annales">Annales</a>
-    <a href="#simulateur">Simulateur de moyenne</a>
-  </nav>
 </div></header>
 
 <style>
@@ -273,10 +281,7 @@ const math=el=>{if(window.renderMathInElement)renderMathInElement(el,{delimiters
 /* ---------- en-tête ---------- */
 const applyTheme=()=>{if(S.theme)document.documentElement.dataset.theme=S.theme;else delete document.documentElement.dataset.theme;$('#thl').textContent=S.theme==='dark'?'Sombre':S.theme==='light'?'Clair':'Auto'};
 $('#bTheme').onclick=()=>{S.theme=S.theme===''?'dark':S.theme==='dark'?'light':'';save();applyTheme()};
-const applyDeb=()=>{$('#bDeb').setAttribute('aria-pressed',S.deb)};
-$('#bDeb').onclick=()=>{S.deb=!S.deb;save();applyDeb();route()};
-$('#bOut').onclick=e=>{const m=$('#menu');m.classList.toggle('o');$('#bOut').setAttribute('aria-expanded',m.classList.contains('o'));e.stopPropagation()};
-document.addEventListener('click',()=>{$('#menu').classList.remove('o');$('#bOut').setAttribute('aria-expanded','false')});
+const applyDeb=()=>{if(S.deb){S.deb=false;save()}};
 applyTheme();applyDeb();
 
 /* ================= VUES ================= */
@@ -295,10 +300,6 @@ async function vHome(){
     <div class="count"><div class="small" style="opacity:.9">${esc(UE(next.ue).court)} · ${esc(next.type)}</div><div class="big">${j>0?'J−'+j:j===0?'Jour J':'Fini'}</div><div class="small">${fd(next.date)}</div></div>
     <div class="cal">${ev.map(e=>`<div class="${e.date<t?'past':''}"><b>${fd(e.date).replace(/^\S+ /,'')}</b><span class="chip" style="background:${UE(e.ue).couleur}"></span><span>${esc(UE(e.ue).abr)} · ${esc(e.type)}</span><span class="h">${e.type==='QCU'?'Moodle':esc(e.h.split(' ')[0])}</span></div>`).join('')}</div>
   </div>
-  <div class="grid two" style="margin-top:20px">
-    <div class="panel"><div class="ph"><h3>Aujourd'hui</h3>${tdy===null?'':'<a class="btn s ghost" href="#agenda">Mon agenda ›</a>'}</div>${tdy===null?`<p class="mute">Tu n'as pas encore de programme. Indique tes disponibilités (travail, cours, week-end, vacances) : je répartis tes chapitres jusqu'aux examens.</p><a class="btn p s" href="#agenda">Créer mon programme</a>`:tdy.length?tdy.slice(0,4).map(x=>taskHTML(t,x)).join('')+(tdy.length>4?`<a class="small" href="#agenda">+ ${tdy.length-4} autres dans l'agenda</a>`:''):'<p class="mute">Rien de prévu aujourd\'hui. Profite ou avance un chapitre.</p>'}</div>
-    <div class="panel"><h3>Reprendre</h3>${last?`<p>${esc(last.u.court)} · ch. ${last.c.num}<br><b>${esc(last.c.titre)}</b></p><a class="btn p" href="#${esc(S.last)}">Continuer</a>`:'<p class="mute small" style="margin:6px 0 10px">Commence par la matière de ton prochain QCU.</p><a class="btn p s" href="#fin-1">Finance · chapitre 1</a>'}</div>
-  </div>
   <h2 class="sec">Tes matières</h2>
   <div class="grid ues">${SMM.ues.map((u,i)=>`<a class="ue" href="#${u.id}"><div class="code"><span class="chip" style="background:${u.couleur}"></span>${u.code}</div><h3 style="margin:6px 0 4px">${esc(u.nom)}</h3><div class="small mute">${Math.round(ups[i]*100)} % acquis<span class="sub"> · ${allCh(u).length} chapitres</span></div><div class="bar"><span style="width:${Math.round(ups[i]*100)}%;background:${u.couleur}"></span></div></a>`).join('')}</div>`;
   bindTasks();
@@ -311,9 +312,9 @@ async function vUE(u){
       rows.push(`<a class="chrow ${ok?'':'off'}" href="#${c.id}"><span class="n">${c.num}</span><span><b>${esc(c.titre)}</b>${c.dossier?` <span class="tag dos">${esc(c.dossier)}</span>`:''}${ok?`<span class="kw">${((SMM.kw||{})[c.id]||d.notions.slice(0,5).map(n=>String(n.t).replace(/<[^>]+>/g,''))).map(esc).join(' · ')}</span>`:''}${ok&&prog(c.id,d)>0?`<div class="bar"><span style="width:${Math.round(prog(c.id,d)*100)}%"></span></div>`:''}</span><span class="r">${ok?`<span class="tag ${prog(c.id,d)===1?'g':''}">${Math.round(prog(c.id,d)*100)} %</span>`:'<span class="tag">en préparation</span>'}</span></a>`)}if(u.id==='anglais'&&p===u.parties[0])rows.push(`<a class="chrow guide" href="#reussir-anglais"><span class="n"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m12 2 3 6.5 7 .8-5.2 4.8 1.4 7L12 17.6 5.8 21l1.4-7L2 9.3l7-.8z"/></svg></span><span><b>Réussir l'épreuve : méthode, phrases types, vocabulaire</b></span><span class="r"><span class="tag">Guide</span></span></a>`);rows.push('</div>')}
   const nx=SMM.dates.filter(e=>e.ue===u.id);
   app.innerHTML=`<div class="crumb"><a href="#accueil">Accueil</a> › ${esc(u.court)}</div>
-  <div class="uh"><h1>${esc(u.nom)}</h1><button class="qbtn" id="qbtn" aria-label="Rechercher une notion" title="Rechercher une notion"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg></button></div><p class="mute">${u.code} · ${nx.map(e=>esc(e.type)+' '+fd(e.date)).join(' · ')}</p>
+  <div class="uh"><h1>${esc(u.nom)}</h1><div class="sx" id="sx"><button class="qbtn" id="qbtn" aria-label="Rechercher une notion" title="Rechercher une notion"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg></button><input id="qs" type="search" autocomplete="off" placeholder="Un mot, une formule, un auteur…" aria-label="Rechercher une notion"></div></div><p class="mute">${u.code} · ${nx.map(e=>esc(e.type)+' '+fd(e.date)).join(' · ')}</p>
   ${ueTabs(u,'ch')}
-  <div class="srch" role="search" hidden><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg><input id="qs" type="search" autocomplete="off" placeholder="Un mot, une formule, un auteur…" aria-label="Rechercher une notion en ${esc(u.court)}"></div><div id="qsr" class="qsr" aria-live="polite"></div>
+  <div id="qsr" class="qsr" aria-live="polite"></div>
   <div class="panel" style="margin-top:18px"><h3>Ce qu'on attend de toi à l'examen</h3><p class="small mute" style="margin:6px 0">${esc(u.examen.format)}</p><ul style="margin:8px 0 0;padding-left:20px">${u.examen.attendus.map(a=>`<li>${esc(a)}</li>`).join('')}</ul>
   <div class="acts"><a class="btn s" href="#annales">Voir les annales</a>${allCh(u).some(c=>SMM.dispo.includes(c.id))?`<a class="btn s" href="#${u.id}-test">QCU blanc · conditions d'examen</a>`:''}</div></div>
   ${rows.join('')}`;
@@ -327,7 +328,7 @@ async function vUE(u){
      const hits=ix.map(o=>{let sc=(o.w||0);for(const x of w){if(o.T.includes(x))sc+=4;else if(o.X.includes(x))sc+=2;else return null}if(o.T.startsWith(w[0]))sc+=2;return [sc,o]}).filter(Boolean).sort((a,b)=>b[0]-a[0]).slice(0,15);
      r.innerHTML=hits.length?hits.map(([,o])=>{const p=Math.max(0,o.x.normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().indexOf(w[0]));const st=Math.max(0,p-35);const sn=esc(o.x.slice(st,st+130));return `<a class="qhit" href="#${o.id}-${o.tab}" ${o.i!=null?`data-ni="${o.i}"`:''}><span class="tag">Ch. ${o.num}</span><span><b>${esc(o.t)}</b><span class="small mute">${o.ty} · ${st?'…':''}${sn}…</span></span><span class="go">›</span></a>`}).join(''):`<p class="small mute" style="margin:8px 4px">Aucune notion trouvée pour « ${esc(q.value)} ».</p>`;
      math(r)};
-   const sb=$('.srch');$('#qbtn').onclick=()=>{sb.hidden=!sb.hidden;if(!sb.hidden)q.focus();else{q.value='';r.innerHTML=''}};
+   $('#qbtn').onclick=()=>{const sx=$('#sx');sx.classList.toggle('o');if(sx.classList.contains('o'))q.focus();else{q.value='';r.innerHTML=''}};
    q.oninput=run;q.onkeydown=e=>{if(e.key==='Enter'){const a=r.querySelector('.qhit');if(a)a.click()}};
    r.onclick=e=>{const a=e.target.closest('.qhit');if(a&&a.dataset.ni!=null){window.__ni=+a.dataset.ni;nFilter='toutes'}};}
 }
@@ -769,7 +770,6 @@ function vSimu(){
 /* ---------- routeur ---------- */
 async function route(){
   const h=decodeURIComponent(location.hash.slice(1))||'accueil';
-  $('#menu').classList.remove('o');
   let m;
   if(h==='accueil')await vHome();
   else if(h==='concentration'){if(window.openTimer)openTimer();await vHome()}
@@ -792,6 +792,42 @@ window.addEventListener('hashchange',route);
 const boot=()=>{initTimer();initCalc();route();if(!S.helpSeen)setTimeout(openHelp,600)};
 if(document.readyState==='complete')boot();else window.addEventListener('load',boot);
 }
+</script>
+<script>
+(function(){
+var last=null,rm=matchMedia('(prefers-reduced-motion:reduce)').matches;
+function init(){
+ document.querySelectorAll('.tabs').forEach(function(tb){
+  if(tb.dataset.bub)return;tb.dataset.bub=1;
+  var on=tb.querySelector('a.on');if(!on||!on.offsetWidth)return;
+  var b=document.createElement('span');b.className='bub';tb.insertBefore(b,tb.firstChild);
+  var box=function(a){return{l:a.offsetLeft,r:a.offsetLeft+a.offsetWidth,t:a.offsetTop,h:a.offsetHeight}};
+  var T=box(on),C=last?{l:last.l,r:last.r,t:last.t,h:last.h}:box(on),run=0,go=true;
+  function draw(sk){b.style.left=C.l+'px';b.style.width=(C.r-C.l)+'px';b.style.top=C.t+'px';b.style.height=C.h+'px';b.style.transform='skewX('+sk+'deg) rotate('+(sk/3)+'deg)'}
+  function step(){
+   if(!b.isConnected){run=0;last=C;return}
+   var kl=go?0.14:0.34,kr=go?0.34:0.14,c0=(C.l+C.r)/2;
+   C.l+=(T.l-C.l)*kl;C.r+=(T.r-C.r)*kr;C.t+=(T.t-C.t)*0.3;C.h+=(T.h-C.h)*0.3;
+   var v=(C.l+C.r)/2-c0,sk=Math.max(-16,Math.min(16,-v*1.1));
+   draw(sk);last={l:C.l,r:C.r,t:C.t,h:C.h};
+   if(Math.abs(T.l-C.l)+Math.abs(T.r-C.r)+Math.abs(T.t-C.t)>0.6)run=requestAnimationFrame(step);else{C={l:T.l,r:T.r,t:T.t,h:T.h};draw(0);last=C;run=0}
+  }
+  function moveTo(a){
+   T=box(a);go=(T.l+T.r)/2>=(C.l+C.r)/2;
+   if(rm){C={l:T.l,r:T.r,t:T.t,h:T.h};draw(0);last=C;return}
+   if(!run)run=requestAnimationFrame(step);
+  }
+  tb.addEventListener('pointerover',function(e){var a=e.target.closest('a');if(a&&tb.contains(a))moveTo(a)});
+  tb.addEventListener('pointerleave',function(){moveTo(on)});
+  tb.addEventListener('focusin',function(e){var a=e.target.closest('a');if(a)moveTo(a)});
+  tb.addEventListener('focusout',function(){moveTo(on)});
+  draw(0);
+  if(last&&!rm)moveTo(on);else{C=box(on);draw(0);last=C}
+ });
+}
+var q=0;new MutationObserver(function(){if(q)return;q=requestAnimationFrame(function(){q=0;init()})}).observe(document.getElementById('app'),{childList:true,subtree:true});
+init();
+})();
 </script>
 </body>
 </html>
