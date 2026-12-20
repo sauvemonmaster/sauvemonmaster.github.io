@@ -6,9 +6,10 @@
 <title>sauvemonmaster</title>
 <meta name="claude:search" content="Site de révision du Master CCA pour le semestre 1 : Finance, Contrôle de gestion, Management des SI et Anglais. Pour chaque chapitre : fiche, notions avec une explication pour débutant, QCM, formules, exercices et examens blancs au format de l'examen. Outils : minuteur de concentration, agenda de révision, annales et simulateur de moyenne. Aux couleurs rouges et blanches du Cnam, avec un mode sombre.">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Barlow:wght@600;700;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Barlow:wght@600;700;800&family=Orbitron:wght@600;900&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/katex.min.css">
 <style>
+.sfoot span{line-height:1;margin-top:6px}.sfoot{display:flex;flex-direction:row;align-items:flex-start;justify-content:center;gap:10px;text-align:center;margin:16px auto 140px;max-width:640px;font:500 12px Inter,system-ui;color:var(--mute)}
 /* VOICE everyday study tool, calm and direct, tutoiement
    IDEA the Cnam exam copy: white sheet, red Cnam band, the countdown to the exam as the headline
    PICTURE the big J-countdown and the exam timeline on home; elsewhere the working thing itself
@@ -47,7 +48,8 @@ table{border-collapse:collapse;width:100%;font-size:15px}th,td{text-align:left;p
 #splash .nm{margin-top:22px;font:700 clamp(28px,7vw,52px) Inter,system-ui;letter-spacing:.01em;display:flex}
 #splash .nm span{opacity:0;transform:translateY(14px);animation:spL .35s ease forwards}
 #splash .sb{margin-top:10px;font:500 14px Inter,system-ui;letter-spacing:.14em;text-transform:uppercase;opacity:0;animation:spL .35s ease 1.1s forwards}
-#splash .sg{position:absolute;bottom:28px;left:0;right:0;text-align:center;font:500 13px Inter,system-ui;letter-spacing:.06em;opacity:0;animation:spL .35s ease 1.3s forwards}
+#splash .sg span{line-height:1;margin-top:5px}
+#splash .sg{position:absolute;bottom:46px;left:0;right:0;display:flex;flex-direction:row;align-items:flex-start;justify-content:center;gap:10px;text-align:center;font:500 13px Inter,system-ui;letter-spacing:.06em;opacity:0;animation:spL .35s ease 1.3s forwards}
 @keyframes spPop{from{transform:scale(.3) rotate(-12deg);opacity:0}to{transform:none;opacity:1}}
 @keyframes spL{to{opacity:1;transform:none}}
 @media (prefers-reduced-motion:reduce){#splash *{animation-duration:.01s!important;animation-delay:0s!important}}
@@ -58,7 +60,7 @@ table{border-collapse:collapse;width:100%;font-size:15px}th,td{text-align:left;p
 </style>
 </head>
 <body>
-<div id="splash" aria-hidden="true"><div class="lg">S</div><div class="nm" id="spn"></div><div class="sb">Master CCA · Cnam-Intec</div><div class="sg">© 2026 RS project · Tous droits réservés</div></div>
+<div id="splash" aria-hidden="true"><div class="lg">S</div><div class="nm" id="spn"></div><div class="sb">Master CCA · Cnam-Intec</div><div class="sg"><svg class="ers" viewBox="0 0 806 215" height="30" role="img" aria-label="E-RS TECH"><g transform="translate(0 145) skewX(-12)"><text x="0" y="0" fill="#000000" font-family="Orbitron,Eurostile,Microgramma,'Arial Black',sans-serif" font-weight="900" font-size="190" textLength="775" lengthAdjust="spacingAndGlyphs">E-RS</text></g><g transform="translate(0 197) skewX(-8)"><text x="0" y="0" fill="none" stroke="#000000" stroke-width="1.3" font-family="Orbitron,Eurostile,Microgramma,sans-serif" font-weight="600" font-size="42" letter-spacing="18" textLength="350" lengthAdjust="spacing">TECH</text></g></svg><span>© 2026 · Tous droits réservés</span></div></div>
 <script>(function(){var e=document.getElementById('splash');try{if(sessionStorage.getItem('smm.splash')){e.remove();return}sessionStorage.setItem('smm.splash','1')}catch(x){}
 var n=document.getElementById('spn');'sauvemonmaster'.split('').forEach(function(c,i){var s=document.createElement('span');s.textContent=c;s.style.animationDelay=(.25+i*0.05)+'s';n.appendChild(s)});
 var f=function(){e.classList.add('out');setTimeout(function(){e.remove()},800)};e.onclick=f;window.SMM_sp={f:f,t:setTimeout(f,2800),e:e}})();</script>
@@ -121,7 +123,7 @@ header{background:var(--band);color:#fff;position:sticky;top:0;z-index:20}
 .chip{display:inline-block;width:12px;height:12px;border-radius:3px;margin-right:6px;vertical-align:-1px}
 @media(max-width:640px){.hero{grid-template-columns:1fr}}
 </style>
-<main id="app" class="wrap" tabindex="-1"><p class="mute">Chargement…</p></main>
+<main id="app" class="wrap" tabindex="-1"><p class="mute">Chargement…</p></main><footer class="sfoot"><svg viewBox="0 0 806 215" height="34" role="img" aria-label="E-RS TECH"><g transform="translate(0 145) skewX(-12)"><text x="0" y="0" style="fill:var(--ink)" font-family="Orbitron,Eurostile,Microgramma,'Arial Black',sans-serif" font-weight="900" font-size="190" textLength="775" lengthAdjust="spacingAndGlyphs">E-RS</text></g><g transform="translate(0 197) skewX(-8)"><text x="0" y="0" style="fill:none;stroke:var(--ink);stroke-width:1.3" font-family="Orbitron,Eurostile,Microgramma,sans-serif" font-weight="600" font-size="42" letter-spacing="18" textLength="350" lengthAdjust="spacing">TECH</text></g></svg><span>© 2026 · Tous droits réservés</span></footer>
 
 <style>
 .tabs{display:flex;flex-wrap:wrap;gap:2px 8px;border-bottom:1px solid var(--line);margin:18px 0 20px}
@@ -585,7 +587,7 @@ function initCalc(){
 function initAI(){
   const KK='smm.aikey',MK='smm.aimodel';let hist=[],busy=false;
   const own=()=>{try{return localStorage.getItem(KK)||''}catch(e){return ''}};
-  const shared=()=>(window.SMM_AI&&SMM_AI.key)||'';
+  const shared=()=>(window.SMM_AI&&SMM_AI.url)||'';
   const gk=()=>own()||shared();
   const LIM=30,day=()=>new Date().toISOString().slice(0,10);
   const used=()=>{try{const u=JSON.parse(localStorage.getItem('smm.aiu')||'{}');return u.d===day()?u.n:0}catch(e){return 0}};
@@ -616,9 +618,9 @@ function initAI(){
     hist.push({role:'user',parts:[{text:t}]});if(hist.length>12)hist=hist.slice(-12);
     const sys="Tu aides une étudiante du Master CCA (Cnam-Intec) à réviser, sur un site de révision. Réponds en français simple, court et clair. Appuie-toi d'abord sur le texte de la page ci-dessous. Si la réponse n'y est pas, dis-le clairement et précise que tu donnes une explication générale à vérifier dans le cours. N'invente jamais de chiffre, de formule, de date ni de référence. Pour un calcul, montre les étapes.\n\nTEXTE DE LA PAGE AFFICHÉE :\n"+ctx();
     try{let m=await model();
-      const call=mm=>fetch('https://generativelanguage.googleapis.com/v1beta/models/'+mm+':generateContent?key='+encodeURIComponent(k),{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({systemInstruction:{parts:[{text:sys}]},contents:hist})});
+      const call=mm=>fetch(own()?'https://generativelanguage.googleapis.com/v1beta/models/'+mm+':generateContent?key='+encodeURIComponent(k):k,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({systemInstruction:{parts:[{text:sys}]},contents:hist})});
       let r=await call(m);
-      if(r.status===404){try{localStorage.removeItem(MK)}catch(e){}const n=await rediscover(k);if(n&&n!==m)r=await call(n)}
+      if(r.status===404&&own()){try{localStorage.removeItem(MK)}catch(e){}const n=await rediscover(k);if(n&&n!==m)r=await call(n)}
       if(!r.ok){hist.pop();w.textContent=r.status===429?"L'IA est très demandée en ce moment. Attends une minute puis réessaie.":(r.status===400||r.status===403)?(own()?"Ta clé ne marche pas. Clique sur « Ma clé » pour en mettre une autre.":"L'IA est indisponible pour le moment. Réessaie plus tard."):"Erreur "+r.status+". Réessaie plus tard."}
       else{const j=await r.json();const a=(((j.candidates||[])[0]||{}).content||{}).parts;const txt=a?a.map(x=>x.text||'').join(''):'';if(!txt){hist.pop();w.textContent="Pas de réponse. Reformule ta question."}else{hist.push({role:'model',parts:[{text:txt}]});w.innerHTML=fmt(txt);if(!own())bump()}}
     }catch(e){hist.pop();w.textContent="Connexion impossible. Vérifie ta connexion."}

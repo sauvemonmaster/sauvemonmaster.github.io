@@ -1,1 +1,1 @@
-window.SMM_AI={key:"AQ.Ab8RN6IEYGRaDBMmoiIO1GouviEIu-GC_WpQFAl1BIn2hA3USA"};
+window.SMM_AI={url:"https://smm-ia.alimrvlela.workers.dev/"};
