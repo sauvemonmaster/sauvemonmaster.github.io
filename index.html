@@ -51,6 +51,10 @@ table{border-collapse:collapse;width:100%;font-size:15px}th,td{text-align:left;p
 @keyframes spPop{from{transform:scale(.3) rotate(-12deg);opacity:0}to{transform:none;opacity:1}}
 @keyframes spL{to{opacity:1;transform:none}}
 @media (prefers-reduced-motion:reduce){#splash *{animation-duration:.01s!important;animation-delay:0s!important}}
+.bds{display:block;margin-top:10px}.bdr{display:flex;gap:8px;align-items:baseline;padding:5px 0;font-size:14px;line-height:1.45}
+.bd{flex:none;font-size:11px;font-weight:700;padding:2px 9px;border-radius:99px;white-space:nowrap;min-width:112px;text-align:center}
+.bd.r{background:#c1002a;color:#fff}.bd.g,.bd.m{background:transparent;color:var(--mute);border:1px solid var(--mute)}
+@media(max-width:600px){.bdr{flex-direction:column;gap:3px}.bd{min-width:0;align-self:flex-start}}
 </style>
 </head>
 <body>
@@ -227,7 +231,7 @@ input[type=number],input[type=date],select{min-height:44px;border:1px solid var(
 </style>
 
 <script src="meta.js"></script>
-<script src="plus.js"></script>
+<script src="plus.js"></script><script src="don.js"></script>
 <script src="formules.js"></script>
 <script src="schemas.js"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/katex.min.js"></script>
@@ -356,14 +360,15 @@ function tFiche(el,id,d){
 }
 let nFilter='toutes';
 const TRSVG='<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 5h8M8 3v2M6 5c0 4 3 7 6 8M10 5c-1 4-3 7-6 8M13 21l4-9 4 9M14.5 18h5"/></svg>';
+function xx(n,id,i){let x=String(n.x),s=(SMM.sert||{})[id];s=s&&(Array.isArray(s)?s[i]:s[n.t]);if(!s)return x;const sp='<span class="use"><b>Sert à</b> : '+s+'</span>',re=/<span class="use"><b>Sert à<\/b> :[^<]*<\/span>/;return re.test(x)?x.replace(re,sp):x+sp}
 function tNotions(el,id,d){
   const draw=()=>{
     const acqN=d.notions.filter((_,i)=>S.acq[id+':'+i]).length;
     el.innerHTML=`<div class="fs">${['toutes','à revoir','acquises'].map(f=>`<button class="btn s ${f===nFilter?'p':''}" data-f="${f}">${f[0].toUpperCase()+f.slice(1)}</button>`).join('')}<span class="sp"></span><span class="tag ${acqN===d.notions.length?'g':''}" style="align-self:center">${acqN} / ${d.notions.length} acquises</span></div>
     ${d.notions.map((n,i)=>{const k=id+':'+i,a=!!S.acq[k];if(nFilter==='à revoir'&&a||nFilter==='acquises'&&!a)return'';
       return `<div class="not ${a?'acq':''}" id="n${i}"><div class="h"><h3>${n.t}</h3><span class="num">Notion ${i+1}</span></div>
-      ${S.deb?`<div class="simple"><b class="k">En simple :</b> ${n.s}</div><details style="margin-top:8px"><summary class="small mute">Version du cours</summary><p>${n.x}</p></details>`:`<p style="margin:8px 0 0">${n.x}</p><div class="simple" hidden data-s="${i}"><b class="k">En simple :</b> ${n.s}</div>`}
-      ${n.tr?`<div class="trx" hidden data-trx="${i}"><b class="k">En français :</b> ${n.tr}</div>`:''}<div class="acts">${S.deb?'':`<button class="btn s sim" data-t="${i}">${BULB}Explique-moi simplement</button>`}${n.tr?`<button class="btn s trb" data-tr="${i}">${TRSVG}Traduire</button>`:''}<button class="btn s acq push${a?' on':''}" data-a="${i}" aria-pressed="${a}"><span class="ck">${a?'✓':''}</span>Acquise</button></div></div>`}).join('')}`;
+      ${S.deb?`<div class="simple"><b class="k">En simple :</b> ${n.s}</div><details style="margin-top:8px"><summary class="small mute">Version du cours</summary><p>${xx(n,id,i)}</p></details>`:`<p style="margin:8px 0 0">${xx(n,id,i)}</p><div class="simple" hidden data-s="${i}"><b class="k">En simple :</b> ${n.s}</div>`}
+      ${n.tr?`<div class="trx" hidden data-trx="${i}"><b class="k">En français :</b> ${n.tr}</div>`:''}${((SMM.don||{})[id]||{})[n.t]?`<div class="bds">${SMM.don[id][n.t].map(b=>`<div class="bdr"><span class="bd ${b[0]}">${{r:'À connaître',g:'Donné à l’examen',m:'Souvent donné'}[b[0]]}</span><span>${b[1]}</span></div>`).join('')}</div>`:''}<div class="acts">${S.deb?'':`<button class="btn s sim" data-t="${i}">${BULB}Explique-moi simplement</button>`}${n.tr?`<button class="btn s trb" data-tr="${i}">${TRSVG}Traduire</button>`:''}<button class="btn s acq push${a?' on':''}" data-a="${i}" aria-pressed="${a}"><span class="ck">${a?'✓':''}</span>Acquise</button></div></div>`}).join('')}`;
     math(el);
     if(window.__ni!=null){const t=el.querySelector('#n'+window.__ni);window.__ni=null;if(t){setTimeout(()=>{t.scrollIntoView({behavior:'smooth',block:'center'});t.classList.add('hit');setTimeout(()=>t.classList.remove('hit'),2200)},80)}}
   };
