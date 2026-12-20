@@ -60,7 +60,7 @@ table{border-collapse:collapse;width:100%;font-size:15px}th,td{text-align:left;p
 </style>
 </head>
 <body>
-<div id="splash" aria-hidden="true"><div class="lg">S</div><div class="nm" id="spn"></div><div class="sb">Master CCA · Cnam-Intec</div><div class="sg"><svg class="ers" viewBox="0 0 806 215" height="30" role="img" aria-label="E-RS TECH"><g transform="translate(0 145) skewX(-12)"><text x="0" y="0" fill="#000000" font-family="Orbitron,Eurostile,Microgramma,'Arial Black',sans-serif" font-weight="900" font-size="190" textLength="775" lengthAdjust="spacingAndGlyphs">E-RS</text></g><g transform="translate(0 197) skewX(-8)"><text x="0" y="0" fill="none" stroke="#000000" stroke-width="1.3" font-family="Orbitron,Eurostile,Microgramma,sans-serif" font-weight="600" font-size="42" letter-spacing="18" textLength="350" lengthAdjust="spacing">TECH</text></g></svg><span>© 2026 · Tous droits réservés</span></div></div>
+<div id="splash" aria-hidden="true"><div class="lg">S</div><div class="nm" id="spn"></div><div class="sb">Master CCA · Cnam-Intec</div><div class="sg"><svg class="ers" viewBox="0 0 806 215" height="30" role="img" aria-label="E-RS TECH"><g transform="translate(0 145) skewX(-12)"><text x="0" y="0" fill="#000000" font-family="Orbitron,Eurostile,Microgramma,'Arial Black',sans-serif" font-weight="900" font-size="190" textLength="775" lengthAdjust="spacingAndGlyphs">E-RS</text></g><g transform="translate(0 197) skewX(-8)"><text x="0" y="0" fill="#FFFFFF" font-family="Orbitron,Eurostile,Microgramma,sans-serif" font-weight="700" font-size="42" letter-spacing="18" textLength="350" lengthAdjust="spacing">TECH</text></g></svg><span>© 2026 · Tous droits réservés</span></div></div>
 <script>(function(){var e=document.getElementById('splash');try{if(sessionStorage.getItem('smm.splash')){e.remove();return}sessionStorage.setItem('smm.splash','1')}catch(x){}
 var n=document.getElementById('spn');'sauvemonmaster'.split('').forEach(function(c,i){var s=document.createElement('span');s.textContent=c;s.style.animationDelay=(.25+i*0.05)+'s';n.appendChild(s)});
 var f=function(){e.classList.add('out');setTimeout(function(){e.remove()},800)};e.onclick=f;window.SMM_sp={f:f,t:setTimeout(f,2800),e:e}})();</script>
@@ -79,6 +79,8 @@ header{background:var(--band);color:#fff;position:sticky;top:0;z-index:20}
 .menu.o{display:block}.menu a{display:flex;justify-content:space-between;padding:11px 12px;border-radius:8px;text-decoration:none;font-weight:500}.menu a:hover{background:var(--panel)}
 @media(max-width:600px){.logo small{display:none}.hb .lb{display:none}.hd{gap:6px;flex-wrap:nowrap}.lb2{display:none}.logo{font-size:18px}.logo i{width:30px;height:30px}.hb{padding:0 9px}}
 
+.hd{flex-wrap:nowrap}#bSync,#bTheme{white-space:nowrap}
+@media(max-width:1180px){#bSync .lb,#bTheme .lb{display:none}#bSync,#bTheme{padding:0 9px}}
 .hb.ic{gap:6px;white-space:nowrap;text-decoration:none}.hb.ic svg{flex:none}.hb.ic .lb{font-size:13px}
 @media(max-width:1180px){.hb.ic .lb{display:none}.hb.ic{padding:0 9px}}
 @media(max-width:600px){.logo span{display:none}.hb.ic{padding:0 8px}.hd{gap:4px}}
@@ -99,7 +101,7 @@ header{background:var(--band);color:#fff;position:sticky;top:0;z-index:20}
   <a class="hb ic" href="#" title="Comment réviser" aria-label="Comment réviser" data-help><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M9.5 9.5a2.5 2.5 0 1 1 3.5 2.3c-.7.4-1 .9-1 1.7M12 17h.01"/></svg><span class="lb">Aide</span></a>
   <a class="hb ic" href="#annales" title="Annales" aria-label="Annales"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5M9 13h6M9 17h6"/></svg><span class="lb">Annales</span></a>
   <a class="hb ic" href="#simulateur" title="Simulateur de moyenne" aria-label="Simulateur de moyenne"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="3" width="14" height="18" rx="2"/><path d="M8 7h8M8 11h.01M12 11h.01M16 11h.01M8 15h.01M12 15h.01M16 15h.01"/></svg><span class="lb">Moyenne</span></a>
-  <button class="hb" id="bSync" title="Synchroniser avec ton email" aria-label="Synchroniser"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 18a4 4 0 0 1-.5-7.97A6 6 0 0 1 18 9a4.5 4.5 0 0 1-.5 9z"/></svg><span id="syl" class="lb">Sync</span></button>
+  <button class="hb" id="bSync" title="Synchroniser maintenant (ta progression est enregistrée avec ton email)" aria-label="Synchroniser maintenant"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 18a4 4 0 0 1-.5-7.97A6 6 0 0 1 18 9a4.5 4.5 0 0 1-.5 9z"/></svg><span id="syl" class="lb">Sync</span></button>
   <button class="hb" id="bTheme" title="Changer le thème" aria-label="Changer le thème"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg><span id="thl" class="lb">Auto</span></button>
 </div></header>
 
@@ -123,7 +125,7 @@ header{background:var(--band);color:#fff;position:sticky;top:0;z-index:20}
 .chip{display:inline-block;width:12px;height:12px;border-radius:3px;margin-right:6px;vertical-align:-1px}
 @media(max-width:640px){.hero{grid-template-columns:1fr}}
 </style>
-<main id="app" class="wrap" tabindex="-1"><p class="mute">Chargement…</p></main><footer class="sfoot"><svg viewBox="0 0 806 215" height="34" role="img" aria-label="E-RS TECH"><g transform="translate(0 145) skewX(-12)"><text x="0" y="0" style="fill:var(--ink)" font-family="Orbitron,Eurostile,Microgramma,'Arial Black',sans-serif" font-weight="900" font-size="190" textLength="775" lengthAdjust="spacingAndGlyphs">E-RS</text></g><g transform="translate(0 197) skewX(-8)"><text x="0" y="0" style="fill:none;stroke:var(--ink);stroke-width:1.3" font-family="Orbitron,Eurostile,Microgramma,sans-serif" font-weight="600" font-size="42" letter-spacing="18" textLength="350" lengthAdjust="spacing">TECH</text></g></svg><span>© 2026 · Tous droits réservés</span></footer>
+<main id="app" class="wrap" tabindex="-1"><p class="mute">Chargement…</p></main><footer class="sfoot"><svg viewBox="0 0 806 215" height="34" role="img" aria-label="E-RS TECH"><g transform="translate(0 145) skewX(-12)"><text x="0" y="0" style="fill:var(--ink)" font-family="Orbitron,Eurostile,Microgramma,'Arial Black',sans-serif" font-weight="900" font-size="190" textLength="775" lengthAdjust="spacingAndGlyphs">E-RS</text></g><g transform="translate(0 197) skewX(-8)"><text x="0" y="0" style="fill:var(--red)" fill-opacity=".85" font-family="Orbitron,Eurostile,Microgramma,sans-serif" font-weight="700" font-size="42" letter-spacing="18" textLength="350" lengthAdjust="spacing">TECH</text></g></svg><span>© 2026 · Tous droits réservés</span></footer>
 
 <style>
 .tabs{display:flex;flex-wrap:wrap;gap:2px 8px;border-bottom:1px solid var(--line);margin:18px 0 20px}
@@ -270,8 +272,8 @@ const syLabel=st=>{const l=$('#syl');if(l)l.textContent=!SYC.m?'Sync':st==='err'
 const syPull=async()=>{if(!SYC.m||!syOn())return;try{const id=await syId(SYC.m),r=await syGet(id);if(r&&r.t>SYC.l){Object.assign(S,JSON.parse(r.d));try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}SYC.l=SYC.t=r.t;sySaveC();syLabel('ok');if(location.hash)dispatchEvent(new Event('hashchange'))}else if(!r||SYC.l>r.t){await syPut(id,JSON.stringify(S));syLabel('ok')}else syLabel('ok')}catch(e){syLabel('err')}};
 const syClick=async()=>{
   if(!syOn()){alert("La synchronisation n'est pas encore activée sur ce site.");return}
-  if(SYC.m){if(confirm('Synchronisé avec '+SYC.m+'.\nOK = envoyer / récupérer maintenant. Annuler = rien.')){SYC.l=SYC.l||1;await syPull()}
-    if(confirm('Arrêter la synchronisation sur cet appareil ?')){SYC.m='';SYC.l=SYC.t=0;sySaveC();syLabel()}return}
+  if(SYC.m){if(event&&event.shiftKey&&confirm('Arrêter la synchronisation sur cet appareil ?')){SYC.m='';SYC.l=SYC.t=0;sySaveC();syLabel();return}
+    const l=$('#syl');if(l)l.textContent='Synchro…';SYC.l=SYC.l||1;await syPull();if(SYC.m&&l&&l.textContent==='Synchro…')syLabel('ok');return}
   const m=(prompt('Ton email pour synchroniser ta progression (même email sur ton Mac et ton téléphone) :')||'').trim().toLowerCase();
   if(!/^\S+@\S+\.\S+$/.test(m)){if(m)alert('Email non valide.');return}
   await syConnect(m)};
@@ -618,10 +620,11 @@ function initAI(){
     hist.push({role:'user',parts:[{text:t}]});if(hist.length>12)hist=hist.slice(-12);
     const sys="Tu aides une étudiante du Master CCA (Cnam-Intec) à réviser, sur un site de révision. Réponds en français simple, court et clair. Appuie-toi d'abord sur le texte de la page ci-dessous. Si la réponse n'y est pas, dis-le clairement et précise que tu donnes une explication générale à vérifier dans le cours. N'invente jamais de chiffre, de formule, de date ni de référence. Pour un calcul, montre les étapes.\n\nTEXTE DE LA PAGE AFFICHÉE :\n"+ctx();
     try{let m=await model();
-      const call=mm=>fetch(own()?'https://generativelanguage.googleapis.com/v1beta/models/'+mm+':generateContent?key='+encodeURIComponent(k):k,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({systemInstruction:{parts:[{text:sys}]},contents:hist})});
+      const call=mm=>fetch(own()?'https://generativelanguage.googleapis.com/v1beta/models/'+mm+':generateContent?key='+encodeURIComponent(k):shared(),{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({systemInstruction:{parts:[{text:sys}]},contents:hist})});
       let r=await call(m);
-      if(r.status===404&&own()){try{localStorage.removeItem(MK)}catch(e){}const n=await rediscover(k);if(n&&n!==m)r=await call(n)}
-      if(!r.ok){hist.pop();w.textContent=r.status===429?"L'IA est très demandée en ce moment. Attends une minute puis réessaie.":(r.status===400||r.status===403)?(own()?"Ta clé ne marche pas. Clique sur « Ma clé » pour en mettre une autre.":"L'IA est indisponible pour le moment. Réessaie plus tard."):"Erreur "+r.status+". Réessaie plus tard."}
+
+      if(own()&&shared()&&(r.status===400||r.status===401||r.status===403)){try{localStorage.removeItem(KK)}catch(e){}r=await call(m)}      if(r.status===404&&own()){try{localStorage.removeItem(MK)}catch(e){}const n=await rediscover(k);if(n&&n!==m)r=await call(n)}
+      if(!r.ok){hist.pop();w.textContent=r.status===429?"L'IA est très demandée en ce moment. Attends une minute puis réessaie.":(r.status===400||r.status===401||r.status===403)?(own()?"Ta clé ne marche pas. Clique sur « Ma clé » pour en mettre une autre.":"L'IA est indisponible pour le moment. Réessaie plus tard."):"Erreur "+r.status+". Réessaie plus tard."}
       else{const j=await r.json();const a=(((j.candidates||[])[0]||{}).content||{}).parts;const txt=a?a.map(x=>x.text||'').join(''):'';if(!txt){hist.pop();w.textContent="Pas de réponse. Reformule ta question."}else{hist.push({role:'model',parts:[{text:txt}]});w.innerHTML=fmt(txt);if(!own())bump()}}
     }catch(e){hist.pop();w.textContent="Connexion impossible. Vérifie ta connexion."}
     busy=false;am.scrollTop=am.scrollHeight};
