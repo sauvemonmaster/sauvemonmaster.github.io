@@ -4,6 +4,14 @@ ue:"finance",titre:"L'évaluation par les flux",source:"Cours 2 · Partie 3 · c
 but:"Évaluer une entreprise en actualisant ses flux futurs : les FTDE au coût du capital (DCF) pour obtenir la VGE puis la VCP, ou les dividendes au coût des capitaux propres (Gordon-Shapiro).",
 examen:"Question presque systématique du Dossier 3. En 2026 : poser la VCP par les FTDE, valeur de marché de l'endettement brut, comparaison avec sa valeur comptable, effet de la faible liquidité des actions, Gordon-Shapiro.",
 fiche:[
+{h:"Deux méthodes : laquelle choisir ?",b:R`<table><tr><th></th><th>Méthode 1 : les FTDE (DCF)</th><th>Méthode 2 : Gordon-Shapiro</th></tr>
+<tr><td>On actualise</td><td>les FTDE (flux de toute l'entreprise)</td><td>les dividendes (flux des actionnaires)</td></tr>
+<tr><td>Taux</td><td>le coût du capital (CMPC)</td><td>le coût des capitaux propres</td></tr>
+<tr><td>On obtient</td><td>la VGE, puis la VCP en retirant l'endettement</td><td>directement la valeur des capitaux propres</td></tr>
+<tr><td>Quand</td><td>l'énoncé donne des FTDE ou un plan d'investissement</td><td>l'énoncé donne un dividende et sa croissance</td></tr></table>
+<p><b>Exemple méthode 1</b> (exercice du cours, en k€) : FTDE de 8 000, 8 000, 10 000, 10 000 de N+1 à N+4, puis 12 000 en N+5 avec une croissance de 1 %. CMPC 6 %, endettement financier net 50 000. Valeur terminale : $12\,000/(0{,}06-0{,}01)=240\,000$. VGE ≈ 221 087. VCP ≈ 221 087 − 50 000 ≈ 171 087.</p>
+<p><b>Exemple méthode 2</b> (annale, société S3) : dividende de 2 € en N+1, qui croît ensuite de 2 % par an, coût des capitaux propres 12 %. Valeur par action : $2/(0{,}12-0{,}02)=20$ €. L'erreur à éviter dans cet exemple : actualiser au coût du capital de 10 %.</p>
+<p>Les deux méthodes ne sont <b>pas</b> des approches patrimoniales : celles-ci partent de l'actif net et sont dans le chapitre suivant.</p>`},
 {h:"La méthode des FTDE (DCF)",b:R`<p>① Calculer les FTDE sur la période explicite. ② Calculer la valeur terminale. ③ Actualiser au coût du capital $R_c$ (CMPC) ⇒ VGE. ④ Passer à la VCP.</p>
 <p class="f">$FTDE=CAF_{expl}-\text{investissements}-\Delta BFRE$ avec $CAF_{expl}=(EBE-DADP)(1-t)+DADP$</p>
 <p class="f">$VT_n=\dfrac{FTDE_{n+1}}{R_c-g}$ · $VGE=\sum_{t=1}^{n}\dfrac{FTDE_t}{(1+R_c)^t}+\dfrac{VT_n}{(1+R_c)^n}$</p>

@@ -4,6 +4,10 @@ ue:"finance",titre:"Les approches patrimoniales et mixtes",source:"Cours 2 · Pa
 but:"Évaluer une entreprise par ce qu'elle possède (ANC puis ANCC), puis compléter avec le goodwill et la valeur de rendement (méthode indirecte des praticiens).",
 examen:"Dossier 3. En 2026 : « posez le calcul de l'ANCC de la société S4 ». Il faut connaître les corrections et la fiscalité différée, au taux d'IS donné par l'énoncé (25 % en 2026).",
 fiche:[
+{h:"Deux approches : patrimoniale ou mixte ?",b:R`<table><tr><th></th><th>Méthode 1 : ANCC (patrimoniale)</th><th>Méthode 2 : méthode des praticiens (mixte)</th></tr>
+<tr><td>Principe</td><td>la richesse accumulée, actifs et passifs à leur valeur actuelle</td><td>moyenne de l'ANCC et de la valeur de rendement</td></tr>
+<tr><td>Limite</td><td>ignore les bénéfices futurs et les actifs immatériels</td><td>le goodwill est la moitié de l'écart $VR-ANCC$</td></tr></table>
+<p><b>Exemple</b> (exercice du cours) : capitaux propres après répartition 5 000, frais d'établissement 60, terrain de 400 (valeur actuelle 700), subvention 120, IS 25 %. $ANCC=5\,000-60\times0{,}75+300\times0{,}75-120\times0{,}25$.<br>Méthode des praticiens : ANCC 2 000, bénéfice futur 240, coût des fonds propres 8 % ⇒ $VR=3\,000$, valeur $=(2\,000+3\,000)/2=2\,500$, goodwill 500.</p>`},
 {h:"De l'ANC à l'ANCC",b:R`<p class="f">$ANC=\text{actif réel}-\text{dettes et provisions}=\text{capitaux propres après répartition}-\text{actifs fictifs}$</p>
 <p>Actifs fictifs (sans valeur de revente) : frais d'établissement, charges à répartir, primes de remboursement des obligations…</p>
 <p class="f">$ANCC\;(=ANR)=ANC\pm\text{plus ou moins-values sur actifs et passifs}\pm\text{fiscalité différée}$</p>

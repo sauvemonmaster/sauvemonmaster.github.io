@@ -4,6 +4,11 @@ ue:"finance",titre:"L'évaluation par l'approche comparative",source:"Cours 2 ·
 but:"Évaluer une société (la cible) à partir des prix de sociétés qui lui ressemblent (les comparables), grâce à des multiples.",
 examen:"Dossier 3. En 2026 : calculer un PER, en déduire le taux de rentabilité attendu par les investisseurs, puis la VCP d'une autre société par comparaison.",
 fiche:[
+{h:"Deux méthodes : multiples de VGE ou PER ?",b:R`<table><tr><th></th><th>Méthode 1 : multiple de VGE</th><th>Méthode 2 : PER</th></tr>
+<tr><td>Multiple</td><td>VGE/CA, VGE/EBE ou VGE/REX</td><td>capitalisation / résultat net</td></tr>
+<tr><td>On obtient</td><td>la VGE, puis la VCP en retirant les dettes nettes</td><td>directement la VCP</td></tr>
+<tr><td>Avantage</td><td>indépendant de la structure de financement</td><td>plus simple et plus rapide</td></tr></table>
+<p><b>Exemple</b> (exercice du cours) : comparables avec VGE/EBE de 6 et 8 (moyenne 7) et PER de 12 et 14 (moyenne 13). Cible : EBE 50, résultat net 20, dettes nettes 120. Méthode 1 : $7\times50-120=230$. Méthode 2 : $13\times20=260$. On obtient une fourchette de 230 à 260.</p>`},
 {h:"La démarche en 3 étapes",b:R`<p>① Constituer un <b>échantillon de comparables</b> (même secteur, taille, croissance, risque, rentabilité, structure financière, zone géographique). ② Choisir l'<b>inducteur de valeur</b> (CA, EBE, résultat d'exploitation, résultat net). ③ Calculer le <b>multiple</b> moyen des comparables et l'appliquer à la cible.</p>`},
 {h:"Deux familles de multiples",b:R`<table><tr><th>Multiple</th><th>Formule</th><th>Donne</th><th>Puis</th></tr>
 <tr><td>De VGE</td><td>$\dfrac{VGE}{CA}$, $\dfrac{VGE}{EBE}$, $\dfrac{VGE}{REX}$</td><td>la VGE de la cible</td><td>VCP = VGE + HE − dettes nettes</td></tr>
