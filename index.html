@@ -173,10 +173,10 @@ input[type=number],input[type=date],select{min-height:44px;border:1px solid var(
 .ring .t{position:absolute;inset:0;display:grid;place-items:center;font-family:Barlow;font-weight:800;font-size:clamp(54px,12vw,76px)}
 .fab{position:fixed;right:max(16px,env(safe-area-inset-right));bottom:max(16px,env(safe-area-inset-bottom));z-index:60;height:52px;min-width:52px;padding:0 15px;border-radius:26px;border:1px solid light-dark(#ffffffcc,#ffffff22);background:light-dark(#ffffffd9,#26262bd9);color:var(--red);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);box-shadow:0 6px 22px #0000002e;display:flex;align-items:center;gap:8px;cursor:pointer;font:700 16px Barlow,Inter,sans-serif;font-variant-numeric:tabular-nums}
 .fab.run{background:var(--red);color:#fff;border-color:transparent}.fab.run.pz{background:var(--ok)}.fab #fabt:empty{display:none}.fab.op{outline:2px solid var(--red);outline-offset:2px}
-.fpanel{position:fixed;right:max(16px,env(safe-area-inset-right));bottom:calc(max(16px,env(safe-area-inset-bottom)) + 124px);z-index:60;width:min(300px,calc(100vw - 32px));border-radius:20px;padding:14px 16px 16px;background:light-dark(#ffffffeb,#1d1d21eb);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);border:1px solid light-dark(#ffffffcc,#ffffff18);box-shadow:0 12px 40px #00000033}
+.fpanel{position:fixed;right:max(16px,env(safe-area-inset-right));bottom:calc(max(16px,env(safe-area-inset-bottom)) + 186px);z-index:60;width:min(300px,calc(100vw - 32px));border-radius:20px;padding:14px 16px 16px;background:light-dark(#ffffffeb,#1d1d21eb);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);border:1px solid light-dark(#ffffffcc,#ffffff18);box-shadow:0 12px 40px #00000033}
 .fab.cfab{bottom:calc(max(16px,env(safe-area-inset-bottom)) + 62px);justify-content:center;padding:0}
-.fab.afab{bottom:calc(max(16px,env(safe-area-inset-bottom)) + 108px);justify-content:center;gap:6px;padding:0 14px;font:800 15px Barlow,Inter,system-ui;letter-spacing:.02em}.fab.afab svg{filter:drop-shadow(0 0 4px #c4002b66)}
-.apanel{position:fixed;right:max(16px,env(safe-area-inset-right));bottom:calc(max(16px,env(safe-area-inset-bottom)) + 170px);z-index:60;width:min(420px,calc(100vw - 32px));height:min(520px,calc(100dvh - 210px));display:flex;flex-direction:column;border-radius:20px;padding:12px 14px;background:light-dark(#fffffff2,#1d1d21f2);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);border:1px solid light-dark(#ffffffcc,#ffffff18);box-shadow:0 12px 40px #00000033}
+.fab.afab{bottom:calc(max(16px,env(safe-area-inset-bottom)) + 124px);width:52px;min-width:52px;padding:0;flex-direction:row;justify-content:center;align-items:center;gap:2px;font:800 13px/1 Barlow,Inter,system-ui;letter-spacing:.02em}.fab.afab svg{width:17px;height:17px;flex:none;filter:drop-shadow(0 0 4px #c4002b66)}
+.apanel{position:fixed;right:max(16px,env(safe-area-inset-right));bottom:calc(max(16px,env(safe-area-inset-bottom)) + 186px);z-index:60;width:min(420px,calc(100vw - 32px));height:min(520px,calc(100dvh - 250px));display:flex;flex-direction:column;border-radius:20px;padding:12px 14px;background:light-dark(#fffffff2,#1d1d21f2);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);border:1px solid light-dark(#ffffffcc,#ffffff18);box-shadow:0 12px 40px #00000033}
 .apanel[hidden]{display:none}.apanel .am{flex:1;overflow:auto;margin:8px 0;display:flex;flex-direction:column;gap:8px;font-size:14.5px;line-height:1.45}
 .apanel .m{max-width:90%;padding:9px 12px;border-radius:14px;border:1px solid var(--line);white-space:normal;overflow-wrap:anywhere}.apanel .m.u{align-self:flex-end;background:var(--red);color:#fff;border-color:transparent}.apanel .m.b{align-self:flex-start;background:var(--bg)}
 .apanel .af{display:flex;gap:8px}.apanel .af textarea{margin:0;min-height:44px;max-height:110px;flex:1;resize:none}
@@ -242,6 +242,7 @@ input[type=number],input[type=date],select{min-height:44px;border:1px solid var(
 <script src="plus.js"></script><script src="don.js"></script><script src="qcm.js"></script>
 <script src="formules.js"></script>
 <script src="schemas.js"></script><script src="schemas2.js"></script><script src="sync-config.js"></script>
+<script src="ai-config.js"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/katex.min.js"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/contrib/auto-render.min.js"></script>
 <script>
@@ -274,18 +275,18 @@ const syClick=async()=>{
   await syConnect(m)};
 const syConnect=async m=>{
   try{const id=await syId(m),r=await syGet(id);
-    if(r&&confirm('Une progression existe déjà pour cet email.\nOK = la récupérer sur cet appareil.\nAnnuler = la remplacer par celle de cet appareil.')){Object.assign(S,JSON.parse(r.d));try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}SYC={m,l:r.t,t:r.t};sySaveC();syLabel('ok');dispatchEvent(new Event('hashchange'))}
+    if(r&&confirm('Une progression existe déjà pour cet email.\nOK = la récupérer sur cet appareil.\nAnnuler = la remplacer par celle de cet appareil.')){Object.assign(S,JSON.parse(r.d));try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}try{localStorage.removeItem('smm.syno')}catch(e){}SYC={m,l:r.t,t:r.t};sySaveC();syLabel('ok');dispatchEvent(new Event('hashchange'))}
     else{SYC={m,l:Date.now(),t:0};await syPut(id,JSON.stringify(S));syLabel('ok')}
     return true
   }catch(e){alert("Connexion impossible pour le moment. Réessaie plus tard.");return false}};
 /* demande d'email sur la page d'animation */
-const syAsk=()=>{const P=window.SMM_sp;if(!P||!P.e.isConnected||!syOn()||SYC.m)return;
+const syAsk=()=>{const P=window.SMM_sp;if(!P||!P.e.isConnected||!syOn()||SYC.m)return;try{if(localStorage.getItem('smm.syno'))return}catch(e){}
   clearTimeout(P.t);P.e.onclick=null;
   const d=document.createElement('div');d.style.cssText='margin-top:34px;width:min(340px,86vw);text-align:center;opacity:0;animation:spL .4s ease 1.3s forwards';
   d.innerHTML='<div style="font:600 15px Inter,system-ui;margin-bottom:10px">Enregistre ta progression</div><input id="syem" type="email" inputmode="email" autocomplete="email" placeholder="ton@email.fr" style="width:100%;padding:12px;border:0;border-radius:12px;font:16px Inter,system-ui;color:#222;box-sizing:border-box"><button id="syok" style="margin-top:10px;width:100%;padding:12px;border:0;border-radius:12px;background:#fff;color:#c4002b;font:700 15px Inter,system-ui;cursor:pointer">Enregistrer</button><div id="sylater" style="margin-top:12px;font:500 13px Inter,system-ui;opacity:.85;text-decoration:underline;cursor:pointer">Continuer sans</div>';
   P.e.insertBefore(d,P.e.querySelector('.sg'));
   d.onclick=ev=>ev.stopPropagation();
-  d.querySelector('#sylater').onclick=P.f;
+  d.querySelector('#sylater').onclick=()=>{try{localStorage.setItem('smm.syno','1')}catch(e){}P.f()};
   d.querySelector('#syok').onclick=async()=>{const i=d.querySelector('#syem'),m=i.value.trim().toLowerCase();if(!/^\S+@\S+\.\S+$/.test(m)){i.style.outline='3px solid #ffd0d8';return}
     if(await syConnect(m))P.f()}};
 setTimeout(()=>{const b=$('#bSync');if(b)b.onclick=syClick;syLabel();syPull();syAsk()},0);
@@ -583,10 +584,15 @@ function initCalc(){
 /* ---------- Espace IA (Google Gemini, clé personnelle gardée dans le navigateur) ---------- */
 function initAI(){
   const KK='smm.aikey',MK='smm.aimodel';let hist=[],busy=false;
-  const gk=()=>{try{return localStorage.getItem(KK)||''}catch(e){return ''}};
-  document.body.insertAdjacentHTML('beforeend',`<button class="fab afab" id="afab" aria-label="Demander à l'IA" aria-expanded="false" aria-controls="ap"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l1.9 5.1L19 10l-5.1 1.9L12 17l-1.9-5.1L5 10l5.1-1.9z"/><path d="M19 16l.8 2.2L22 19l-2.2.8L19 22l-.8-2.2L16 19l2.2-.8z"/></svg>IA</button>
+  const own=()=>{try{return localStorage.getItem(KK)||''}catch(e){return ''}};
+  const shared=()=>(window.SMM_AI&&SMM_AI.key)||'';
+  const gk=()=>own()||shared();
+  const LIM=30,day=()=>new Date().toISOString().slice(0,10);
+  const used=()=>{try{const u=JSON.parse(localStorage.getItem('smm.aiu')||'{}');return u.d===day()?u.n:0}catch(e){return 0}};
+  const bump=()=>{try{localStorage.setItem('smm.aiu',JSON.stringify({d:day(),n:used()+1}))}catch(e){}};
+  document.body.insertAdjacentHTML('beforeend',`<button class="fab afab" id="afab" aria-label="Demander à l'IA" aria-expanded="false" aria-controls="ap"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l1.9 5.1L19 10l-5.1 1.9L12 17l-1.9-5.1L5 10l5.1-1.9z"/><path d="M19 16l.8 2.2L22 19l-2.2.8L19 22l-.8-2.2L16 19l2.2-.8z"/></svg>IA</button>
   <div class="apanel" id="ap" hidden role="dialog" aria-label="Demander à l'IA">
-   <div class="fph"><b>Demander à l'IA</b><span><button class="btn s ghost" id="akey" title="Changer ma clé" style="font-size:12px">Clé</button> <button class="btn s ghost fpx" id="apx" aria-label="Fermer">×</button></span></div>
+   <div class="fph"><b>Demander à l'IA</b><span><button class="btn s ghost" id="akey" title="Utiliser ma propre clé Google (facultatif)" style="font-size:12px">Ma clé</button> <button class="btn s ghost fpx" id="apx" aria-label="Fermer">×</button></span></div>
    <div class="am" id="am" aria-live="polite"></div>
    <div class="af"><textarea id="aq" rows="1" placeholder="Ta question…" aria-label="Ta question"></textarea><button class="btn p s" id="as">Envoyer</button></div>
    <p class="small mute" style="margin:6px 0 0">L'IA lit le texte de la page. Vérifie toujours avec ton cours.</p>
@@ -594,22 +600,27 @@ function initAI(){
   const fab=$('#afab'),p=$('#ap'),am=$('#am'),q=$('#aq');
   const fmt=t=>esc(t).replace(/\*\*(.+?)\*\*/g,'<b>$1</b>').replace(/\n/g,'<br>');
   const add=(c,t,raw)=>{const d=document.createElement('div');d.className='m '+c;d[raw?'textContent':'innerHTML']=raw?t:fmt(t);am.appendChild(d);am.scrollTop=am.scrollHeight;return d};
-  const keyForm=()=>{am.innerHTML='';const d=add('b','');d.innerHTML='Pour utiliser l\'IA, il faut une clé gratuite Google.<br>1. Ouvre <a href="https://aistudio.google.com/apikey" target="_blank" rel="noopener">aistudio.google.com/apikey</a> et crée une clé.<br>2. Colle-la ici. Elle reste dans ton navigateur : elle n\'est ni envoyée sur le site ni synchronisée.<br><input id="akin" type="password" autocomplete="off" placeholder="Colle ta clé ici" style="width:100%;margin-top:8px;padding:10px;border:1px solid var(--line);border-radius:10px;font:inherit;background:var(--bg);color:inherit"><button class="btn p s" id="aksv" style="margin-top:8px">Enregistrer la clé</button>';
+  const keyForm=()=>{am.innerHTML='';const d=add('b','');d.innerHTML=(shared()?'Facultatif : tu peux utiliser ta propre clé Google gratuite, sans la limite de '+LIM+' questions par jour.':'Pour utiliser l\'IA, il faut une clé gratuite Google.')+'<br>1. Ouvre <a href="https://aistudio.google.com/apikey" target="_blank" rel="noopener">aistudio.google.com/apikey</a> et crée une clé.<br>2. Colle-la ici. Elle reste dans ton navigateur : elle n\'est ni envoyée sur le site ni synchronisée.<br><input id="akin" type="password" autocomplete="off" placeholder="Colle ta clé ici" style="width:100%;margin-top:8px;padding:10px;border:1px solid var(--line);border-radius:10px;font:inherit;background:var(--bg);color:inherit"><button class="btn p s" id="aksv" style="margin-top:8px">Enregistrer la clé</button>';
     $('#aksv').onclick=()=>{const v=$('#akin').value.trim();if(v.length<20)return;try{localStorage.setItem(KK,v);localStorage.removeItem(MK)}catch(e){}hist=[];am.innerHTML='';add('b','Clé enregistrée. Pose ta question.')}};
   const open=o=>{p.hidden=!o;fab.setAttribute('aria-expanded',o);fab.classList.toggle('op',o);if(o){const c=$('#cp');if(c&&!c.hidden)$('#cpx').click();if(!$('#fp').hidden)$('#fpx').click();if(!am.children.length){if(gk())add('b','Bonjour. Pose-moi une question sur la page affichée ou sur une notion floue.');else keyForm()}if(gk())q.focus()}};
   window.aiClose=()=>{if(!p.hidden)open(false)};
-  const model=async k=>{let m='';try{m=localStorage.getItem(MK)||''}catch(e){}if(m)return m;
-    try{const r=await fetch('https://generativelanguage.googleapis.com/v1beta/models?pageSize=200&key='+encodeURIComponent(k));if(r.ok){const j=await r.json();const L=(j.models||[]).filter(x=>(x.supportedGenerationMethods||[]).includes('generateContent')&&/^models\/gemini-[\d.]+-flash$/.test(x.name)).map(x=>x.name.slice(7)).sort((a,b)=>parseFloat(b.split('-')[1])-parseFloat(a.split('-')[1]));m=L[0]||''}}catch(e){}
-    m=m||'gemini-2.5-flash';try{localStorage.setItem(MK,m)}catch(e){}return m};
+  const DEF='gemini-3.5-flash-lite';
+  const model=async()=>{let m='';try{m=localStorage.getItem(MK)||''}catch(e){}return m||DEF};
+  const rediscover=async k=>{let m='';
+    try{const r=await fetch('https://generativelanguage.googleapis.com/v1beta/models?pageSize=200&key='+encodeURIComponent(k));if(r.ok){const j=await r.json();const L=(j.models||[]).filter(x=>(x.supportedGenerationMethods||[]).includes('generateContent')&&/^models\/gemini-[\d.]+-flash-lite$/.test(x.name)).map(x=>x.name.slice(7)).sort((a,b)=>parseFloat(b.split('-')[1])-parseFloat(a.split('-')[1]));m=L[0]||''}}catch(e){}
+    if(m)try{localStorage.setItem(MK,m)}catch(e){}return m};
   const ctx=()=>{const t=(app.innerText||'').replace(/\n{3,}/g,'\n\n').trim();return t.slice(0,7000)};
   const send=async()=>{const t=q.value.trim();if(!t||busy)return;const k=gk();if(!k){keyForm();return}
+    if(!own()&&used()>=LIM){add('b','Tu as atteint la limite de '+LIM+' questions pour aujourd\'hui. Reviens demain, ou clique sur « Ma clé » pour utiliser ta propre clé Google gratuite.');return}
     busy=true;q.value='';add('u',t,true);const w=add('b','…',true);
     hist.push({role:'user',parts:[{text:t}]});if(hist.length>12)hist=hist.slice(-12);
     const sys="Tu aides une étudiante du Master CCA (Cnam-Intec) à réviser, sur un site de révision. Réponds en français simple, court et clair. Appuie-toi d'abord sur le texte de la page ci-dessous. Si la réponse n'y est pas, dis-le clairement et précise que tu donnes une explication générale à vérifier dans le cours. N'invente jamais de chiffre, de formule, de date ni de référence. Pour un calcul, montre les étapes.\n\nTEXTE DE LA PAGE AFFICHÉE :\n"+ctx();
-    try{const m=await model(k);
-      const r=await fetch('https://generativelanguage.googleapis.com/v1beta/models/'+m+':generateContent?key='+encodeURIComponent(k),{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({systemInstruction:{parts:[{text:sys}]},contents:hist})});
-      if(!r.ok){hist.pop();w.textContent=r.status===429?"Limite gratuite atteinte. Attends une minute puis réessaie.":(r.status===400||r.status===403)?"La clé ne marche pas. Clique sur « Clé » pour en mettre une autre.":r.status===404?"Le modèle n'est plus disponible. Réessaie, je vais en chercher un autre.":"Erreur "+r.status+". Réessaie plus tard.";if(r.status===404)try{localStorage.removeItem(MK)}catch(e){}}
-      else{const j=await r.json();const a=(((j.candidates||[])[0]||{}).content||{}).parts;const txt=a?a.map(x=>x.text||'').join(''):'';if(!txt){hist.pop();w.textContent="Pas de réponse. Reformule ta question."}else{hist.push({role:'model',parts:[{text:txt}]});w.innerHTML=fmt(txt)}}
+    try{let m=await model();
+      const call=mm=>fetch('https://generativelanguage.googleapis.com/v1beta/models/'+mm+':generateContent?key='+encodeURIComponent(k),{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({systemInstruction:{parts:[{text:sys}]},contents:hist})});
+      let r=await call(m);
+      if(r.status===404){try{localStorage.removeItem(MK)}catch(e){}const n=await rediscover(k);if(n&&n!==m)r=await call(n)}
+      if(!r.ok){hist.pop();w.textContent=r.status===429?"L'IA est très demandée en ce moment. Attends une minute puis réessaie.":(r.status===400||r.status===403)?(own()?"Ta clé ne marche pas. Clique sur « Ma clé » pour en mettre une autre.":"L'IA est indisponible pour le moment. Réessaie plus tard."):"Erreur "+r.status+". Réessaie plus tard."}
+      else{const j=await r.json();const a=(((j.candidates||[])[0]||{}).content||{}).parts;const txt=a?a.map(x=>x.text||'').join(''):'';if(!txt){hist.pop();w.textContent="Pas de réponse. Reformule ta question."}else{hist.push({role:'model',parts:[{text:txt}]});w.innerHTML=fmt(txt);if(!own())bump()}}
     }catch(e){hist.pop();w.textContent="Connexion impossible. Vérifie ta connexion."}
     busy=false;am.scrollTop=am.scrollHeight};
   fab.onclick=()=>open(p.hidden);$('#apx').onclick=()=>open(false);$('#as').onclick=send;
