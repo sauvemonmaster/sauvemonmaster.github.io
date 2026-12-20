@@ -180,6 +180,8 @@ input[type=number],input[type=date],select{min-height:44px;border:1px solid var(
 .sch{margin:12px auto 4px;max-width:480px;text-align:center}.sch svg{width:100%;height:auto;display:block}.sch figcaption,.saxe{font-size:13px;color:var(--mute);margin:4px 0}
 .sflow{display:grid;justify-items:stretch;gap:2px}.sbox{border:1px solid var(--line);border-left:4px solid var(--red);border-radius:12px;padding:8px 10px;font-size:14px;background:light-dark(#ffffffcc,#ffffff0a)}.sar{color:var(--red);font-weight:700}
 .sgrid{display:grid;grid-template-columns:1fr 1fr;gap:6px}
+.shz{display:flex;flex-wrap:wrap;align-items:stretch;justify-content:center;gap:6px}.shz .sbox{flex:1 1 100px;text-align:center}.shz .sar{align-self:center}.svs{display:grid;grid-template-columns:1fr auto 1fr;gap:6px;align-items:stretch}.svs .vs{align-self:center;color:var(--red);font-weight:800;font-size:18px}@media(max-width:520px){.svs{grid-template-columns:1fr}.svs .vs{justify-self:center}}
+
 .scross{display:grid;grid-template-columns:1fr 1.2fr 1fr;grid-template-areas:". h ." "g c d" ". b .";gap:6px;align-items:center}.scross .sc{border-color:var(--red)}
 .fph{display:flex;justify-content:space-between;align-items:center}.fpx{width:34px;height:34px;padding:0;font-size:18px}
 .fpring{position:relative;width:150px;height:150px;margin:6px auto 0}.fpring svg{width:100%;height:100%}.fpring>div{position:absolute;inset:0;display:grid;place-content:center;text-align:center}.fpring #fph{font-size:12px}.fpring .t{font:800 36px Barlow;letter-spacing:-.02em;font-variant-numeric:tabular-nums}
@@ -231,9 +233,9 @@ input[type=number],input[type=date],select{min-height:44px;border:1px solid var(
 </style>
 
 <script src="meta.js"></script>
-<script src="plus.js"></script><script src="don.js"></script>
+<script src="plus.js"></script><script src="don.js"></script><script src="qcm.js"></script>
 <script src="formules.js"></script>
-<script src="schemas.js"></script>
+<script src="schemas.js"></script><script src="schemas2.js"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/katex.min.js"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/contrib/auto-render.min.js"></script>
 <script>
@@ -266,7 +268,8 @@ const norm=d=>{if(!d||d._n)return d;d._n=1;
   for(const x of ((SMM.notionsPlus||{})[id]||[])){if(d.notions.some(n=>n.t===x[0]))continue;const o={t:x[0],x:x[1],s:x[2]};if(x[3])o.tr=x[3];d.notions.push(o)}
   d.fiche=(d.fiche||[]).map(f=>Array.isArray(f)?{h:f[0],b:f[1]}:f);
   d.flash=d.flash||[];d.pieges=d.pieges||[];
-  d.qcm=(d.qcm||[]).map(q=>Array.isArray(q)?{q:q[0],o:q[1],a:q[2],e:q[3]}:q);
+  d.qcm=(d.qcm||[]).map(q=>Array.isArray(q)?{q:q[0],o:q[1],a:q[2],e:q[3],w:q[4]}:q);
+  {const N=(SMM.qcmNew||{})[id];if(N){const keep=id.startsWith('fin-')?d.qcm.filter(z=>!N.some(q=>q[0]===z.q)):[];d.qcm=keep.concat(N.map(q=>({q:q[0],o:q[1],a:q[2],e:q[3],w:q[4]})))}}
   {const Sc=(SMM.schemas||{})[id]||{};d.notions.forEach(n=>{if(Sc[n.t])n.x+=Sc[n.t]})}
   {const Us=(SMM.use||{})[Object.keys(SMM.chap).find(k=>SMM.chap[k]===d)||'']||{};d.notions.forEach(n=>{if(Us[n.t]&&!n.u){n.u=1;n.x+=`<span class="use"><b>Sert à</b> : ${Us[n.t]}</span>`}})}
   d.exos=(d.exos||[]).concat(((SMM.exosPlus||{})[(Object.keys(SMM.chap).find(k=>SMM.chap[k]===d)||'')]||[]).filter(x=>!(d.exos||[]).some(e=>(Array.isArray(e)?e[1]:e.t)===x[1]))).map(x=>Array.isArray(x)?{n:x[0],t:x[1],e:x[2],c:x[3]}:x);
@@ -320,7 +323,7 @@ async function vUE(u){
   ${ueTabs(u,'ch')}
   <div id="qsr" class="qsr" aria-live="polite"></div>
   <div class="panel" style="margin-top:18px"><h3>Ce qu'on attend de toi à l'examen</h3><p class="small mute" style="margin:6px 0">${esc(u.examen.format)}</p><ul style="margin:8px 0 0;padding-left:20px">${u.examen.attendus.map(a=>`<li>${esc(a)}</li>`).join('')}</ul>
-  <div class="acts"><a class="btn s" href="#annales">Voir les annales</a>${allCh(u).some(c=>SMM.dispo.includes(c.id))?`<a class="btn s" href="#${u.id}-test">QCU blanc · conditions d'examen</a>`:''}</div></div>
+  <div class="acts"><a class="btn s" href="#annales-${u.id}">Voir les annales</a>${allCh(u).some(c=>SMM.dispo.includes(c.id))?`<a class="btn s" href="#${u.id}-qcm">QCM toute la matière</a><a class="btn s" href="#${u.id}-test">QCU blanc · conditions d'examen</a>`:''}</div></div>
   ${rows.join('')}`;
   {const ix=[];const nz=x=>String(x||'').replace(/<[^>]+>/g,' ').normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase();
    const cl=x=>String(x||'').replace(/<[^>]+>/g,' ').replace(/\s+/g,' ');
@@ -413,13 +416,18 @@ function runQcm(el,pool,key){
     if(b.dataset.n){qs=pool.slice().sort(()=>Math.random()-.5).slice(0,+b.dataset.n);i=0;score=0;answered=false;draw();return}
     if(b.dataset.o!==undefined&&!answered){answered=true;const x=qs[i],j=+b.dataset.o;if(j===x.a)score++;
       el.querySelectorAll('.opt').forEach((o,k)=>{o.disabled=true;if(k===x.a)o.classList.add('good');else if(k===j)o.classList.add('bad')});
-      const ex=$('#ex');ex.innerHTML=`<div class="panel" style="margin-top:10px">${j===x.a?`<b class="okc">Bonne réponse.</b> ${x.e}`:`<b class="koc">Faux.</b> La bonne réponse est : <b>${x.o[x.a]}</b>.<br><span class="small">Pourquoi : ${x.e}</span>`}</div><div class="acts"><button class="btn p" data-next="1">${i<qs.length-1?'Question suivante':'Voir mon score'}</button></div>`;math(ex);return}
+      const ex=$('#ex');ex.innerHTML=`<div class="panel" style="margin-top:10px">${j===x.a?`<b class="okc">Bonne réponse.</b> ${x.e}`:`<b class="koc">Faux.</b> ${x.w&&x.w[j]?`Ton choix « ${x.o[j]} » : ${x.w[j]}<br>`:''}La bonne réponse est : <b>${x.o[x.a]}</b>.<br><span class="small">Pourquoi : ${x.e}</span>`}${x.w&&x.w.some((t,k)=>t&&k!==x.a&&k!==j)?`<div class="small" style="margin-top:6px"><b>Les autres :</b> ${x.o.map((o,k)=>k===x.a||k===j||!x.w[k]?'':`« ${o} » : ${x.w[k]}`).filter(Boolean).join(' · ')}</div>`:''}</div><div class="acts"><button class="btn p" data-next="1">${i<qs.length-1?'Question suivante':'Voir mon score'}</button></div>`;math(ex);return}
     if(b.dataset.next){answered=false;i++;if(i<qs.length){draw();return}
       const p=Math.round(score/qs.length*100);const o=S.qcm[key]||{best:0};o.best=Math.max(o.best,p);o.last=p;S.qcm[key]=o;save();
       el.innerHTML=`<div class="panel"><div class="res">${p} %</div><p>${score} / ${qs.length} bonnes réponses. ${p>=80?'Solide : passe aux exercices.':p>=50?'Correct : relis les notions ratées.':'Reprends la fiche puis les notions en mode débutant.'}</p><div class="acts"><button class="btn p" data-n="${qs.length}">Recommencer</button></div></div>`}};
   intro();
 }
 const tQcm=(el,id,d)=>runQcm(el,d.qcm,id);
+async function vQcmAll(u){
+  const ids=allCh(u).filter(c=>SMM.dispo.includes(c.id)).map(c=>c.id);let pool=[];
+  for(const id of ids){const d=await loadCh(id);if(d)pool=pool.concat(d.qcm)}
+  app.innerHTML=`<div class="crumb"><a href="#accueil">Accueil</a> › <a href="#${u.id}">${esc(u.court)}</a> › QCM toute la matière</div><h1>QCM sur toute la matière · ${esc(u.court)}</h1><p class="mute">Les questions de tous les chapitres, mélangées. La correction s'affiche après chaque réponse, avec la raison de ton erreur.</p><div id="tab" style="margin-top:20px"></div>`;
+  runQcm($('#tab'),pool,u.id+'-all')}
 async function vTest(u){
   const ids=allCh(u).filter(c=>SMM.dispo.includes(c.id)).map(c=>c.id);let pool=[];
   for(const id of ids){const d=await loadCh(id);if(d)pool=pool.concat(d.qcm.map(q=>Object.assign({ch:findCh(id).c.num},q)))}
@@ -537,7 +545,7 @@ function vReussir(){
   app.innerHTML=`<div class="crumb"><a href="#accueil">Accueil</a> › Réussir l'examen</div><h1>Réussir l'examen</h1>
   <p class="mute">Matière par matière : comment l'épreuve est construite, comment les questions sont posées et comment y répondre, ce qui tombe, ce qui tombe peu, nos pronos pour janvier 2027 et les pièges à éviter. Tiré des sujets 2023 à 2026 de ton dossier.</p>
   <div class="fs rtabs" role="tablist">${T.map(([k,l])=>`<button class="btn s ${k===rTab?'p':'ghost'}" data-rt="${k}" role="tab" aria-selected="${k===rTab}">${esc(l)}</button>`).join('')}</div>
-  ${rTab!=='general'?`<p class="small" style="margin:4px 0 12px">${(SMM.ues.find(u=>u.id===rTab)||{}).examen?esc(SMM.ues.find(u=>u.id===rTab).examen.format):''} · <a href="#annales">Annales ›</a> · <a href="#${rTab}-test">QCU blanc ›</a></p>`:''}
+  ${rTab!=='general'?`<p class="small" style="margin:4px 0 12px">${(SMM.ues.find(u=>u.id===rTab)||{}).examen?esc(SMM.ues.find(u=>u.id===rTab).examen.format):''} · <a href="#annales-${rTab}">Annales ›</a> · <a href="#${rTab}-test">QCU blanc ›</a></p>`:''}
   ${sec.map((g,i)=>`<details class="grp gd" ${i<2?'open':''}><summary><span><b>${esc(g.h)}</b></span><span class="btn s go">Ouvrir</span></summary><div class="grpin gb">${g.b}</div></details>`).join('')}`;
   app.querySelectorAll('[data-rt]').forEach(b=>b.onclick=()=>{rTab=b.dataset.rt;vReussir()});
 }
@@ -782,9 +790,11 @@ async function route(){
   else if(h==='reussir-anglais')vGuide();
   else if(h==='reussir-examen')vReussir();
   else if(h==='annales')vAnnales();
+  else if((m=h.match(/^annales-([a-z]+)$/))&&UE(m[1])){anUE=m[1];vAnnales()}
   else if(h==='simulateur')vSimu();
   else if(UE(h))await vUE(UE(h));
   else if((m=h.match(/^([a-z]+)-test$/))&&UE(m[1]))await vTest(UE(m[1]));
+  else if((m=h.match(/^([a-z]+)-qcm$/))&&UE(m[1]))await vQcmAll(UE(m[1]));
   else if((m=h.match(/^([a-z]+)-ann-(.+)$/))&&UE(m[1]))await vAnnale(UE(m[1]),m[2]);
   else if((m=h.match(/^([a-z]+)-formules$/))&&UE(m[1]))vFormules(UE(m[1]));
   else if((m=h.match(/^([a-z]+)-cas(?:-(.+))?$/))&&UE(m[1]))vCas(UE(m[1]),m[2]);
