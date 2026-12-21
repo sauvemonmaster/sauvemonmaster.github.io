@@ -4,12 +4,6 @@ ue:"finance",titre:"La valeur et le temps",source:"Cours 1 · chapitre 1",
 but:"Comprendre pourquoi 100 € aujourd'hui ne valent pas 100 € dans 3 ans, et savoir déplacer une somme dans le temps : vers le futur (capitaliser) ou vers aujourd'hui (actualiser).",
 examen:"Tombe dans le Dossier 1 (actifs financiers). En 2026 : « explicitez les erreurs commises dans ces calculs de valeur acquise et de rentabilité ». Sert ensuite dans TOUS les chapitres (obligations, actions, VAN, évaluation).",
 fiche:[
-{h:"Deux méthodes : intérêt simple ou composé ?",b:R`<table><tr><th></th><th>Méthode 1 : intérêt simple</th><th>Méthode 2 : intérêt composé</th></tr>
-<tr><td>Principe</td><td>les intérêts ne rapportent pas d'intérêts</td><td>les intérêts s'ajoutent au capital et en rapportent</td></tr>
-<tr><td>Quand</td><td>durée courte (moins d'un an)</td><td>durée longue (plus d'un an)</td></tr>
-<tr><td>Valeur acquise</td><td>$C_n=C_0(1+t\times n)$</td><td>$C_n=C_0(1+t)^n$</td></tr>
-<tr><td>Taux d'une autre période</td><td>proportionnel : on divise</td><td>équivalent : on passe par la puissance</td></tr></table>
-<p><b>Exemple</b> (exercice du cours) : un placement rapporte 6 % par an. Pour 4 mois en intérêts simples, le taux mensuel est $6\,\%/12=0{,}5\,\%$. Pour 3 ans capitalisés chaque mois, le taux mensuel est $(1{,}06)^{1/12}-1$, un peu moins de 0,5 %.</p>`},
 {h:"L'idée de départ",b:R`<p>Prêter son argent, c'est renoncer à le dépenser tout de suite. En échange, on exige un <b>intérêt</b> : c'est le prix du temps. Une somme n'a donc de valeur qu'<b>à une date donnée</b>.</p>
 <table><tr><th>Opération</th><th>Sens</th><th>Ce qu'on cherche</th></tr>
 <tr><td>Capitaliser</td><td>aujourd'hui → futur</td><td>la valeur acquise $C_n$</td></tr>
