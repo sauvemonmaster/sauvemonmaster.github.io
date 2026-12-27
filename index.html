@@ -58,6 +58,7 @@ table{border-collapse:collapse;width:100%;font-size:15px}th,td{text-align:left;p
 .rpban{display:flex;align-items:center;gap:8px;margin:0 0 12px;padding:10px 12px;border-radius:12px;background:#c1002a;color:#fff;font-size:14px}.rpban a{color:#fff;text-decoration:none;flex:1}.rpban button{background:transparent;border:0;color:#fff;font-size:20px;line-height:1;cursor:pointer}
 .rpch{margin:14px 0 4px;font-size:15px}.rpch a{color:#c1002a;text-decoration:none}
 .rpsm{font-size:12px;font-weight:500;opacity:.85;margin-left:6px}h1 .rpsm{color:var(--mute);opacity:1}
+.btn.rec{animation:recp 1.2s infinite}@keyframes recp{50%{opacity:.55}}
 .rpcard{display:flex;flex-direction:column;gap:2px;margin:14px 0 6px;padding:12px 14px;border-radius:14px;background:#c1002a;color:#fff;text-decoration:none}.rpcard b{font-size:16px}.rpcard span{font-size:13px;opacity:.92}
 .rpl{padding:8px 0;border-top:1px solid var(--line)}.rpl:first-child{border-top:0}.rpt{display:flex;flex-wrap:wrap;gap:6px;align-items:center}.rpg{font-size:10.5px;font-weight:700;color:var(--mute);border:1px solid var(--mute);border-radius:99px;padding:1px 7px}.rpi{font-size:14px;margin-top:3px}
 @media print{.hd,.rtabs,.help,.rpcard,.crumb{display:none!important}}
@@ -605,19 +606,65 @@ function initAI(){
   const bump=()=>{try{localStorage.setItem('smm.aiu',JSON.stringify({d:day(),n:used()+1}))}catch(e){}};
   document.body.insertAdjacentHTML('beforeend',`<button class="fab afab" id="afab" aria-label="Demander à l'IA" aria-expanded="false" aria-controls="ap"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l1.9 5.1L19 10l-5.1 1.9L12 17l-1.9-5.1L5 10l5.1-1.9z"/><path d="M19 16l.8 2.2L22 19l-2.2.8L19 22l-.8-2.2L16 19l2.2-.8z"/></svg>IA</button>
   <div class="apanel" id="ap" hidden role="dialog" aria-label="Demander à l'IA">
-   <div class="fph"><b>Demander à l'IA</b><span><button class="btn s ghost" id="akey" title="Utiliser ma propre clé Google (facultatif)" style="font-size:12px">Ma clé</button> <button class="btn s ghost fpx" id="apx" aria-label="Fermer">×</button></span></div>
+   <div class="fph"><b>Demander à l'IA</b><span><button class="btn s p" id="avoc" aria-label="Parler à Gemini" aria-pressed="false" title="Parler à Gemini (vocal)" style="padding:4px 9px"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3M8 21h8"/></svg></button> <button class="btn s ghost" id="akey" title="Utiliser ma propre clé Google (facultatif)" style="font-size:12px">Ma clé</button> <button class="btn s ghost fpx" id="apx" aria-label="Fermer">×</button></span></div>
    <div class="am" id="am" aria-live="polite"></div>
    <div class="af"><textarea id="aq" rows="1" placeholder="Ta question…" aria-label="Ta question"></textarea><button class="btn p s" id="as">Envoyer</button></div>
    <p class="small mute" style="margin:6px 0 0">L'IA lit le texte de la page. Vérifie toujours avec ton cours.</p>
   </div>`);
   const fab=$('#afab'),p=$('#ap'),am=$('#am'),q=$('#aq');
+  /* ---- Vocal : Gemini Live (WebSocket). Clé perso directe, sinon jeton du relais. Repli : copier le cours et ouvrir Gemini ---- */
+  const LV={ws:null,ac:null,pc:null,st:null,src:[],next:0,on:false,bub:null};
+  const LWS='wss://generativelanguage.googleapis.com/ws/google.ai.generativelanguage.v1beta.GenerativeService.';
+  const liveTxt=()=>"Tu es mon professeur. Je prépare mon examen (Master CCA, Cnam-Intec). On parle à voix haute, en français. Fais des phrases courtes et simples, avec des exemples. Explique une notion à la fois, puis pose-moi une question pour tester ce que je retiens. Voici mon cours :\n\n"+(app.innerText||'').replace(/\n{3,}/g,'\n\n').trim().slice(0,12000);
+  const liveFallback=why=>{const t=liveTxt();try{navigator.clipboard.writeText(t).then(()=>{},()=>{})}catch(e){}
+    const d=add('b','');d.innerHTML=(why?esc(why)+'<br>':'')+'J\'ai copié ton cours. <a href="https://gemini.google.com/app" target="_blank" rel="noopener">Ouvre Gemini</a>, colle (Cmd+V ou appui long), envoie, puis touche le bouton Live pour parler.'};
+  const liveStop=()=>{LV.on=false;const b=$('#avoc');if(b){b.setAttribute('aria-pressed','false');b.classList.remove('rec')}
+    try{LV.ws&&LV.ws.close()}catch(e){}LV.ws=null;try{LV.pc&&LV.pc.disconnect()}catch(e){}try{LV.st&&LV.st.getTracks().forEach(x=>x.stop())}catch(e){}
+    LV.src.forEach(s=>{try{s.stop()}catch(e){}});LV.src=[];try{LV.ac&&LV.ac.close()}catch(e){}LV.ac=null;LV.pc=null;LV.st=null};
+  const liveGet=async()=>{const k=own();
+    if(k){const r=await fetch('https://generativelanguage.googleapis.com/v1beta/models?pageSize=200&key='+encodeURIComponent(k));if(!r.ok)throw new Error('models '+r.status);
+      const L=((await r.json()).models||[]).filter(x=>(x.supportedGenerationMethods||[]).includes('bidiGenerateContent')).map(x=>x.name);
+      const m=L.find(n=>/native-audio/i.test(n))||L.find(n=>/live/i.test(n))||L[0];if(!m)throw new Error('no live model');
+      return {url:LWS+'BidiGenerateContent?key='+encodeURIComponent(k),model:m}}
+    const u=shared();if(!u)throw new Error('no key');const r=await fetch(u.replace(/\/?$/,'/')+'live-token');if(!r.ok)throw new Error('token '+r.status);
+    const j=await r.json();if(!j.token||!j.model)throw new Error('token');return {url:LWS+'BidiGenerateContentConstrained?access_token='+encodeURIComponent(j.token),model:j.model}};
+  const livePlay=b64=>{if(!LV.ac)return;const raw=Uint8Array.from(atob(b64),c=>c.charCodeAt(0));const n=raw.length>>1;const dv=new DataView(raw.buffer);
+    const buf=LV.ac.createBuffer(1,n,24000);const ch=buf.getChannelData(0);for(let i=0;i<n;i++)ch[i]=dv.getInt16(i*2,true)/32768;
+    const s=LV.ac.createBufferSource();s.buffer=buf;s.connect(LV.ac.destination);LV.next=Math.max(LV.next,LV.ac.currentTime);s.start(LV.next);LV.next+=buf.duration;LV.src.push(s);s.onended=()=>{LV.src=LV.src.filter(x=>x!==s)}};
+  const liveMic=async()=>{LV.st=await navigator.mediaDevices.getUserMedia({audio:{echoCancellation:true,noiseSuppression:true}});
+    const mc=LV.ac,src=mc.createMediaStreamSource(LV.st);LV.pc=mc.createScriptProcessor(4096,1,1);const r=mc.sampleRate/16000;
+    LV.pc.onaudioprocess=e=>{if(!LV.ws||LV.ws.readyState!==1)return;const f=e.inputBuffer.getChannelData(0);const n=Math.floor(f.length/r);const pcm=new Int16Array(n);
+      for(let i=0;i<n;i++){let s=0,c=0;for(let j=Math.floor(i*r);j<Math.floor((i+1)*r)&&j<f.length;j++){s+=f[j];c++}const v=Math.max(-1,Math.min(1,c?s/c:0));pcm[i]=v<0?v*32768:v*32767}
+      let bin='';const u8=new Uint8Array(pcm.buffer);for(let i=0;i<u8.length;i++)bin+=String.fromCharCode(u8[i]);
+      LV.ws.send(JSON.stringify({realtimeInput:{audio:{data:btoa(bin),mimeType:'audio/pcm;rate=16000'}}}))};
+    src.connect(LV.pc);LV.pc.connect(mc.destination)};
+  const liveStart=async()=>{const b=$('#avoc');if(LV.on){liveStop();add('b','Vocal arrêté.',true);return}
+    LV.on=true;b.setAttribute('aria-pressed','true');b.classList.add('rec');const st=add('b','Connexion à Gemini…',true);
+    try{const {url,model}=await liveGet();LV.ac=new (window.AudioContext||window.webkitAudioContext)();await LV.ac.resume();LV.next=0;
+      await new Promise((ok,ko)=>{const ws=new WebSocket(url);LV.ws=ws;let ready=false;
+        const to=setTimeout(()=>{if(!ready)ko(new Error('timeout'))},12000);
+        ws.onopen=()=>ws.send(JSON.stringify({setup:{model:model,generationConfig:{responseModalities:['AUDIO'],speechConfig:{voiceConfig:{prebuiltVoiceConfig:{voiceName:'Aoede'}}}},systemInstruction:{parts:[{text:liveTxt()}]},inputAudioTranscription:{},outputAudioTranscription:{}}}));
+        ws.onerror=()=>{if(!ready)ko(new Error('ws'))};
+        ws.onclose=ev=>{clearTimeout(to);if(!ready)ko(new Error('close '+ev.code));else if(LV.on){liveStop();add('b','Conversation terminée.',true)}};
+        ws.onmessage=async ev=>{let m;try{m=JSON.parse(typeof ev.data==='string'?ev.data:await ev.data.text())}catch(e){return}
+          if(m.setupComplete&&!ready){ready=true;clearTimeout(to);ok()}
+          const sc=m.serverContent;if(!sc)return;
+          if(sc.interrupted){LV.src.forEach(s=>{try{s.stop()}catch(e){}});LV.src=[];LV.next=0}
+          (((sc.modelTurn||{}).parts)||[]).forEach(p=>{if(p.inlineData&&p.inlineData.data)livePlay(p.inlineData.data)});
+          if(sc.inputTranscription&&sc.inputTranscription.text){add('u',sc.inputTranscription.text,true);LV.bub=null}
+          if(sc.outputTranscription&&sc.outputTranscription.text){if(!LV.bub||!LV.bub.isConnected)LV.bub=add('b','',true);LV.bub.textContent+=sc.outputTranscription.text;am.scrollTop=am.scrollHeight}
+          if(sc.turnComplete)LV.bub=null}});
+      st.textContent='Gemini t\'écoute. Parle, et touche le micro pour arrêter.';await liveMic()}
+    catch(e){liveStop();st.remove();const m=String(e&&e.message||e);
+      liveFallback(/NotAllowed|Permission/i.test(m)?"Le micro est refusé : autorise-le dans ton navigateur.":"La conversation en direct n'est pas disponible pour l'instant.")}};
+  $('#avoc').onclick=liveStart;
   const clean=t=>t.replace(/\\times/g,'×').replace(/\\div/g,'÷').replace(/\\%/g,'%').replace(/\\frac\{([^}]*)\}\{([^}]*)\}/g,'($1) / ($2)').replace(/\$/g,'').replace(/^\s*[*-] /gm,'• ');
   const fmt=t=>esc(clean(t)).replace(/\*\*(.+?)\*\*/g,'<b>$1</b>').replace(/\n/g,'<br>');
   const add=(c,t,raw)=>{const d=document.createElement('div');d.className='m '+c;d[raw?'textContent':'innerHTML']=raw?t:fmt(t);am.appendChild(d);am.scrollTop=am.scrollHeight;return d};
   const keyForm=()=>{am.innerHTML='';const d=add('b','');d.innerHTML=(shared()?'Facultatif : tu peux utiliser ta propre clé Google gratuite.':'Pour utiliser l\'IA, il faut une clé gratuite Google.')+'<br>1. Ouvre <a href="https://aistudio.google.com/apikey" target="_blank" rel="noopener">aistudio.google.com/apikey</a> et crée une clé.<br>2. Colle-la ici. Elle reste dans ton navigateur : elle n\'est ni envoyée sur le site ni synchronisée.<br><input id="akin" type="password" autocomplete="off" placeholder="Colle ta clé ici" style="width:100%;margin-top:8px;padding:10px;border:1px solid var(--line);border-radius:10px;font:inherit;background:var(--bg);color:inherit"><button class="btn p s" id="aksv" style="margin-top:8px">Enregistrer la clé</button>';
     $('#aksv').onclick=()=>{const v=$('#akin').value.trim();if(v.length<20)return;try{localStorage.setItem(KK,v);localStorage.removeItem(MK)}catch(e){}hist=[];am.innerHTML='';add('b','Clé enregistrée. Pose ta question.')}};
   const open=o=>{p.hidden=!o;fab.setAttribute('aria-expanded',o);fab.classList.toggle('op',o);if(o){const c=$('#cp');if(c&&!c.hidden)$('#cpx').click();if(!$('#fp').hidden)$('#fpx').click();if(!am.children.length){if(gk())add('b','Bonjour. Pose-moi une question sur la page affichée ou sur une notion floue.');else keyForm()}if(gk())q.focus()}};
-  window.aiClose=()=>{if(!p.hidden)open(false)};
+  window.aiClose=()=>{if(!p.hidden)open(false);if(typeof liveStop==='function')liveStop()};
   const DEF='gemini-3.5-flash-lite';
   const model=async()=>{let m='';try{m=localStorage.getItem(MK)||''}catch(e){}return m||DEF};
   const rediscover=async k=>{let m='';
