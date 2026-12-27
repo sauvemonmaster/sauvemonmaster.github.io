@@ -54,6 +54,14 @@ table{border-collapse:collapse;width:100%;font-size:15px}th,td{text-align:left;p
 @keyframes spL{to{opacity:1;transform:none}}
 @media (prefers-reduced-motion:reduce){#splash *{animation-duration:.01s!important;animation-delay:0s!important}}
 .bds{display:block;margin-top:10px}.bdr{display:flex;gap:8px;align-items:baseline;padding:5px 0;font-size:14px;line-height:1.45}
+.ex{margin-top:10px;padding:10px 12px;border:1px solid #c1002a;border-radius:10px;background:rgba(193,0,42,.07);font-size:14px}
+.rpban{display:flex;align-items:center;gap:8px;margin:0 0 12px;padding:10px 12px;border-radius:12px;background:#c1002a;color:#fff;font-size:14px}.rpban a{color:#fff;text-decoration:none;flex:1}.rpban button{background:transparent;border:0;color:#fff;font-size:20px;line-height:1;cursor:pointer}
+.rpch{margin:14px 0 4px;font-size:15px}.rpch a{color:#c1002a;text-decoration:none}
+.rpsm{font-size:12px;font-weight:500;opacity:.85;margin-left:6px}h1 .rpsm{color:var(--mute);opacity:1}
+.rpcard{display:flex;flex-direction:column;gap:2px;margin:14px 0 6px;padding:12px 14px;border-radius:14px;background:#c1002a;color:#fff;text-decoration:none}.rpcard b{font-size:16px}.rpcard span{font-size:13px;opacity:.92}
+.rpl{padding:8px 0;border-top:1px solid var(--line)}.rpl:first-child{border-top:0}.rpt{display:flex;flex-wrap:wrap;gap:6px;align-items:center}.rpg{font-size:10.5px;font-weight:700;color:var(--mute);border:1px solid var(--mute);border-radius:99px;padding:1px 7px}.rpi{font-size:14px;margin-top:3px}
+@media print{.hd,.rtabs,.help,.rpcard,.crumb{display:none!important}}
+.mt{font-size:11px;font-weight:700;color:#fff;background:#c1002a;padding:2px 9px;border-radius:99px;margin-left:8px;white-space:nowrap;align-self:center}
 .bd{flex:none;font-size:11px;font-weight:700;padding:2px 9px;border-radius:99px;white-space:nowrap;min-width:112px;text-align:center}
 .bd.r{background:#c1002a;color:#fff}.bd.g,.bd.m{background:transparent;color:var(--mute);border:1px solid var(--mute)}
 @media(max-width:600px){.bdr{flex-direction:column;gap:3px}.bd{min-width:0;align-self:flex-start}}
@@ -97,7 +105,7 @@ header{background:var(--band);color:#fff;position:sticky;top:0;z-index:20}
   <a class="logo" href="#accueil"><i>S</i><span>sauvemonmaster<small>Master CCA · Cnam-Intec · S1</small></span></a>
   <span class="sp"></span>
   <a class="hb ic" href="#agenda" title="Agenda de révision" aria-label="Agenda de révision"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></svg><span class="lb">Agenda</span></a>
-  <a class="hb ic" href="#reussir-examen" title="Réussir l'examen" aria-label="Réussir l'examen"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="m8 12 3 3 5-6"/></svg><span class="lb">Réussir</span></a>
+  <a class="hb ic" href="#rappel" title="Piqûre de rappel" aria-label="Piqûre de rappel"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="m8 12 3 3 5-6"/></svg><span class="lb">Rappel</span></a>
   <a class="hb ic" href="#" title="Comment réviser" aria-label="Comment réviser" data-help><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M9.5 9.5a2.5 2.5 0 1 1 3.5 2.3c-.7.4-1 .9-1 1.7M12 17h.01"/></svg><span class="lb">Aide</span></a>
   <a class="hb ic" href="#annales" title="Annales" aria-label="Annales"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5M9 13h6M9 17h6"/></svg><span class="lb">Annales</span></a>
   <a class="hb ic" href="#simulateur" title="Simulateur de moyenne" aria-label="Simulateur de moyenne"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="3" width="14" height="18" rx="2"/><path d="M8 7h8M8 11h.01M12 11h.01M16 11h.01M8 15h.01M12 15h.01M16 15h.01"/></svg><span class="lb">Moyenne</span></a>
@@ -355,7 +363,8 @@ async function vHome(){
     <div class="cal">${ev.map(e=>`<div class="${e.date<t?'past':''}"><b>${fd(e.date).replace(/^\S+ /,'')}</b><span class="chip" style="background:${UE(e.ue).couleur}"></span><span>${esc(UE(e.ue).abr)} · ${esc(e.type)}</span><span class="h">${e.type==='QCU'?'Moodle':esc(e.h.split(' ')[0])}</span></div>`).join('')}</div>
   </div>
   <h2 class="sec">Tes matières</h2>
-  <div class="grid ues">${SMM.ues.map((u,i)=>`<a class="ue" href="#${u.id}"><div class="code"><span class="chip" style="background:${u.couleur}"></span>${u.code}</div><h3 style="margin:6px 0 4px">${esc(u.nom)}</h3><div class="small mute">${Math.round(ups[i]*100)} % acquis<span class="sub"> · ${allCh(u).length} chapitres</span></div><div class="bar"><span style="width:${Math.round(ups[i]*100)}%;background:${u.couleur}"></span></div></a>`).join('')}</div>`;
+  <div class="grid ues">${SMM.ues.map((u,i)=>`<a class="ue" href="#${u.id}"><div class="code"><span class="chip" style="background:${u.couleur}"></span>${u.code}</div><h3 style="margin:6px 0 4px">${esc(u.nom)}</h3><div class="small mute">${Math.round(ups[i]*100)} % acquis<span class="sub"> · ${allCh(u).length} chapitres</span></div><div class="bar"><span style="width:${Math.round(ups[i]*100)}%;background:${u.couleur}"></span></div></a>`).join('')}</div>
+  ${(()=>{const r=rpInfo();return `<a class="rpcard" href="#rappel"><b>Piqûre de rappel <small class="rpsm">À revoir occasionnellement</small></b><span>L'essentiel de chaque notion et les tips de l'examen</span></a>`})()}`;
   bindTasks();
 }
 const ueTabs=(u,on)=>`<div class="tabs" style="margin:10px 0"><a href="#${u.id}" class="${on==='ch'?'on':''}">Chapitres</a>${(SMM.formules||{})[u.id]?`<a href="#${u.id}-formules" class="${on==='fo'?'on':''}">Formules</a>`:''}${(SMM.cas||{})[u.id]?`<a href="#${u.id}-cas" class="${on==='cas'?'on':''}">Examen blanc</a>`:''}</div>`;
@@ -416,9 +425,9 @@ function tNotions(el,id,d){
     const acqN=d.notions.filter((_,i)=>S.acq[id+':'+i]).length;
     el.innerHTML=`<div class="fs">${['toutes','à revoir','acquises'].map(f=>`<button class="btn s ${f===nFilter?'p':''}" data-f="${f}">${f[0].toUpperCase()+f.slice(1)}</button>`).join('')}<span class="sp"></span><span class="tag ${acqN===d.notions.length?'g':''}" style="align-self:center">${acqN} / ${d.notions.length} acquises</span></div>
     ${d.notions.map((n,i)=>{const k=id+':'+i,a=!!S.acq[k];if(nFilter==='à revoir'&&a||nFilter==='acquises'&&!a)return'';
-      return `<div class="not ${a?'acq':''}" id="n${i}"><div class="h"><h3>${n.t}</h3><span class="num">Notion ${i+1}</span></div>
+      return `<div class="not ${a?'acq':''}" id="n${i}"><div class="h"><h3>${n.t}</h3>${(((SMM.meth||{})[id]||{})[n.t]||[""])[0]?`<span class="mt">${SMM.meth[id][n.t][0]}</span>`:''}<span class="num">Notion ${i+1}</span></div>
       ${S.deb?`<div class="simple"><b class="k">En simple :</b> ${n.s}</div><details style="margin-top:8px"><summary class="small mute">Version du cours</summary><p>${xx(n,id,i)}</p></details>`:`<p style="margin:8px 0 0">${xx(n,id,i)}</p><div class="simple" hidden data-s="${i}"><b class="k">En simple :</b> ${n.s}</div>`}
-      ${n.tr?`<div class="trx" hidden data-trx="${i}"><b class="k">En français :</b> ${n.tr}</div>`:''}${((SMM.don||{})[id]||{})[n.t]?`<div class="bds">${SMM.don[id][n.t].map(b=>`<div class="bdr"><span class="bd ${b[0]}">${{r:'À connaître',g:'Donné à l’examen',m:'Souvent donné'}[b[0]]}</span><span>${b[1]}</span></div>`).join('')}</div>`:''}<div class="acts">${S.deb?'':`<button class="btn s sim" data-t="${i}">${BULB}Explique-moi simplement</button>`}${n.tr?`<button class="btn s trb" data-tr="${i}">${TRSVG}Traduire</button>`:''}<button class="btn s acq push${a?' on':''}" data-a="${i}" aria-pressed="${a}"><span class="ck">${a?'✓':''}</span>Acquise</button></div></div>`}).join('')}`;
+      ${n.tr?`<div class="trx" hidden data-trx="${i}"><b class="k">En français :</b> ${n.tr}</div>`:''}${((SMM.don||{})[id]||{})[n.t]?`<div class="bds">${SMM.don[id][n.t].map(b=>`<div class="bdr"><span class="bd ${b[0]}">${{r:'À connaître',g:'Donné à l’examen',m:'Souvent donné'}[b[0]]}</span><span>${b[1]}</span></div>`).join('')}</div>`:''}${(((SMM.meth||{})[id]||{})[n.t]||[])[1]?`<div class="ex"><b class="k">Exemple :</b> ${SMM.meth[id][n.t][1]}</div>`:''}<div class="acts">${S.deb?'':`<button class="btn s sim" data-t="${i}">${BULB}Explique-moi simplement</button>`}${n.tr?`<button class="btn s trb" data-tr="${i}">${TRSVG}Traduire</button>`:''}<button class="btn s acq push${a?' on':''}" data-a="${i}" aria-pressed="${a}"><span class="ck">${a?'✓':''}</span>Acquise</button></div></div>`}).join('')}`;
     math(el);
     if(window.__ni!=null){const t=el.querySelector('#n'+window.__ni);window.__ni=null;if(t){setTimeout(()=>{t.scrollIntoView({behavior:'smooth',block:'center'});t.classList.add('hit');setTimeout(()=>t.classList.remove('hit'),2200)},80)}}
   };
@@ -634,12 +643,37 @@ function initAI(){
   document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!p.hidden)open(false)});
   $('#fab').addEventListener('click',()=>open(false));
 }
+const rpInfo=()=>{const t=today();const ex=(SMM.dates||[]).filter(e=>e.type==='Examen'&&e.date>=t).sort((a,b)=>a.date.localeCompare(b.date))[0];
+  const j=ex?diff(t,ex.date):null;const n=(S.rpv||[]).length;return {j,n,due:n>=3,etat:n>=3?"n'oublie pas de revoir les notions d'avant":n+'/3 chapitres vus'}};
+let rpUE=null;
+const rpNotions=(c,d)=>{const D=(SMM.don||{})[c.id]||{};return (d.notions||[]).map(n=>{
+  const P=D[n.t]||[];const r=P.find(b=>b[0]==='r');const g=P.filter(b=>b[0]!=='r');
+  const info=r?r[1]:String(n.x||n.s||'').replace(/<[^>]+>/g,' ').replace(/\s+/g,' ').trim().replace(/^(.{0,140})(\s.*)?$/,(m,a,b)=>a+(b?'…':''));
+  return `<div class="rpl"><div class="rpt"><b>${esc(n.t)}</b>${g.map(b=>`<span class="rpg">${b[0]==='g'?'Donné':'Souvent donné'}</span>`).join('')}</div><div class="rpi">${info}</div></div>`}).join('')};
+async function vRappel(){
+  const us=SMM.ues;if(!rpUE||(rpUE!=='general'&&!us.some(u=>u.id===rpUE)))rpUE=us[0].id;
+  const u=us.find(x=>x.id===rpUE);const r=rpInfo();const R=SMM.reussir||{};
+  const tips=(R[rpUE]||[]);
+  app.innerHTML=`<div class="crumb"><a href="#accueil">Accueil</a> › Piqûre de rappel</div><h1>Piqûre de rappel <small class="rpsm">À revoir occasionnellement</small></h1>
+  <div class="hend"><b>N'oublie pas de revoir les notions d'avant pour ne pas les oublier.</b> Fais ce rappel tous les 3 chapitres étudiés. Chapitres vus depuis ton dernier rappel : <b>${r.n}/3</b>. ${r.j!==null?`Examen dans <b>${r.j} jour${r.j>1?'s':''}</b>. `:''}<br><button class="btn s p" id="rpok" style="margin-top:8px">J'ai fait mon rappel</button></div>
+  <div class="fs rtabs" role="tablist" style="margin-top:12px">${us.map(x=>`<button class="btn s ${x.id===rpUE?'p':'ghost'}" data-rp="${x.id}" role="tab">${esc(x.court)}</button>`).join('')}<button class="btn s ${rpUE==='general'?'p':'ghost'}" data-rp="general" role="tab">Général</button></div>
+  ${u?`<details class="grp gd" id="rpall"><summary><span><b>Chapitres</b> <span class="mute small">· toutes les notions, chapitre par chapitre</span></span><span class="btn s go">Voir</span></summary><div class="grpin gb"><p class="mute small">Chargement…</p></div></details>`:''}
+  ${tips.length?`<h2 class="sec">Tips de l'examen${u?'':' (général)'}</h2>${tips.map(g=>`<details class="grp gd"><summary><span><b>${esc(g.h)}</b></span><span class="btn s go">Ouvrir</span></summary><div class="grpin gb">${g.b}</div></details>`).join('')}`:''}`;
+  app.querySelectorAll('[data-rp]').forEach(b=>b.onclick=()=>{rpUE=b.dataset.rp;vRappel()});
+  const ok=document.getElementById('rpok');if(ok)ok.onclick=()=>{S.rpd=today();S.rpv=[];save();vRappel()};
+  const all=document.getElementById('rpall');if(all)all.addEventListener('toggle',async()=>{
+    if(!all.open||all.dataset.ld)return;all.dataset.ld='1';const box=all.querySelector('.gb');let out='';
+    for(const c of allCh(u)){const d=await loadCh(c.id);if(!d||!(d.notions||[]).length)continue;out+=`<h3 class="rpch"><a href="#${c.id}">Chapitre ${esc(c.num)} · ${esc(c.titre)}</a></h3>${rpNotions(c,d)}`}
+    box.innerHTML=out||'<p class="mute">Rien à afficher.</p>';math(box)});
+  math(app);
+}
 /* ---------- Réussir l'examen ---------- */
 let rTab='general';
 function vReussir(){
   const R=SMM.reussir||{};const T=[['general','Général']].concat(SMM.ues.map(u=>[u.id,u.court]));
   const sec=(R[rTab]||[]);
   app.innerHTML=`<div class="crumb"><a href="#accueil">Accueil</a> › Réussir l'examen</div><h1>Réussir l'examen</h1>
+  <a class="rpcard" href="#rappel"><b>Rappel express</b><span>L'essentiel de chaque notion, sans explication</span></a>
   <p class="mute">Matière par matière : comment l'épreuve est construite, comment les questions sont posées et comment y répondre, ce qui tombe, ce qui tombe peu, nos pronos pour janvier 2027 et les pièges à éviter. Tiré des sujets 2023 à 2026 de ton dossier.</p>
   <div class="fs rtabs" role="tablist">${T.map(([k,l])=>`<button class="btn s ${k===rTab?'p':'ghost'}" data-rt="${k}" role="tab" aria-selected="${k===rTab}">${esc(l)}</button>`).join('')}</div>
   ${rTab!=='general'?`<p class="small" style="margin:4px 0 12px">${(SMM.ues.find(u=>u.id===rTab)||{}).examen?esc(SMM.ues.find(u=>u.id===rTab).examen.format):''} · <a href="#annales-${rTab}">Annales ›</a> · <a href="#${rTab}-test">QCU blanc ›</a></p>`:''}
@@ -878,14 +912,17 @@ function vSimu(){
   calc();
 }
 /* ---------- routeur ---------- */
-async function route(){
+async function route(){await route0();try{const hh=decodeURIComponent(location.hash.slice(1))||'accueil';if(/^(fin|cg|msi|ang)-\d+$/.test(hh)&&!(S.rpv||[]).includes(hh)){S.rpv=(S.rpv||[]).concat(hh);save()}const r=rpInfo();
+  if(r.due&&!sessionStorage.getItem('smm.rpban')&&(hh==='accueil'||/^(fin|cg|msi|ang)-\d+$/.test(hh))){app.insertAdjacentHTML('afterbegin',`<div class="rpban"><a href="#rappel">N'oublie pas de revoir les notions d'avant dans la piqûre de rappel pour ne pas les oublier ›</a><button aria-label="Fermer" id="rpx">×</button></div>`);const x=document.getElementById('rpx');if(x)x.onclick=()=>{sessionStorage.setItem('smm.rpban','1');x.parentNode.remove()}}}catch(e){}}
+async function route0(){
   const h=decodeURIComponent(location.hash.slice(1))||'accueil';
   let m;
   if(h==='accueil')await vHome();
   else if(h==='concentration'){if(window.openTimer)openTimer();await vHome()}
   else if(h==='agenda')vAgenda();
   else if(h==='reussir-anglais')vGuide();
-  else if(h==='reussir-examen')vReussir();
+  else if(h==='rappel')await vRappel();
+  else if(h==='reussir-examen')location.hash='#rappel';
   else if(h==='annales')vAnnales();
   else if((m=h.match(/^annales-([a-z]+)$/))&&UE(m[1])){anUE=m[1];vAnnales()}
   else if(h==='simulateur')vSimu();
