@@ -253,7 +253,7 @@ input[type=number],input[type=date],select{min-height:44px;border:1px solid var(
 
 <script src="meta.js"></script>
 <script src="plus.js"></script><script src="don.js"></script><script src="qcm.js"></script>
-<script src="formules.js"></script><script src="essentiel.js"></script><script src="vocab.js"></script>
+<script src="formules.js"></script><script src="essentiel.js"></script><script src="vocab.js"></script><script src="videos.js"></script>
 <script src="schemas.js"></script><script src="schemas2.js"></script><script src="sync-config.js"></script>
 <script src="ai-config.js"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/katex.min.js"></script>
@@ -399,11 +399,22 @@ async function vUE(u){
 /* ----- chapitre ----- */
 const BULB='<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M9 18h6M10 22h4M12 2a7 7 0 0 0-4 12.7c.6.5 1 1.3 1 2.3h6c0-1 .4-1.8 1-2.3A7 7 0 0 0 12 2z"/></svg>';
 const TABS=[['fiche','Fiche'],['notions','Notions'],['qcm','QCM'],['exos','Exercices']];
+/* ----- Vidéo d'un chapitre ----- */
+const vidLink=id=>{const u=((SMM.videos||{})[id]||'').trim();if(!u)return'';let m;
+  if(m=u.match(/drive\.google\.com\/file\/d\/([\w-]+)/)||u.match(/drive\.google\.com\/open\?id=([\w-]+)/)||u.match(/[?&]id=([\w-]+)/))return 'https://drive.google.com/file/d/'+m[1]+'/preview';
+  if(m=u.match(/(?:youtube\.com\/watch\?v=|youtu\.be\/|youtube\.com\/embed\/)([\w-]{6,})/))return 'https://www.youtube-nocookie.com/embed/'+m[1];
+  if(m=u.match(/vimeo\.com\/(\d+)/))return 'https://player.vimeo.com/video/'+m[1];
+  if(/\.mp4(\?.*)?$/i.test(u))return u;
+  return /^https:\/\//.test(u)?u:''};
+document.addEventListener('click',e=>{const b=e.target.closest('[data-vid]');if(!b)return;const src=vidLink(b.dataset.vid);if(!src)return;
+  const o=document.createElement('div');o.style.cssText='position:fixed;inset:0;z-index:9999;background:#000c;display:flex;align-items:center;justify-content:center;padding:16px';
+  o.innerHTML=`<div style="width:min(960px,100%)"><div style="text-align:right;margin-bottom:8px"><button class="btn" id="vidx">Fermer ✕</button></div><div style="position:relative;padding-top:56.25%;background:#000;border-radius:12px;overflow:hidden">${/\.mp4(\?.*)?$/i.test(src)?`<video src="${src}" controls playsinline preload="metadata" style="position:absolute;inset:0;width:100%;height:100%;background:#000"></video>`:`<iframe src="${src}" allow="autoplay; fullscreen; picture-in-picture" allowfullscreen style="position:absolute;inset:0;width:100%;height:100%;border:0"></iframe>`}</div></div>`;
+  const close=()=>o.remove();o.onclick=ev=>{if(ev.target===o||ev.target.id==='vidx')close()};document.addEventListener('keydown',function k(ev){if(ev.key==='Escape'){close();document.removeEventListener('keydown',k)}});document.body.appendChild(o)});
 async function vChap(id,tab){
   const f=findCh(id);const d=await loadCh(id);if(tab==='cartes')tab='notions';if(d&&d.nofiche&&tab==='fiche')tab='notions';
   S.last=id+'-'+tab;save();
   const head=`<div class="crumb"><a href="#accueil">Accueil</a> › <a href="#${f.u.id}">${esc(f.u.court)}</a> › Ch. ${f.c.num}</div>
-  <h1>${esc(f.c.titre)}</h1>`;
+  <h1>${esc(f.c.titre)}</h1>${vidLink(id)?`<p style="margin:10px 0 0"><button class="btn p" data-vid="${id}"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" style="vertical-align:-2px;margin-right:6px"><path d="M8 5v14l11-7z"/></svg>Voir la vidéo</button></p>`:''}`;
   if(!d){app.innerHTML=head+`<div class="panel" style="margin-top:20px"><h3>En préparation</h3><p>Ce chapitre sera rédigé à partir de ton cours, comme la Finance. En attendant, travaille-le dans ton fascicule.</p><a class="btn" href="#${f.u.id}">Retour à la matière</a></div>`;return}
   app.innerHTML=head+`<p class="mute small" style="margin-top:6px">${esc(d.source)}</p>
   <div class="tabs">${[['fiche','Fiche'],['notions','Notions'],['qcm','QCM'],['fo','Formules'],['exos','Exercices'],['@cas','Examen blanc']].filter(t=>!(d.nofiche&&t[0]==='fiche')).filter(t=>t[0]==='fo'?chForm(f.u.id,id).length:t[0]==='@cas'?(SMM.cas||{})[f.u.id]:true).map(([k,l])=>`<a href="#${k==='@cas'?f.u.id+'-cas':id+'-'+k}" class="${k===tab?'on':''}">${l}</a>`).join('')}</div><div id="tab"></div>
@@ -897,7 +908,7 @@ function vReussir(){
 /* ---------- Guide anglais ---------- */
 function vGuide(){
   const G=SMM.guideAng||[];
-  app.innerHTML=`<div class="crumb"><a href="#accueil">Accueil</a> › <a href="#anglais">Anglais</a> › Réussir l'épreuve</div><h1>Réussir l'épreuve d'anglais</h1>
+  app.innerHTML=`<div class="crumb"><a href="#accueil">Accueil</a> › <a href="#anglais">Anglais</a> › Réussir l'épreuve</div><h1>Réussir l'épreuve d'anglais</h1>${vidLink('guide-anglais')?`<p style="margin:10px 0 0"><button class="btn p" data-vid="guide-anglais">Voir la vidéo</button></p>`:''}
   <p class="mute">Tout ce qu'il faut pour maximiser ta note, même si tu débutes : comprendre le texte, l'analyser, répondre avec des phrases types, le vocabulaire et la grammaire à connaître. Ouvre une partie, lis-la, et reviens-y avant l'examen.</p>
   <div class="gnav">${G.map((g,i)=>`<a class="btn s ghost" href="#reussir-anglais" data-go="${i}">${i+1}. ${esc(g.h)}</a>`).join('')}</div>
   ${G.map((g,i)=>`<details class="grp gd" id="g${i}" ${i===0?'open':''}><summary><span><span class="num">${i+1}</span> <b>${esc(g.h)}</b><span class="small mute"> · ${esc(g.s)}</span></span><span class="btn s go">Ouvrir</span></summary><div class="grpin gb">${g.b}</div></details>`).join('')}
