@@ -407,9 +407,12 @@ const vidLink=id=>{const u=((SMM.videos||{})[id]||'').trim();if(!u)return'';let 
   if(/\.mp4(\?.*)?$/i.test(u))return u;
   return /^https:\/\//.test(u)?u:''};
 document.addEventListener('click',e=>{const b=e.target.closest('[data-vid]');if(!b)return;const src=vidLink(b.dataset.vid);if(!src)return;
-  const o=document.createElement('div');o.style.cssText='position:fixed;inset:0;z-index:9999;background:#000c;display:flex;align-items:center;justify-content:center;padding:16px';
-  o.innerHTML=`<div style="width:min(960px,100%)"><div style="text-align:right;margin-bottom:8px"><button class="btn" id="vidx">Fermer ✕</button></div><div style="position:relative;padding-top:56.25%;background:#000;border-radius:12px;overflow:hidden">${/\.mp4(\?.*)?$/i.test(src)?`<video src="${src}" controls playsinline preload="metadata" style="position:absolute;inset:0;width:100%;height:100%;background:#000"></video>`:`<iframe src="${src}" allow="autoplay; fullscreen; picture-in-picture" allowfullscreen style="position:absolute;inset:0;width:100%;height:100%;border:0"></iframe>`}</div></div>`;
-  const close=()=>o.remove();o.onclick=ev=>{if(ev.target===o||ev.target.id==='vidx')close()};document.addEventListener('keydown',function k(ev){if(ev.key==='Escape'){close();document.removeEventListener('keydown',k)}});document.body.appendChild(o)});
+  const mp4=/\.mp4(\?.*)?$/i.test(src),open=((SMM.videos||{})[b.dataset.vid]||'').trim();
+  const o=document.createElement('div');o.style.cssText='position:fixed;inset:0;z-index:9999;background:#000;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:8px';
+  o.innerHTML=`<div style="width:min(100%,calc((100vh - 64px)*16/9));display:flex;gap:8px;justify-content:flex-end;margin-bottom:8px;flex-wrap:wrap"><button class="btn s" id="vidfs">Plein écran</button>${/^https:/.test(open)?`<a class="btn s" href="${esc(open)}" target="_blank" rel="noopener">Ouvrir sur Drive</a>`:''}<button class="btn" id="vidx">Fermer ✕</button></div><div style="position:relative;width:min(100%,calc((100vh - 64px)*16/9));aspect-ratio:16/9;background:#000;border-radius:10px;overflow:hidden">${mp4?`<video src="${src}" controls playsinline preload="metadata" style="position:absolute;inset:0;width:100%;height:100%;background:#000"></video>`:`<iframe src="${src}" allow="autoplay; fullscreen; picture-in-picture" allowfullscreen style="position:absolute;inset:0;width:100%;height:100%;border:0"></iframe>`}</div>`;
+  const close=()=>{try{if(document.fullscreenElement)document.exitFullscreen()}catch(x){}o.remove()};
+  o.onclick=ev=>{if(ev.target===o||ev.target.id==='vidx')close();if(ev.target.id==='vidfs'){const f=o.requestFullscreen||o.webkitRequestFullscreen;if(f)f.call(o)}};
+  document.addEventListener('keydown',function k(ev){if(ev.key==='Escape'&&!document.fullscreenElement){close();document.removeEventListener('keydown',k)}});document.body.appendChild(o)});
 async function vChap(id,tab){
   const f=findCh(id);const d=await loadCh(id);if(tab==='cartes')tab='notions';if(d&&d.nofiche&&tab==='fiche')tab='notions';
   S.last=id+'-'+tab;save();
