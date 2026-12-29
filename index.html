@@ -253,7 +253,7 @@ input[type=number],input[type=date],select{min-height:44px;border:1px solid var(
 
 <script src="meta.js"></script>
 <script src="plus.js"></script><script src="don.js"></script><script src="qcm.js"></script>
-<script src="formules.js"></script>
+<script src="formules.js"></script><script src="essentiel.js"></script>
 <script src="schemas.js"></script><script src="schemas2.js"></script><script src="sync-config.js"></script>
 <script src="ai-config.js"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/katex.min.js"></script>
@@ -364,7 +364,7 @@ async function vHome(){
     <div class="cal">${ev.map(e=>`<div class="${e.date<t?'past':''}"><b>${fd(e.date).replace(/^\S+ /,'')}</b><span class="chip" style="background:${UE(e.ue).couleur}"></span><span>${esc(UE(e.ue).abr)} · ${esc(e.type)}</span><span class="h">${e.type==='QCU'?'Moodle':esc(e.h.split(' ')[0])}</span></div>`).join('')}</div>
   </div>
   <h2 class="sec">Tes matières</h2>
-  <div class="grid ues">${SMM.ues.map((u,i)=>`<a class="ue" href="#${u.id}"><div class="code"><span class="chip" style="background:${u.couleur}"></span>${u.code}</div><h3 style="margin:6px 0 4px">${esc(u.nom)}</h3><div class="small mute">${Math.round(ups[i]*100)} % acquis<span class="sub"> · ${allCh(u).length} chapitres</span></div><div class="bar"><span style="width:${Math.round(ups[i]*100)}%;background:${u.couleur}"></span></div></a>`).join('')}</div>
+  <div class="grid ues">${SMM.ues.map((u,i)=>`<a class="ue" href="#${u.id}"><div class="code"><span class="chip" style="background:${u.couleur}"></span>${u.code}</div><h3 style="margin:6px 0 4px">${esc(u.nom)}</h3><div class="small mute">${Math.round(ups[i]*100)} % acquis<span class="sub"> · ${allCh(u).length} chapitres</span></div><div class="bar"><span style="width:${Math.round(ups[i]*100)}%;background:${u.couleur}"></span></div></a>`).join('')}<a class="ue" href="#essentiel"><div class="code"><span class="chip" style="background:#c1002a"></span>Révision express</div><h3 style="margin:6px 0 4px">L'essentiel</h3><div class="small mute">Seulement ce qui tombe à l'examen<span class="sub"> · ${SMM.ues.length} matières</span></div></a></div>
   ${(()=>{const r=rpInfo();return `<a class="rpcard" href="#rappel"><b>Piqûre de rappel <small class="rpsm">À revoir occasionnellement</small></b><span>L'essentiel de chaque notion et les tips de l'examen</span></a>`})()}`;
   bindTasks();
 }
@@ -714,6 +714,43 @@ async function vRappel(){
     box.innerHTML=out||'<p class="mute">Rien à afficher.</p>';math(box)});
   math(app);
 }
+/* ---------- L'essentiel ---------- */
+let esU=null;
+const nz2=t=>String(t).replace(/<[^>]+>/g,'').replace(/\s+/g,' ').trim().toLowerCase();
+const essCard=(id,d,n)=>{const i=d.notions.indexOf(n);const P=((SMM.don||{})[id]||{})[n.t]||[];const M=(((SMM.meth||{})[id]||{})[n.t])||[];
+  return `<div class="not"><div class="h"><h3>${n.t}</h3>${M[0]?`<span class="mt">${M[0]}</span>`:''}</div><p style="margin:8px 0 0">${xx(n,id,i)}</p><div class="simple"><b class="k">En simple :</b> ${n.s}</div>${P.length?`<div class="bds">${P.map(b=>`<div class="bdr"><span class="bd ${b[0]}">${{r:'À connaître',g:'Donné à l’examen',m:'Souvent donné'}[b[0]]}</span><span>${b[1]}</span></div>`).join('')}</div>`:''}${M[1]?`<div class="ex"><b class="k">Exemple :</b> ${M[1]}</div>`:''}</div>`};
+async function essTheme(u,th,open){
+  let out='',nb=0;
+  for(const it of th.items){const d=await loadCh(it.id);if(!d)continue;const ns=it.t?[d.notions.find(n=>nz2(n.t)===nz2(it.t))].filter(Boolean):d.notions.filter(n=>((SMM.don||{})[it.id]||{})[n.t]);
+    for(const n of ns){out+=essCard(it.id,d,n);nb++}}
+  if(!nb)return'';
+  return `<details class="grp gd" ${open?'open':''}><summary><span><b>${esc(th.h)}</b> <span class="mute small">· ${nb} notion${nb>1?'s':''}</span></span><span class="btn s go">Ouvrir</span></summary><div class="grpin gb">${out}</div></details>`}
+async function vEssentiel(){
+  const us=SMM.ues;const m=location.hash.match(/^#essentiel-([a-z]+)$/);if(m&&us.some(x=>x.id===m[1]))esU=m[1];
+  if(!esU||!us.some(x=>x.id===esU))esU=us[0].id;
+  const u=us.find(x=>x.id===esU);const R=(SMM.reussir||{})[esU]||[];const ex=u.examen||{};
+  const dts=(SMM.dates||[]).filter(e=>e.ue===esU).sort((a,b)=>a.date.localeCompare(b.date));
+  const fd=d=>new Date(d+'T12:00:00').toLocaleDateString('fr-FR',{weekday:'long',day:'numeric',month:'long'});
+  const tombe=R.find(g=>/^Ce qui tombe/.test(g.h)&&!/peu/.test(g.h));const piege=R.find(g=>/pièges/i.test(g.h));
+  const F=(SMM.formules||{})[esU];
+  let themes;
+  if(esU==='finance'){themes=[];for(const c of allCh(u)){if((SMM.don||{})[c.id])themes.push({h:`Chapitre ${c.num} · ${c.titre}`,items:[{id:c.id}]})}}
+  else themes=((SMM.ess||{})[esU]||[]).map(t=>({h:t.h,items:t.items.map(x=>({id:x[0],t:x[1]}))}));
+  app.innerHTML=`<div class="crumb"><a href="#accueil">Accueil</a> › L'essentiel</div><h1>L'essentiel</h1>
+  <p class="mute">Seulement ce qui tombe à l'examen. Pour chaque notion : la version du cours à écrire, l'explication simple, ce qui est donné ou à connaître, et un exemple quand le cours en donne un.</p>
+  <div class="fs rtabs" role="tablist">${us.map(x=>`<button class="btn s ${x.id===esU?'p':'ghost'}" data-es="${x.id}" role="tab">${esc(x.court)}</button>`).join('')}</div>
+  <div class="panel" style="margin:12px 0"><h3>L'épreuve · ${esc(u.nom)}</h3><p style="margin:8px 0 0">${esc(ex.format||'')}</p>${dts.length?`<p class="small" style="margin:8px 0 0">${dts.map(e=>`<b>${e.type}</b> : ${fd(e.date)}, ${esc(e.h)}`).join(' · ')}</p>`:''}${(ex.attendus||[]).length?`<ul style="margin:8px 0 0">${ex.attendus.map(a=>`<li style="margin:4px 0">${a}</li>`).join('')}</ul>`:''}</div>
+  ${tombe?`<div class="panel" style="background:var(--redbg);margin:12px 0"><h3>Ce qui tombe</h3><div style="margin-top:8px">${tombe.b}</div></div>`:''}
+  ${esU==='cg'?`<p class="small" style="margin:8px 0"><b>Calculs pas à pas :</b> <a href="#cg-1-fiche">coût complet, seuil, marges ›</a> · <a href="#cg-6-fiche">écarts ›</a></p>`:''}
+  ${F?`<details class="grp gd"><summary><span><b>Formules à savoir</b></span><span class="btn s go">Ouvrir</span></summary><div class="grpin gb">${fgroups(F.groupes)}</div></details>`:''}
+  <div id="esth"><p class="mute small">Chargement…</p></div>
+  ${piege?`<details class="grp gd"><summary><span><b>${esc(piege.h)}</b></span><span class="btn s go">Ouvrir</span></summary><div class="grpin gb">${piege.b}</div></details>`:''}`;
+  app.querySelectorAll('[data-es]').forEach(b=>b.onclick=()=>{esU=b.dataset.es;history.replaceState(null,'','#essentiel-'+esU);vEssentiel()});
+  math(app);
+  const box=document.getElementById('esth');let out='';let k=0;
+  for(const th of themes){out+=await essTheme(u,th,k===0);k++}
+  if(document.getElementById('esth')===box){box.innerHTML=out||'<p class="mute">Rien à afficher.</p>';math(box)}
+}
 /* ---------- Réussir l'examen ---------- */
 let rTab='general';
 function vReussir(){
@@ -969,6 +1006,7 @@ async function route0(){
   else if(h==='agenda')vAgenda();
   else if(h==='reussir-anglais')vGuide();
   else if(h==='rappel')await vRappel();
+  else if(h==='essentiel'||/^essentiel-[a-z]+$/.test(h))await vEssentiel();
   else if(h==='reussir-examen')location.hash='#rappel';
   else if(h==='annales')vAnnales();
   else if((m=h.match(/^annales-([a-z]+)$/))&&UE(m[1])){anUE=m[1];vAnnales()}
