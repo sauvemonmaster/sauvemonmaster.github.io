@@ -253,7 +253,7 @@ input[type=number],input[type=date],select{min-height:44px;border:1px solid var(
 
 <script src="meta.js"></script>
 <script src="plus.js"></script><script src="don.js"></script><script src="qcm.js"></script>
-<script src="formules.js"></script><script src="essentiel.js"></script>
+<script src="formules.js"></script><script src="essentiel.js"></script><script src="vocab.js"></script>
 <script src="schemas.js"></script><script src="schemas2.js"></script><script src="sync-config.js"></script>
 <script src="ai-config.js"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/katex.min.js"></script>
@@ -364,14 +364,14 @@ async function vHome(){
     <div class="cal">${ev.map(e=>`<div class="${e.date<t?'past':''}"><b>${fd(e.date).replace(/^\S+ /,'')}</b><span class="chip" style="background:${UE(e.ue).couleur}"></span><span>${esc(UE(e.ue).abr)} · ${esc(e.type)}</span><span class="h">${e.type==='QCU'?'Moodle':esc(e.h.split(' ')[0])}</span></div>`).join('')}</div>
   </div>
   <h2 class="sec">Tes matières</h2>
-  <div class="grid ues">${SMM.ues.map((u,i)=>`<a class="ue" href="#${u.id}"><div class="code"><span class="chip" style="background:${u.couleur}"></span>${u.code}</div><h3 style="margin:6px 0 4px">${esc(u.nom)}</h3><div class="small mute">${Math.round(ups[i]*100)} % acquis<span class="sub"> · ${allCh(u).length} chapitres</span></div><div class="bar"><span style="width:${Math.round(ups[i]*100)}%;background:${u.couleur}"></span></div></a>`).join('')}<a class="ue" href="#essentiel"><div class="code"><span class="chip" style="background:#c1002a"></span>Révision express</div><h3 style="margin:6px 0 4px">L'essentiel</h3><div class="small mute">Seulement ce qui tombe à l'examen<span class="sub"> · ${SMM.ues.length} matières</span></div></a></div>
+  <div class="grid ues">${SMM.ues.map((u,i)=>`<a class="ue" href="#${u.id}"><div class="code"><span class="chip" style="background:${u.couleur}"></span>${u.code}</div><h3 style="margin:6px 0 4px">${esc(u.nom)}</h3><div class="small mute">${Math.round(ups[i]*100)} % acquis<span class="sub"> · ${allCh(u).length} chapitres</span></div><div class="bar"><span style="width:${Math.round(ups[i]*100)}%;background:${u.couleur}"></span></div></a>`).join('')}<a class="ue" href="#essentiel"><div class="code"><span class="chip" style="background:#c1002a"></span>Révision express</div><h3 style="margin:6px 0 4px">L'essentiel</h3><div class="small mute">Seulement ce qui tombe à l'examen<span class="sub"> · ${SMM.ues.length} matières</span></div></a><a class="ue" href="#qcm"><div class="code"><span class="chip" style="background:#c1002a"></span>S'entraîner</div><h3 style="margin:6px 0 4px">Mes QCM</h3><div class="small mute">Choisis tes chapitres, mélange les matières<span class="sub"> · séries à la carte</span></div></a></div>
   ${(()=>{const r=rpInfo();return `<a class="rpcard" href="#rappel"><b>Piqûre de rappel <small class="rpsm">À revoir occasionnellement</small></b><span>L'essentiel de chaque notion et les tips de l'examen</span></a>`})()}`;
   bindTasks();
 }
 const ueTabs=(u,on)=>`<div class="tabs" style="margin:10px 0"><a href="#${u.id}" class="${on==='ch'?'on':''}">Chapitres</a>${(SMM.formules||{})[u.id]?`<a href="#${u.id}-formules" class="${on==='fo'?'on':''}">Formules</a>`:''}${(SMM.cas||{})[u.id]?`<a href="#${u.id}-cas" class="${on==='cas'?'on':''}">Examen blanc</a>`:''}</div>`;
 async function vUE(u){
   const rows=[];
-  for(const p of u.parties){rows.push(`<div class="part"><h3>${esc(p.nom)}</h3>`);
+  for(const p of u.parties){rows.push(`<div class="part"><h3>${esc(p.nom)}</h3>${p.chapitres.some(c=>SMM.dispo.includes(c.id))?`<p style="margin:0 0 8px"><a class="btn s" href="#qcm-${u.id}-${u.parties.indexOf(p)+1}">Se tester sur cette partie</a></p>`:''}`);
     for(const c of p.chapitres){const d=await loadCh(c.id);const ok=!!d;
       rows.push(`<a class="chrow ${ok?'':'off'}" href="#${c.id}"><span class="n">${c.num}</span><span><b>${esc(c.titre)}</b>${c.dossier?` <span class="tag dos">${esc(c.dossier)}</span>`:''}${ok?`<span class="kw">${((SMM.kw||{})[c.id]||d.notions.slice(0,5).map(n=>String(n.t).replace(/<[^>]+>/g,''))).map(esc).join(' · ')}</span>`:''}${ok&&prog(c.id,d)>0?`<div class="bar"><span style="width:${Math.round(prog(c.id,d)*100)}%"></span></div>`:''}</span><span class="r">${ok?`<span class="tag ${prog(c.id,d)===1?'g':''}">${Math.round(prog(c.id,d)*100)} %</span>`:'<span class="tag">en préparation</span>'}</span></a>`)}if(u.id==='anglais'&&p===u.parties[0])rows.push(`<a class="chrow guide" href="#reussir-anglais"><span class="n"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m12 2 3 6.5 7 .8-5.2 4.8 1.4 7L12 17.6 5.8 21l1.4-7L2 9.3l7-.8z"/></svg></span><span><b>Réussir l'épreuve : méthode, phrases types, vocabulaire</b></span><span class="r"><span class="tag">Guide</span></span></a>`);rows.push('</div>')}
   const nx=SMM.dates.filter(e=>e.ue===u.id);
@@ -380,7 +380,7 @@ async function vUE(u){
   ${ueTabs(u,'ch')}
   <div id="qsr" class="qsr" aria-live="polite"></div>
   <div class="panel" style="margin-top:18px"><h3>Ce qu'on attend de toi à l'examen</h3><p class="small mute" style="margin:6px 0">${esc(u.examen.format)}</p><ul style="margin:8px 0 0;padding-left:20px">${u.examen.attendus.map(a=>`<li>${esc(a)}</li>`).join('')}</ul>
-  <div class="acts"><a class="btn s" href="#annales-${u.id}">Voir les annales</a>${allCh(u).some(c=>SMM.dispo.includes(c.id))?`<a class="btn s" href="#${u.id}-qcm">QCM toute la matière</a><a class="btn s" href="#${u.id}-test">QCU blanc · conditions d'examen</a>`:''}</div></div>
+  <div class="acts"><a class="btn s" href="#annales-${u.id}">Voir les annales</a>${allCh(u).some(c=>SMM.dispo.includes(c.id))?`<a class="btn s" href="#qcm-${u.id}">Mes QCM · choisir mes chapitres</a>${u.id==='anglais'?'<a class="btn s" href="#vocab">Vocabulaire</a>':''}<a class="btn s" href="#${u.id}-qcm">QCM toute la matière</a><a class="btn s" href="#${u.id}-test">QCU blanc · conditions d'examen</a>`:''}</div></div>
   ${rows.join('')}`;
   {const ix=[];const nz=x=>String(x||'').replace(/<[^>]+>/g,' ').normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase();
    const cl=x=>String(x||'').replace(/<[^>]+>/g,' ').replace(/\s+/g,' ');
@@ -418,18 +418,19 @@ function tFiche(el,id,d){
   ${d.fiche.map((s,i)=>`<h2 class="sec">${i+1}. ${s.h}</h2><div class="tw">${s.b}</div>`).join('')}
   <h2 class="sec">Pièges classiques</h2><ul>${d.pieges.map(p=>`<li style="margin:6px 0">${p}</li>`).join('')}</ul>`;
 }
-let nFilter='toutes';
+let nFilter='toutes',nQ='';
 const TRSVG='<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 5h8M8 3v2M6 5c0 4 3 7 6 8M10 5c-1 4-3 7-6 8M13 21l4-9 4 9M14.5 18h5"/></svg>';
 function xx(n,id,i){let x=String(n.x),s=(SMM.sert||{})[id];s=s&&(Array.isArray(s)?s[i]:s[n.t]);if(!s)return x;const sp='<span class="use"><b>Sert à</b> : '+s+'</span>',re=/<span class="use"><b>Sert à<\/b> :[^<]*<\/span>/;return re.test(x)?x.replace(re,sp):x+sp}
 function tNotions(el,id,d){
   const draw=()=>{
     const acqN=d.notions.filter((_,i)=>S.acq[id+':'+i]).length;
-    el.innerHTML=`<div class="fs">${['toutes','à revoir','acquises'].map(f=>`<button class="btn s ${f===nFilter?'p':''}" data-f="${f}">${f[0].toUpperCase()+f.slice(1)}</button>`).join('')}<span class="sp"></span><span class="tag ${acqN===d.notions.length?'g':''}" style="align-self:center">${acqN} / ${d.notions.length} acquises</span></div>
-    ${d.notions.map((n,i)=>{const k=id+':'+i,a=!!S.acq[k];if(nFilter==='à revoir'&&a||nFilter==='acquises'&&!a)return'';
+    const had=document.activeElement&&document.activeElement.id==='nsr';el.innerHTML=`<div class="fs">${['toutes','à revoir','acquises'].map(f=>`<button class="btn s ${f===nFilter?'p':''}" data-f="${f}">${f[0].toUpperCase()+f.slice(1)}</button>`).join('')}<span class="sp"></span><span class="tag ${acqN===d.notions.length?'g':''}" style="align-self:center">${acqN} / ${d.notions.length} acquises</span></div>
+    <input id="nsr" type="search" autocomplete="off" placeholder="Rechercher dans ce chapitre…" value="${esc(nQ)}" style="width:100%;padding:11px 14px;border:1px solid var(--line);border-radius:10px;background:var(--bg);color:var(--ink);margin:0 0 14px">
+    ${d.notions.map((n,i)=>{const k=id+':'+i,a=!!S.acq[k];if(nFilter==='à revoir'&&a||nFilter==='acquises'&&!a||0)return'';if(nQ&&!(String(n.t)+' '+String(n.x)+' '+String(n.s)).replace(/<[^>]+>/g,' ').toLowerCase().includes(nQ.toLowerCase()))return'';
       return `<div class="not ${a?'acq':''}" id="n${i}"><div class="h"><h3>${n.t}</h3>${(((SMM.meth||{})[id]||{})[n.t]||[""])[0]?`<span class="mt">${SMM.meth[id][n.t][0]}</span>`:''}<span class="num">Notion ${i+1}</span></div>
       ${S.deb?`<div class="simple"><b class="k">En simple :</b> ${n.s}</div><details style="margin-top:8px"><summary class="small mute">Version du cours</summary><p>${xx(n,id,i)}</p></details>`:`<p style="margin:8px 0 0">${xx(n,id,i)}</p><div class="simple" hidden data-s="${i}"><b class="k">En simple :</b> ${n.s}</div>`}
       ${n.tr?`<div class="trx" hidden data-trx="${i}"><b class="k">En français :</b> ${n.tr}</div>`:''}${((SMM.don||{})[id]||{})[n.t]?`<div class="bds">${SMM.don[id][n.t].map(b=>`<div class="bdr"><span class="bd ${b[0]}">${{r:'À connaître',g:'Donné à l’examen',m:'Souvent donné'}[b[0]]}</span><span>${b[1]}</span></div>`).join('')}</div>`:''}${(((SMM.meth||{})[id]||{})[n.t]||[])[1]?`<div class="ex"><b class="k">Exemple :</b> ${SMM.meth[id][n.t][1]}</div>`:''}<div class="acts">${S.deb?'':`<button class="btn s sim" data-t="${i}">${BULB}Explique-moi simplement</button>`}${n.tr?`<button class="btn s trb" data-tr="${i}">${TRSVG}Traduire</button>`:''}<button class="btn s acq push${a?' on':''}" data-a="${i}" aria-pressed="${a}"><span class="ck">${a?'✓':''}</span>Acquise</button></div></div>`}).join('')}`;
-    math(el);
+    math(el);const ni=el.querySelector('#nsr');if(ni){ni.oninput=e=>{nQ=e.target.value;draw()};if(had){ni.focus();ni.setSelectionRange(ni.value.length,ni.value.length)}}
     if(window.__ni!=null){const t=el.querySelector('#n'+window.__ni);window.__ni=null;if(t){setTimeout(()=>{t.scrollIntoView({behavior:'smooth',block:'center'});t.classList.add('hit');setTimeout(()=>t.classList.remove('hit'),2200)},80)}}
   };
   el.onclick=async e=>{const b=e.target.closest('button');if(!b)return;
@@ -480,6 +481,135 @@ function runQcm(el,pool,key){
   intro();
 }
 const tQcm=(el,id,d)=>runQcm(el,d.qcm,id);
+/* ----- Mes QCM : à la carte ----- */
+const qhash=s=>{let h=0;for(let i=0;i<s.length;i++)h=(h*31+s.charCodeAt(i))|0;return (h>>>0).toString(36)};
+const qtxt=h=>esc(String(h||'').replace(/<span class="use">[\s\S]*?<\/span>/g,'').split(/<(?:svg|figure|div|table)/)[0].replace(/<[^>]+>/g,' ').replace(/&nbsp;/g,' ').replace(/&amp;/g,'&').replace(/\s+/g,' ').trim());
+const shuf=a=>a.slice().sort(()=>Math.random()-.5);
+/* questions générées à partir du texte des notions : rien d'inventé */
+function autoQ(id,d){
+  const ns=(d.notions||[]).map(n=>({t:qtxt(n.t),x:qtxt(n.x),s:qtxt(n.s)})).filter(n=>n.t&&n.x&&n.t.length<=110);
+  ns.forEach(n=>{n.d=(n.s&&n.s.length>=20?n.s:n.x)});
+  const ok=ns.filter(n=>n.d.length>=20&&n.d.length<=230);const out=[];
+  const cut=t=>t.length>150?t.slice(0,147)+'…':t;
+  for(const n of ok){
+    const oth=ok.filter(m=>m.t!==n.t&&m.d!==n.d);if(oth.length<3)continue;
+    {const w=shuf(oth).slice(0,3),o=shuf([n].concat(w));
+      out.push({q:`Quelle notion correspond à cette explication ?<br><i>« ${n.d} »</i>`,o:o.map(m=>m.t),a:o.indexOf(n),e:`C'est « ${n.t} » : ${n.x}`,w:o.map(m=>m===n?'':`« ${m.t} » veut dire : ${cut(m.s||m.x)}`),ch:id,k:id+'|a1|'+qhash(n.t),nt:id+'|'+n.t,auto:1})}
+    {const w=shuf(oth).slice(0,3),o=shuf([n].concat(w));
+      out.push({q:`Laquelle de ces phrases décrit « ${n.t} » ?`,o:o.map(m=>m.d),a:o.indexOf(n),e:`« ${n.t} » : ${n.x}`,w:o.map(m=>m===n?'':`Cette phrase décrit « ${m.t} ».`),ch:id,k:id+'|a2|'+qhash(n.t),nt:id+'|'+n.t,auto:1})}
+  }
+  return out}
+const qPool=(id,d,withAuto)=>{const h=(d.qcm||[]).map(q=>Object.assign({},q,{ch:id,k:id+'|q|'+qhash(q.q),nt:id+'|q|'+qhash(q.q)}));return withAuto?h.concat(autoQ(id,d)):h};
+const qPr=q=>{const h=(S.qh||{})[q.k];return !h?Math.random():h.l===0?1+Math.random():2+h.n*.4+Math.random()};
+function pickQs(pool,N){
+  const by={};pool.forEach(q=>(by[q.nt]=by[q.nt]||[]).push(q));
+  const g=Object.values(by).map(a=>a.sort((x,y)=>qPr(x)-qPr(y)));
+  const first=g.map(a=>a[0]).sort((x,y)=>qPr(x)-qPr(y)),rest=g.flatMap(a=>a.slice(1)).sort((x,y)=>qPr(x)-qPr(y));
+  return shuf(first.concat(rest).slice(0,N))}
+function runQcm2(el,qs,o){
+  let i=0,score=0,answered=false;const ans=[];
+  const rec=(q,j)=>{S.qh=S.qh||{};const h=S.qh[q.k]||{n:0,ok:0};h.n++;if(j===q.a)h.ok++;h.l=j===q.a?1:0;S.qh[q.k]=h};
+  const draw=()=>{const x=qs[i];el.innerHTML=`<div class="fs"><span class="tag">Question ${i+1} / ${qs.length}</span><span class="tag">${o.exam?'Correction à la fin':score+' bonne'+(score>1?'s':'')}</span></div><h3 style="font-size:20px;line-height:1.35">${x.q}</h3>${x.o.map((t,j)=>`<button class="opt" data-o="${j}">${t}</button>`).join('')}<div id="ex"></div>`;math(el)};
+  const end=()=>{save();const bad=qs.map((x,k)=>[x,k]).filter(([x,k])=>ans[k]!==x.a),p=Math.round(score/qs.length*100);
+    const by={};qs.forEach((x,k)=>{const f=findCh(x.ch);const n=f?f.u.court+' · ch. '+f.c.num:'Vocabulaire';by[n]=by[n]||[0,0];by[n][1]++;if(ans[k]===x.a)by[n][0]++});
+    el.innerHTML=`<div class="panel"><div class="res">${p} %</div><p>${score} / ${qs.length} bonnes réponses. ${p>=80?'Solide.':p>=50?'Correct : refais tes erreurs.':'Reprends la fiche et les notions des chapitres ratés.'}</p><p class="small mute">${Object.entries(by).map(([n,v])=>`${esc(n)} : ${v[0]}/${v[1]}`).join(' · ')}</p><div class="acts">${bad.length?`<button class="btn p" data-redo="1">Refaire mes ${bad.length} erreur${bad.length>1?'s':''}</button>`:''}<button class="btn" data-again="1">Nouvelle série</button><button class="btn" data-back="1">Changer ma sélection</button></div></div>
+    ${bad.length?`<h2 class="sec">Tes erreurs, avec la correction</h2>`+bad.map(([x,k])=>`<div class="exo"><div class="tag" style="margin-bottom:6px">${(()=>{const f=findCh(x.ch);return f?esc(f.u.court)+' · ch. '+f.c.num:''})()}</div><p style="margin:0"><b>${x.q}</b></p><p class="small" style="margin:8px 0 0">Ta réponse : ${x.o[ans[k]]}<br>Bonne réponse : <b>${x.o[x.a]}</b></p><div class="mr">${x.e}</div></div>`).join(''):''}`;math(el);el.scrollIntoView&&window.scrollTo(0,0)};
+  el.onclick=e=>{const b=e.target.closest('button');if(!b)return;
+    if(b.dataset.back){o.back();return}
+    if(b.dataset.again){o.again();return}
+    if(b.dataset.redo){const bad=qs.filter((x,k)=>ans[k]!==x.a);qs=shuf(bad);i=0;score=0;ans.length=0;answered=false;draw();return}
+    if(b.dataset.o!==undefined&&!answered){const x=qs[i],j=+b.dataset.o;ans[i]=j;if(j===x.a)score++;rec(x,j);
+      if(o.exam){i++;if(i<qs.length)draw();else end();return}
+      answered=true;
+      el.querySelectorAll('.opt').forEach((t,k)=>{t.disabled=true;if(k===x.a)t.classList.add('good');else if(k===j)t.classList.add('bad')});
+      const ex=$('#ex');ex.innerHTML=`<div class="panel" style="margin-top:10px">${j===x.a?`<b class="okc">Bonne réponse.</b> ${x.e}`:`<b class="koc">Faux.</b> ${x.w&&x.w[j]?`Ton choix « ${x.o[j]} » : ${x.w[j]}<br>`:''}La bonne réponse est : <b>${x.o[x.a]}</b>.<br><span class="small">Pourquoi : ${x.e}</span>`}${x.w&&x.w.some((t,k)=>t&&k!==x.a&&k!==j)?`<div class="small" style="margin-top:6px"><b>Les autres :</b> ${x.o.map((t,k)=>k===x.a||k===j||!x.w[k]?'':`« ${t} » : ${x.w[k]}`).filter(Boolean).join(' · ')}</div>`:''}</div><div class="acts"><button class="btn p" data-next="1">${i<qs.length-1?'Question suivante':'Voir mon score'}</button></div>`;math(ex);save();return}
+    if(b.dataset.next){answered=false;i++;if(i<qs.length)draw();else end()}};
+  draw()}
+async function vQcmMake(pre,part){
+  app.innerHTML=`<div class="crumb"><a href="#accueil">Accueil</a> › Mes QCM</div><h1>Mes QCM</h1><p class="mute">Choisis tes matières et tes chapitres, mélange-les, et lance une série. Les questions que tu n'as jamais vues passent d'abord, puis celles que tu as ratées.</p><div id="qb"><p class="mute">Chargement des questions…</p></div>`;
+  const all=SMM.ues.map(u=>({u,cs:allCh(u).filter(c=>SMM.dispo.includes(c.id))}));
+  const D={};for(const x of all)await Promise.all(x.cs.map(async c=>{D[c.id]=await loadCh(c.id)}));
+  S.qsel=S.qsel||{c:[],n:20,x:0,a:1};const sel=S.qsel;
+  if(pre&&UE(pre)){const U=UE(pre),cs=part&&U.parties[part-1]?U.parties[part-1].chapitres:allCh(U);sel.c=cs.filter(c=>SMM.dispo.includes(c.id)).map(c=>c.id)}
+  const cache={};const P=(id,a)=>{const k=id+(a?'A':'');return cache[k]||(cache[k]=qPool(id,D[id]||{},a))};
+  const seen=id=>{const p=P(id,sel.a),h=S.qh||{};return p.filter(q=>h[q.k]).length};
+  const el=$('#qb');
+  const render=()=>{
+    const pool=sel.c.flatMap(id=>P(id,sel.a)),groups=new Set(pool.map(q=>q.nt)).size,nv=pool.filter(q=>!(S.qh||{})[q.k]).length;
+    el.innerHTML=all.map(x=>{const n=x.cs.reduce((s,c)=>s+P(c.id,sel.a).length,0),on=x.cs.filter(c=>sel.c.includes(c.id)).length;
+      return `<details class="grp" ${on?'open':''}><summary><span><label style="cursor:pointer"><input type="checkbox" data-ue="${x.u.id}" ${on===x.cs.length?'checked':''}> <b>${esc(x.u.court)}</b></label><span class="small mute"> · ${n} questions · ${on}/${x.cs.length} chapitres</span></span><span class="btn s p go">Chapitres</span></summary><div class="grpin">${x.cs.map(c=>`<label style="display:flex;gap:8px;align-items:flex-start;padding:7px 2px;cursor:pointer"><input type="checkbox" data-c="${c.id}" ${sel.c.includes(c.id)?'checked':''} style="margin-top:4px"><span><b>Ch. ${c.num}</b> · ${esc(c.titre)} <span class="small mute">· ${P(c.id,sel.a).length} questions, ${seen(c.id)} déjà vues</span></span></label>`).join('')}</div></details>`}).join('')+
+    `<div class="panel" style="margin-top:16px"><h3>Ma série</h3><p class="small mute">${sel.c.length?`${pool.length} questions dans ta sélection, dont ${nv} jamais vues. ${groups} notions couvertes.`:'Coche au moins un chapitre.'}</p>
+    <p style="margin:10px 0 4px"><b>Nombre de questions</b></p><div class="acts">${[10,20,30,50].map(n=>`<button class="btn s ${sel.n===n?'p':''}" data-n="${n}">${n}</button>`).join('')}<button class="btn s ${sel.n==='n'?'p':''}" data-n="n">1 par notion (${groups})</button><button class="btn s ${sel.n==='t'?'p':''}" data-n="t">Tout (${pool.length})</button></div>
+    <p style="margin:10px 0 4px"><b>Correction</b></p><div class="acts"><button class="btn s ${sel.x?'':'p'}" data-x="0">Après chaque question</button><button class="btn s ${sel.x?'p':''}" data-x="1">À la fin, comme à l'examen</button></div>
+    <label style="display:flex;gap:8px;margin-top:12px;cursor:pointer"><input type="checkbox" data-a="1" ${sel.a?'checked':''}><span class="small">Ajouter les questions générées à partir des notions du cours (beaucoup plus de questions, une par notion au moins)</span></label>
+    <div class="acts" style="margin-top:14px"><button class="btn p" data-go="1" ${sel.c.length?'':'disabled'}>Lancer la série</button><button class="btn" data-reset="1">Remettre mon historique à zéro</button></div></div>`};
+  const launch=()=>{const pool=sel.c.flatMap(id=>P(id,sel.a));if(!pool.length)return;
+    const groups=new Set(pool.map(q=>q.nt)).size,N=sel.n==='t'?pool.length:sel.n==='n'?groups:sel.n;
+    const qs=pickQs(pool,N);app.innerHTML=`<div class="crumb"><a href="#accueil">Accueil</a> › <a href="#qcm">Mes QCM</a> › Série</div><h1>${qs.length} questions</h1><div id="qr" style="margin-top:20px"></div>`;
+    runQcm2($('#qr'),qs,{exam:!!sel.x,back:()=>vQcmMake(),again:launch})};
+  el.onchange=e=>{const t=e.target;
+    if(t.dataset.ue){const u=all.find(x=>x.u.id===t.dataset.ue);const ids=u.cs.map(c=>c.id);sel.c=sel.c.filter(i=>!ids.includes(i)).concat(t.checked?ids:[])}
+    else if(t.dataset.c){sel.c=t.checked?sel.c.concat(t.dataset.c):sel.c.filter(i=>i!==t.dataset.c)}
+    else if(t.dataset.a){sel.a=t.checked?1:0}
+    save();const op=[...el.querySelectorAll('details')].map(d=>d.open);render();el.querySelectorAll('details').forEach((d,i)=>{d.open=op[i]||d.open})};
+  el.onclick=e=>{const b=e.target.closest('button');if(!b)return;
+    if(b.dataset.n){sel.n=b.dataset.n==='n'||b.dataset.n==='t'?b.dataset.n:+b.dataset.n;save();const op=[...el.querySelectorAll('details')].map(d=>d.open);render();el.querySelectorAll('details').forEach((d,i)=>{d.open=op[i]});return}
+    if(b.dataset.x!==undefined){sel.x=+b.dataset.x;save();const op=[...el.querySelectorAll('details')].map(d=>d.open);render();el.querySelectorAll('details').forEach((d,i)=>{d.open=op[i]});return}
+    if(b.dataset.go){launch();return}
+    if(b.dataset.reset&&confirm('Effacer ce que le site sait de tes questions déjà vues et ratées ?')){S.qh={};save();render()}};
+  render()}
+/* ----- Vocabulaire d'anglais : lexique, mémoire, QCM anglais / français ----- */
+const vocList=()=>(SMM.vocab||[]).map(t=>({t:t.t,w:t.w.split('\n').map(l=>l.split('|')).filter(p=>p.length===2).map(p=>({en:p[0].trim(),fr:p[1].trim(),th:t.t}))}));
+async function vVocab(mode){
+  const V=vocList(),tot=V.reduce((s,t)=>s+t.w.length,0);
+  const crumb=n=>`<div class="crumb"><a href="#accueil">Accueil</a> › <a href="#anglais">Anglais</a> › ${n?`<a href="#vocab">Vocabulaire</a> › ${n}`:'Vocabulaire'}</div>`;
+  const sub=(mode||'').replace(/^-/,'');
+  if(!sub){
+    app.innerHTML=`${crumb()}<h1>Révise ton vocabulaire</h1><p class="mute">${tot} mots et expressions, classés selon les thèmes de tes chapitres d'anglais.</p><div class="grid ues" style="margin-top:16px">${[['lexique','Lexique','Tout le vocabulaire, classé par thème, avec recherche'],['memoire','Mémoire','Associe chaque mot à sa traduction'],['qcm-en','QCM anglais','Un mot français, 4 propositions en anglais'],['qcm-fr','QCM français','Un mot anglais, 4 traductions françaises']].map(([k,t,d])=>`<a class="ue" href="#vocab-${k}"><h3 style="margin:6px 0 4px">${t}</h3><div class="small mute">${d}</div></a>`).join('')}</div>`;return}
+  if(sub==='lexique'){
+    app.innerHTML=`${crumb('Lexique')}<h1>Lexique</h1><p class="mute">${tot} mots classés par thème.</p><input id="vq" type="search" placeholder="Rechercher un mot (français ou anglais)…" style="width:100%;padding:12px 14px;border:1px solid var(--line);border-radius:10px;background:var(--bg);color:var(--ink);margin:10px 0 16px"><div id="vl"></div>`;
+    const draw=q=>{q=q.trim().toLowerCase();$('#vl').innerHTML=V.map(t=>{const w=q?t.w.filter(p=>p.en.toLowerCase().includes(q)||p.fr.toLowerCase().includes(q)):t.w;if(!w.length)return'';
+      return `<details class="grp" ${q?'open':''}><summary><span><b>${esc(t.t)}</b><span class="small mute"> · ${w.length} mots</span></span><span class="btn s p go">Voir</span></summary><div class="grpin">${w.map(p=>`<div style="display:flex;gap:14px;padding:6px 0;border-bottom:1px solid var(--line)"><span style="flex:1;font-weight:600">${esc(p.en)}</span><span style="flex:1">${esc(p.fr)}</span></div>`).join('')}</div></details>`}).join('')||'<p class="mute">Aucun résultat.</p>'};
+    draw('');$('#vq').oninput=e=>draw(e.target.value);return}
+  const sel=new Set(V.map(t=>t.t));
+  const chips=()=>`<p style="margin:12px 0 6px"><b>Thèmes</b></p><div class="acts">${V.map((t,i)=>`<button class="btn s ${sel.has(t.t)?'p':''}" data-th="${i}">${esc(t.t.split(' : ')[0])}</button>`).join('')}</div>`;
+  const pairs=()=>V.filter(t=>sel.has(t.t)).flatMap(t=>t.w);
+  if(sub==='memoire'){
+    app.innerHTML=`${crumb('Mémoire')}<h1>Mémoire</h1><p class="mute">Touche un mot anglais puis sa traduction. Les paires trouvées restent en vert.</p><div class="panel" id="vm"></div>`;
+    const el=$('#vm');let st=null;
+    const start=()=>{const ps=shuf(pairs()).slice(0,6);st={ps,en:shuf(ps),fr:shuf(ps),a:null,done:new Set(),err:0};draw()};
+    const draw=()=>{if(!st){el.innerHTML=`<p class="small mute">${pairs().length} mots dans ta sélection.</p>${chips()}<div class="acts" style="margin-top:12px"><button class="btn p" data-start="1" ${pairs().length<6?'disabled':''}>Lancer une partie</button></div>`;return}
+      const fin=st.done.size===st.ps.length;
+      el.innerHTML=`<div class="fs"><span class="tag">${st.done.size} / ${st.ps.length} paires</span><span class="tag">${st.err} erreur${st.err>1?'s':''}</span></div><div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:10px"><div>${st.en.map((p,i)=>`<button class="opt" data-s="en" data-i="${i}" ${st.done.has(p)?'disabled':''} style="${st.done.has(p)?'border-color:#1e8e3e;background:#e6f4ea;color:#14532d':st.a&&st.a.s==='en'&&st.a.i===i?'border-color:#c1002a':''}">${esc(p.en)}</button>`).join('')}</div><div>${st.fr.map((p,i)=>`<button class="opt" data-s="fr" data-i="${i}" ${st.done.has(p)?'disabled':''} style="${st.done.has(p)?'border-color:#1e8e3e;background:#e6f4ea;color:#14532d':st.a&&st.a.s==='fr'&&st.a.i===i?'border-color:#c1002a':''}">${esc(p.fr)}</button>`).join('')}</div></div>${fin?`<div class="panel" style="margin-top:12px"><b class="okc">Bravo.</b> ${st.err?`${st.err} erreur${st.err>1?'s':''}.`:'Sans aucune erreur.'}</div>`:''}<div class="acts" style="margin-top:12px"><button class="btn p" data-start="1">${fin?'Nouvelle partie':'Recommencer'}</button><button class="btn" data-menu="1">Changer de thèmes</button></div>`};
+    el.onclick=e=>{const b=e.target.closest('button');if(!b)return;
+      if(b.dataset.th!==undefined){const t=V[+b.dataset.th].t;sel.has(t)?sel.size>1&&sel.delete(t):sel.add(t);draw();return}
+      if(b.dataset.start){start();return}
+      if(b.dataset.menu){st=null;draw();return}
+      if(b.dataset.s){const s=b.dataset.s,i=+b.dataset.i;
+        if(!st.a||st.a.s===s){st.a={s,i};draw();return}
+        const p1=st[st.a.s][st.a.i],p2=st[s][i];
+        if(p1===p2)st.done.add(p1);else st.err++;
+        st.a=null;draw()}};
+    draw();return}
+  /* QCM anglais (mot français → anglais) et QCM français (mot anglais → français) */
+  const toEn=sub==='qcm-en',name=toEn?'QCM anglais':'QCM français';
+  app.innerHTML=`${crumb(name)}<h1>${name}</h1><p class="mute">${toEn?'On te montre un mot en français, tu choisis la bonne traduction anglaise.':'On te montre un mot en anglais, tu choisis la bonne traduction française.'} Les mots jamais vus et ceux que tu as ratés passent d'abord.</p><div class="panel" id="vq"></div>`;
+  const el=$('#vq');let n=20;
+  const same=(a,b)=>{a=a.toLowerCase();b=b.toLowerCase();return a===b||a.includes(b)||b.includes(a)};
+  const build=ps=>ps.map(p=>{const key=toEn?p.fr:p.en,ans=toEn?p.en:p.fr,pool=pairs().filter(d=>d!==p&&!same(toEn?d.en:d.fr,ans)&&!same(toEn?d.fr:d.en,key));
+    const near=shuf(pool.filter(d=>d.th===p.th)),far=shuf(pool.filter(d=>d.th!==p.th));
+    const ds=[];for(const d of near.concat(far)){const t=toEn?d.en:d.fr;if(!ds.some(x=>(toEn?x.en:x.fr)===t))ds.push(d);if(ds.length===3)break}
+    const o=shuf([p].concat(ds));const T=x=>esc(toEn?x.en:x.fr);
+    return {q:toEn?`Comment dit-on en anglais : <b>${esc(p.fr)}</b> ?`:`Que veut dire <b>${esc(p.en)}</b> ?`,o:o.map(T),a:o.indexOf(p),e:`<b>${esc(p.en)}</b> = ${esc(p.fr)}`,w:o.map(x=>x===p?'':`« ${T(x)} » correspond à ${toEn?'« '+esc(x.fr)+' »':'« '+esc(x.en)+' »'}.`),ch:'vocab',k:'v|'+(toEn?'e':'f')+'|'+qhash(p.en),nt:'v|'+qhash(p.en)}}).filter(q=>q.o.length===4);
+  const draw=()=>{const N=pairs().length;n=Math.min(n,Math.max(5,N));el.innerHTML=`<p class="small mute">${N} mots dans ta sélection.</p>${chips()}<p style="margin:14px 0 4px"><b>Nombre de questions : <span id="vn">${n}</span></b></p><input type="range" id="vr" min="5" max="${Math.min(60,Math.max(5,N))}" value="${n}" style="width:100%"><div class="acts" style="margin-top:14px"><button class="btn p" data-go="1" ${N<8?'disabled':''}>Lancer (${n} questions)</button><button class="btn" data-go="all" ${N<8?'disabled':''}>Tout faire (${N})</button></div>`;
+    $('#vr').oninput=e=>{n=+e.target.value;$('#vn').textContent=n;el.querySelector('[data-go="1"]').textContent=`Lancer (${n} questions)`}};
+  const launch=all=>{const ps=pairs(),qs0=build(ps),N=all?qs0.length:n;const qs=pickQs(qs0,N);
+    app.innerHTML=`${crumb(name)}<h1>${qs.length} questions</h1><div id="qr" style="margin-top:20px"></div>`;
+    runQcm2($('#qr'),qs,{exam:false,back:()=>vVocab('-'+sub),again:()=>launch(all)})};
+  el.onclick=e=>{const b=e.target.closest('button');if(!b)return;
+    if(b.dataset.th!==undefined){const t=V[+b.dataset.th].t;sel.has(t)?sel.size>1&&sel.delete(t):sel.add(t);draw();return}
+    if(b.dataset.go)launch(b.dataset.go==='all')};
+  draw()}
 async function vQcmAll(u){
   const ids=allCh(u).filter(c=>SMM.dispo.includes(c.id)).map(c=>c.id);let pool=[];
   for(const id of ids){const d=await loadCh(id);if(d)pool=pool.concat(d.qcm)}
@@ -1006,6 +1136,8 @@ async function route0(){
   else if(h==='agenda')vAgenda();
   else if(h==='reussir-anglais')vGuide();
   else if(h==='rappel')await vRappel();
+  else if(/^vocab(-[a-z-]+)?$/.test(h))await vVocab(h.slice(5));
+  else if(h==='qcm'||/^qcm-[a-z]+(-\d+)?$/.test(h)){const m2=h.match(/^qcm-([a-z]+)(?:-(\d+))?$/);await vQcmMake(m2?m2[1]:'',m2&&m2[2]?+m2[2]:0)}
   else if(h==='essentiel'||/^essentiel-[a-z]+$/.test(h))await vEssentiel();
   else if(h==='reussir-examen')location.hash='#rappel';
   else if(h==='annales')vAnnales();
