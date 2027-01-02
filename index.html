@@ -348,7 +348,7 @@ const applyDeb=()=>{if(S.deb){S.deb=false;save()}};
 applyTheme();applyDeb();
 
 /* ================= VUES ================= */
-window.semSet=v=>{S.sem=v;save();try{sessionStorage.setItem('smm.sem','1')}catch(e){}vHome()};
+window.semSet=v=>{S.sem=v;save();try{sessionStorage.setItem('smm.sem','1')}catch(e){}vHome();if(v==='1'&&!S.helpSeen)setTimeout(openHelp,400)};
 window.semChange=()=>{try{sessionStorage.removeItem('smm.sem')}catch(e){}vHome()};
 async function vHome(){
   let semOk=false;try{semOk=!!sessionStorage.getItem('smm.sem')}catch(e){}
@@ -1199,7 +1199,7 @@ async function route0(){
   window.scrollTo(0,0);
 }
 window.addEventListener('hashchange',route);
-const boot=()=>{initTimer();initCalc();initAI();route();if(!S.helpSeen)setTimeout(openHelp,600)};
+const boot=()=>{initTimer();initCalc();initAI();route();let sm=false;try{sm=!!sessionStorage.getItem('smm.sem')}catch(e){}if(!S.helpSeen&&sm)setTimeout(openHelp,600)};
 if(document.readyState==='complete')boot();else window.addEventListener('load',boot);
 }
 </script>
