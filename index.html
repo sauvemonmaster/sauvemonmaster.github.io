@@ -409,9 +409,9 @@ const vidLink=id=>{const u=((SMM.videos||{})[id]||'').trim();if(!u)return'';let 
 document.addEventListener('click',e=>{const b=e.target.closest('[data-vid]');if(!b)return;const src=vidLink(b.dataset.vid);if(!src)return;
   const mp4=/\.mp4(\?.*)?$/i.test(src),open=((SMM.videos||{})[b.dataset.vid]||'').trim();
   const o=document.createElement('div');o.style.cssText='position:fixed;inset:0;z-index:9999;background:#000;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:8px';
-  o.innerHTML=`<div style="width:min(100%,calc((100vh - 64px)*16/9));display:flex;gap:8px;justify-content:flex-end;margin-bottom:8px;flex-wrap:wrap"><button class="btn s" id="vidfs">Plein écran</button>${/^https:/.test(open)?`<a class="btn s" href="${esc(open)}" target="_blank" rel="noopener">Ouvrir sur Drive</a>`:''}<button class="btn" id="vidx">Fermer ✕</button></div><div style="position:relative;width:min(100%,calc((100vh - 64px)*16/9));aspect-ratio:16/9;background:#000;border-radius:10px;overflow:hidden">${mp4?`<video src="${src}" controls playsinline preload="metadata" style="position:absolute;inset:0;width:100%;height:100%;background:#000"></video>`:`<iframe src="${src}" allow="autoplay; fullscreen; picture-in-picture" allowfullscreen style="position:absolute;inset:0;width:100%;height:100%;border:0"></iframe>`}</div>`;
+  o.innerHTML=`<div style="width:min(100%,calc((100vh - 64px)*16/9));display:flex;gap:8px;justify-content:flex-end;margin-bottom:8px;flex-wrap:wrap"><button class="btn s" id="vidfs">${(document.fullscreenEnabled||document.webkitFullscreenEnabled)&&!/iPhone|iPod/.test(navigator.userAgent)?'Plein écran':'Voir en grand'}</button>${/^https:/.test(open)?`<a class="btn s" href="${esc(open)}" target="_blank" rel="noopener">Ouvrir sur Drive</a>`:''}<button class="btn" id="vidx">Fermer ✕</button></div><div style="position:relative;width:min(100%,calc((100vh - 64px)*16/9));aspect-ratio:16/9;background:#000;border-radius:10px;overflow:hidden">${mp4?`<video src="${src}" controls playsinline preload="metadata" style="position:absolute;inset:0;width:100%;height:100%;background:#000"></video>`:`<iframe src="${src}" allow="autoplay; fullscreen; picture-in-picture" allowfullscreen style="position:absolute;inset:0;width:100%;height:100%;border:0"></iframe>`}</div>`;
   const close=()=>{try{if(document.fullscreenElement)document.exitFullscreen()}catch(x){}o.remove()};
-  o.onclick=ev=>{if(ev.target===o||ev.target.id==='vidx')close();if(ev.target.id==='vidfs'){const f=o.requestFullscreen||o.webkitRequestFullscreen;if(f)f.call(o)}};
+  o.onclick=ev=>{if(ev.target===o||ev.target.id==='vidx')close();if(ev.target.id==='vidfs'){const f=o.requestFullscreen||o.webkitRequestFullscreen;if((document.fullscreenEnabled||document.webkitFullscreenEnabled)&&!/iPhone|iPod/.test(navigator.userAgent)&&f)f.call(o);else window.open(src,'_blank')}};
   document.addEventListener('keydown',function k(ev){if(ev.key==='Escape'&&!document.fullscreenElement){close();document.removeEventListener('keydown',k)}});document.body.appendChild(o)});
 async function vChap(id,tab){
   const f=findCh(id);const d=await loadCh(id);if(tab==='cartes')tab='notions';if(d&&d.nofiche&&tab==='fiche')tab='notions';
@@ -420,7 +420,7 @@ async function vChap(id,tab){
   <h1>${esc(f.c.titre)}</h1>${vidLink(id)?`<p style="margin:10px 0 0"><button class="btn p" data-vid="${id}"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" style="vertical-align:-2px;margin-right:6px"><path d="M8 5v14l11-7z"/></svg>Voir la vidéo</button></p>`:''}`;
   if(!d){app.innerHTML=head+`<div class="panel" style="margin-top:20px"><h3>En préparation</h3><p>Ce chapitre sera rédigé à partir de ton cours, comme la Finance. En attendant, travaille-le dans ton fascicule.</p><a class="btn" href="#${f.u.id}">Retour à la matière</a></div>`;return}
   app.innerHTML=head+`<p class="mute small" style="margin-top:6px">${esc(d.source)}</p>
-  <div class="tabs">${[['fiche','Fiche'],['notions','Notions'],['qcm','QCM'],['fo','Formules'],['exos','Exercices'],['@cas','Examen blanc']].filter(t=>!(d.nofiche&&t[0]==='fiche')).filter(t=>t[0]==='fo'?chForm(f.u.id,id).length:t[0]==='@cas'?(SMM.cas||{})[f.u.id]:true).map(([k,l])=>`<a href="#${k==='@cas'?f.u.id+'-cas':id+'-'+k}" class="${k===tab?'on':''}">${l}</a>`).join('')}</div><div id="tab"></div>
+  <div class="tabs">${[['fiche','Fiche'],['notions','Notions'],['qcm','QCM'],['fo','Formules'],['exos','Exercices'],['@cas','Examen blanc']].filter(t=>!(d.nofiche&&t[0]==='fiche')).filter(t=>t[0]==='fo'?chForm(f.u.id,id).length:t[0]==='@cas'?(SMM.cas||{})[f.u.id]:true).map(([k,l])=>`<a href="#${k==='@cas'?f.u.id+'-cas':id+'-'+k}" class="${k===tab?'on':''}">${l}</a>`).join('')}</div><div id="tab"></div>${id==='ang-1'?`<div class="panel" style="margin-top:24px"><h3 style="color:var(--red)">Révise ton vocabulaire</h3><p class="small mute" style="margin:6px 0 12px">Tous les mots de ton cours, classés par thème.</p><div class="grid ues">${[['lexique','Lexique','Tout le vocabulaire, classé par thème'],['memoire','Mémoire','Associe chaque mot à sa traduction'],['qcm-en','QCM anglais','Un mot français, 4 propositions en anglais'],['qcm-fr','QCM français','Un mot anglais, 4 traductions françaises']].map(([k,t,x])=>`<a class="ue" href="#vocab-${k}"><h3 style="margin:6px 0 4px">${t}</h3><div class="small mute">${x}</div></a>`).join('')}</div></div>`:''}
   <div class="acts" style="margin-top:28px">${prevNext(f)}</div>`;
   const el=$('#tab');
   ({fiche:tFiche,notions:tNotions,cartes:tCartes,qcm:tQcm,exos:tExos,fo:tFo})[tab](el,id,d);
@@ -589,22 +589,26 @@ async function vVocab(mode){
   const chips=()=>`<p style="margin:12px 0 6px"><b>Thèmes</b></p><div class="acts">${V.map((t,i)=>`<button class="btn s ${sel.has(t.t)?'p':''}" data-th="${i}">${esc(t.t.split(' : ')[0])}</button>`).join('')}</div>`;
   const pairs=()=>V.filter(t=>sel.has(t.t)).flatMap(t=>t.w);
   if(sub==='memoire'){
-    app.innerHTML=`${crumb('Mémoire')}<h1>Mémoire</h1><p class="mute">Touche un mot anglais puis sa traduction. Les paires trouvées restent en vert.</p><div class="panel" id="vm"></div>`;
-    const el=$('#vm');let st=null;
-    const start=()=>{const ps=shuf(pairs()).slice(0,6);st={ps,en:shuf(ps),fr:shuf(ps),a:null,done:new Set(),err:0};draw()};
-    const draw=()=>{if(!st){el.innerHTML=`<p class="small mute">${pairs().length} mots dans ta sélection.</p>${chips()}<div class="acts" style="margin-top:12px"><button class="btn p" data-start="1" ${pairs().length<6?'disabled':''}>Lancer une partie</button></div>`;return}
-      const fin=st.done.size===st.ps.length;
-      el.innerHTML=`<div class="fs"><span class="tag">${st.done.size} / ${st.ps.length} paires</span><span class="tag">${st.err} erreur${st.err>1?'s':''}</span></div><div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:10px"><div>${st.en.map((p,i)=>`<button class="opt" data-s="en" data-i="${i}" ${st.done.has(p)?'disabled':''} style="${st.done.has(p)?'border-color:#1e8e3e;background:#e6f4ea;color:#14532d':st.a&&st.a.s==='en'&&st.a.i===i?'border-color:#c1002a':''}">${esc(p.en)}</button>`).join('')}</div><div>${st.fr.map((p,i)=>`<button class="opt" data-s="fr" data-i="${i}" ${st.done.has(p)?'disabled':''} style="${st.done.has(p)?'border-color:#1e8e3e;background:#e6f4ea;color:#14532d':st.a&&st.a.s==='fr'&&st.a.i===i?'border-color:#c1002a':''}">${esc(p.fr)}</button>`).join('')}</div></div>${fin?`<div class="panel" style="margin-top:12px"><b class="okc">Bravo.</b> ${st.err?`${st.err} erreur${st.err>1?'s':''}.`:'Sans aucune erreur.'}</div>`:''}<div class="acts" style="margin-top:12px"><button class="btn p" data-start="1">${fin?'Nouvelle partie':'Recommencer'}</button><button class="btn" data-menu="1">Changer de thèmes</button></div>`};
+    app.innerHTML=`${crumb('Mémoire')}<h1>Mémoire</h1><p class="mute">Clique les deux cartes qui vont ensemble : un mot anglais et sa traduction.</p><div class="panel" id="vm"></div>`;
+    const el=$('#vm');let st=null,tm=null;
+    const fmt=x=>x+'s';
+    const start=()=>{clearInterval(tm);const ps=shuf(pairs()).slice(0,8);const cards=shuf(ps.flatMap(p=>[{p,tx:p.en},{p,tx:p.fr}]));st={ps,cards,a:null,done:new Set(),err:0,t0:Date.now(),t:0,fin:false};draw();
+      tm=setInterval(()=>{if(!document.body.contains(el)||!st||st.fin){clearInterval(tm);return}st.t=Math.floor((Date.now()-st.t0)/1000);const v=document.getElementById('vt');if(v)v.textContent=fmt(st.t)},1000)};
+    const card=(c,i)=>{const d=st.done.has(c.p),on=st.a===i;return `<button class="opt" data-i="${i}" ${d?'disabled':''} style="${d?'border-color:#1e8e3e;background:#e6f4ea;color:#14532d':on?'border-color:#c1002a':''}">${esc(c.tx)}</button>`};
+    const draw=()=>{if(!st){el.innerHTML=`<p class="small mute">${pairs().length} mots dans ta sélection.</p>${chips()}<div class="acts" style="margin-top:12px"><button class="btn p" data-start="1" ${pairs().length<8?'disabled':''}>Lancer une partie</button></div>`;return}
+      el.innerHTML=`<div class="fs"><span class="tag">Paires : ${st.done.size} / ${st.ps.length}</span><span class="tag">${st.err} erreur${st.err>1?'s':''}</span><span class="tag" id="vt">${fmt(st.t)}</span></div><div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:10px">${st.cards.map(card).join('')}</div>${st.fin?`<div class="panel" style="margin-top:12px"><b class="okc">Bravo.</b> ${st.t} secondes, ${st.err?`${st.err} erreur${st.err>1?'s':''}.`:'sans aucune erreur.'}</div>`:''}<div class="acts" style="margin-top:12px"><button class="btn p" data-start="1">Nouvelle grille</button><button class="btn" data-menu="1">Changer de thèmes</button></div>`};
     el.onclick=e=>{const b=e.target.closest('button');if(!b)return;
       if(b.dataset.th!==undefined){const t=V[+b.dataset.th].t;sel.has(t)?sel.size>1&&sel.delete(t):sel.add(t);draw();return}
       if(b.dataset.start){start();return}
-      if(b.dataset.menu){st=null;draw();return}
-      if(b.dataset.s){const s=b.dataset.s,i=+b.dataset.i;
-        if(!st.a||st.a.s===s){st.a={s,i};draw();return}
-        const p1=st[st.a.s][st.a.i],p2=st[s][i];
-        if(p1===p2)st.done.add(p1);else st.err++;
-        st.a=null;draw()}};
-    draw();return}
+      if(b.dataset.menu){clearInterval(tm);st=null;draw();return}
+      if(b.dataset.i!==undefined&&st&&!st.fin){const i=+b.dataset.i;
+        if(st.a===null){st.a=i;draw();return}
+        if(st.a===i){st.a=null;draw();return}
+        const c1=st.cards[st.a],c2=st.cards[i];
+        if(c1.p===c2.p)st.done.add(c1.p);else st.err++;
+        st.a=null;if(st.done.size===st.ps.length){st.fin=true;st.t=Math.floor((Date.now()-st.t0)/1000)}
+        draw()}};
+    if(pairs().length>=8)start();else draw();return}
   /* QCM anglais (mot français → anglais) et QCM français (mot anglais → français) */
   const toEn=sub==='qcm-en',name=toEn?'QCM anglais':'QCM français';
   app.innerHTML=`${crumb(name)}<h1>${name}</h1><p class="mute">${toEn?'On te montre un mot en français, tu choisis la bonne traduction anglaise.':'On te montre un mot en anglais, tu choisis la bonne traduction française.'} Les mots jamais vus et ceux que tu as ratés passent d'abord.</p><div class="panel" id="vq"></div>`;
@@ -869,6 +873,23 @@ async function essTheme(u,th,open){
     for(const n of ns){out+=essCard(it.id,d,n);nb++}}
   if(!nb)return'';
   return `<details class="grp gd" ${open?'open':''}><summary><span><b>${esc(th.h)}</b> <span class="mute small">· ${nb} notion${nb>1?'s':''}</span></span><span class="btn s go">Ouvrir</span></summary><div class="grpin gb">${out}</div></details>`}
+/* Questions types (annales classées par type, réponse retraitée) */
+async function essQT(u){
+  await loadFile('qtypes');await loadFile('ann-'+u.id);
+  const T=(SMM.qt||{})[u.id]||[];if(!T.length)return'';const A=(SMM.ann||{})[u.id]||[];
+  const cut=t=>{t=String(t).replace(/\s+\n/g,'\n').trim();return t.length>650?t.slice(0,650).replace(/\s+\S*$/,'')+' …':t};
+  const get=q=>{if(typeof q==='string'){const i=q.lastIndexOf(':');const id=q.slice(0,i),n=+q.slice(i+1);const e=A.find(x=>x.id===id);if(!e)return null;const it=e.items.filter(x=>x.t==='q')[n-1];if(!it)return null;return{a:id,lab:e.t.split(' : ')[0],n,x:it.x}}
+    return{a:'533-exam-rattrapage-2024',lab:'Rattrapage 2024',n:q.em,x:(SMM.qtEM||{})[q.em]||''}};
+  let nq=0;const cards=T.map(ty=>{const qs=ty.q.map(get).filter(Boolean);nq+=qs.length;const yrs=[...new Set(qs.map(x=>x.lab.replace(/^(Examen final|Rattrapage|Examen blanc de classe|Janvier)\s*/i,m=>m.trim()+' ')))];
+    return `<details class="grp gd" style="margin:8px 0"><summary><span><b>${esc(ty.t)}</b> <span class="mute small">· ${qs.length} question${qs.length>1?'s':''} d'annales</span></span><span class="btn s go">Ouvrir</span></summary><div class="grpin gb">
+    <p class="small" style="margin:0 0 8px"><b>Comment on te le demande :</b> ${ty.f}</p>
+    <div style="background:#fff;border:1px solid #ecd9dc;border-radius:12px;padding:12px 14px;margin:8px 0"><b style="color:var(--red)">Comment répondre :</b><ul style="margin:6px 0 0;padding-left:18px">${ty.m.map(x=>`<li style="margin:5px 0">${x}</li>`).join('')}</ul></div>
+    ${ty.r?`<div style="background:#fff;border:1px solid #ecd9dc;border-radius:12px;padding:12px 14px;margin:8px 0"><b style="color:var(--red)">Exemple :</b> ${ty.r}</div>`:''}
+    ${ty.c?`<div class="panel" style="background:var(--redbg);margin:10px 0"><b>À écrire sur ta copie :</b> ${ty.c}</div>`:''}
+    <h4 style="margin:12px 0 6px">Les questions posées</h4>
+    <ul style="margin:0;padding-left:18px">${qs.map(x=>`<li style="margin:6px 0"><a href="#${u.id}-ann-${x.a}"><b>${esc(x.lab)}</b> · question ${x.n}</a><br><span class="small">${esc(cut(x.x)).replace(/\n/g,'<br>')}</span></li>`).join('')}</ul>
+    </div></details>`}).join('');
+  return `<div class="panel" style="margin:12px 0"><h3>Questions types</h3><p class="small mute" style="margin:6px 0 0">Toutes les questions des annales de la matière (${nq}), classées par type. Pour chaque type : comment on te le demande, comment répondre, et toutes les questions déjà tombées. Clique sur une question pour voir le sujet et son corrigé complet.</p><div style="margin-top:8px">${cards}</div></div>`}
 async function vEssentiel(){
   const us=SMM.ues;const m=location.hash.match(/^#essentiel-([a-z]+)$/);if(m&&us.some(x=>x.id===m[1]))esU=m[1];
   if(!esU||!us.some(x=>x.id===esU))esU=us[0].id;
@@ -887,10 +908,12 @@ async function vEssentiel(){
   ${tombe?`<div class="panel" style="background:var(--redbg);margin:12px 0"><h3>Ce qui tombe</h3><div style="margin-top:8px">${tombe.b}</div></div>`:''}
   ${esU==='cg'?`<p class="small" style="margin:8px 0"><b>Calculs pas à pas :</b> <a href="#cg-1-fiche">coût complet, seuil, marges ›</a> · <a href="#cg-6-fiche">écarts ›</a></p>`:''}
   ${F?`<details class="grp gd"><summary><span><b>Formules à savoir</b></span><span class="btn s go">Ouvrir</span></summary><div class="grpin gb">${fgroups(F.groupes)}</div></details>`:''}
+  <div id="qtbox"></div>
   <div id="esth"><p class="mute small">Chargement…</p></div>
   ${piege?`<details class="grp gd"><summary><span><b>${esc(piege.h)}</b></span><span class="btn s go">Ouvrir</span></summary><div class="grpin gb">${piege.b}</div></details>`:''}`;
   app.querySelectorAll('[data-es]').forEach(b=>b.onclick=()=>{esU=b.dataset.es;history.replaceState(null,'','#essentiel-'+esU);vEssentiel()});
   math(app);
+  essQT(u).then(h=>{const b=document.getElementById('qtbox');if(b&&esU===u.id&&h){b.innerHTML=h;math(b)}});
   const box=document.getElementById('esth');let out='';let k=0;
   for(const th of themes){out+=await essTheme(u,th,k===0);k++}
   if(document.getElementById('esth')===box){box.innerHTML=out||'<p class="mute">Rien à afficher.</p>';math(box)}

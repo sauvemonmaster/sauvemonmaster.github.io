@@ -139,7 +139,64 @@ bailout|plan de sauvetage
 regulation|réglementation
 supervision|supervision
 money laundering|blanchiment d'argent
-fraud|fraude`},
+fraud|fraude
+A loan|Un prêt
+A borrower|Un emprunteur
+To apply for|Postuler, faire une demande
+An application|Une candidature, une demande
+To grant a credit|Accorder un crédit
+To turn down|Rejeter
+A deposit|Un apport, un dépôt, un acompte
+A current account|Un compte courant
+A bank statement|Un relevé bancaire
+The balance|Le solde
+Spendthrift|Dépensier(e)
+Thrifty|Économe
+Savings|Les économies
+A savings account|Un compte épargne
+To withdraw|Retirer
+A withdrawal|Un retrait
+An overdraft|Un découvert bancaire
+A bank fee|Des frais bancaires
+Bank charges|Des agios
+Instalments|Les mensualités
+Credit record|Les antécédents bancaires
+Creditworthy|Solvable, à qui l'on peut prêter
+Creditworthiness|La solvabilité
+Solvent|Solvable
+Insolvent|Insolvable
+Solvency|La solvabilité
+Seed capital|Les fonds d'amorçage
+To run into debts|S'endetter
+ATM (Automated Teller Machine)|Distributeur de billets automatique
+A share|Une action
+A shareholder|Un actionnaire
+A stake|Une participation au capital
+A stakeholder|Une partie prenante
+A bond|Une obligation
+A bondholder|Un porteur d'obligations
+Securities|Des titres
+To issue securities|Émettre des titres financiers
+A takeover|Un rachat
+A takeover bid|Une OPA
+A bid|Une offre, une enchère
+A merger|Une fusion
+Spread betting|Paris sur la marge
+Futures contract|Un marché à terme
+Hedge funds|Les fonds spéculatifs
+Leverage buyout|Le rachat d'entreprise par effet de levier
+To raise capital|Lever des capitaux
+A bubble can burst|Une bulle peut éclater
+A bull market|Un marché haussier
+A bear market|Un marché baissier
+A disclosure|Une divulgation
+A listed company|Une entreprise cotée en Bourse
+Return on investment (ROI)|Le retour sur investissement
+The yield|Le rendement
+The share price|La cote
+Initial Public Offering (IPO)|L'entrée en Bourse
+An all-time high|Un niveau élevé jamais vu avant
+An all-time low|Un niveau bas jamais vu avant`},
 {t:"Accounting and auditing : comptabilité et audit",w:`accounting|comptabilité
 bookkeeping|tenue des comptes
 bookkeeper|aide-comptable
@@ -212,7 +269,45 @@ to record|enregistrer
 to book|comptabiliser
 to write off|passer en perte
 to break even|atteindre l'équilibre
-break-even point|seuil de rentabilité`},
+break-even point|seuil de rentabilité
+The books|Les comptes
+To keep the books|Tenir les comptes
+The balance sheet|Le bilan
+The Profit and Loss (P&L)|Le compte de résultat
+The income statement|Le compte de résultat
+Management control|Le contrôle de gestion
+Management accounting|La comptabilité analytique
+An accountant|Un(e) comptable
+A chartered accountant|Un(e) expert-comptable
+A statement|Une déclaration, un relevé d'état financier
+Financial reporting|Les rapports financiers
+To disclose information|Divulguer des informations
+A scorecard|Un tableau de bord prospectif
+Inflows|Les entrées
+Outflows|Les sorties
+Fees|Les frais, une note de frais
+Payroll|La paie de tous les employés
+To report|Passer en écritures, comptabiliser
+To be in the red|Être dans le rouge
+To be in the black|Être dans le vert, être solvable
+Profits|Les bénéfices
+To make profits|Faire des bénéfices
+Profitable|Rentable
+Profitability|La rentabilité
+Net operating expenses|Les coûts d'exploitation
+Current liabilities|Le passif à court terme
+Retained profit|Le bénéfice non distribué
+Earnings per share|Le bénéfice par action
+Financial year|L'exercice
+Intangible assets|Les actifs incorporels, l'immatériel
+To run a company|Diriger une entreprise
+To chair a meeting|Siéger à une réunion
+Purchases|Les achats
+Utilities|Les charges (eau, électricité)
+Overheads|Les frais généraux
+Operating costs|Les coûts d'exploitation
+Bank reconciliation|Le rapprochement bancaire
+To match up with|Faire se correspondre`},
 {t:"Governance and CSR : gouvernance et RSE",w:`corporate governance|gouvernance d'entreprise
 board of directors|conseil d'administration
 supervisory board|conseil de surveillance
@@ -274,7 +369,71 @@ brand image|image de marque
 non-financial reporting|reporting extra-financier
 to comply with|se conformer à
 to disclose|divulguer
-to be held accountable|devoir rendre des comptes`},
+to be held accountable|devoir rendre des comptes
+At stake|En jeu
+Benefits|Les avantages
+Perks|Les avantages en nature
+PLC (Public Limited Company)|SA
+Ltd (Limited Company)|SARL
+Inc. (corporation, US)|Grande entreprise
+Sole trader|Indépendant, freelance
+A craftsman|Un artisan
+A scheme|Un plan, un programme
+Profit-sharing|L'intéressement, la participation aux bénéfices
+To contribute|Cotiser
+Contributions|Les cotisations
+Taxpayers|Les contribuables
+Sponsorship|Le partenariat, le mécénat
+Local authorities|Les municipalités
+Advisory board|Le conseil consultatif
+Oversight|Le contrôle, la surveillance
+Bargaining|La négociation
+Unionisation rate|Le taux de syndicalisation
+Shop steward|Un délégué syndical
+A union representative|Un représentant syndical
+A strike|Une grève
+To go on strike|Se mettre en grève
+Work-to-rule|La grève du zèle
+A demonstration|Une manifestation
+To attend a meeting|Assister à une réunion
+A controversy|Une polémique
+Controversial|Polémique
+Claims|Les doléances
+To expose|Dénoncer
+To have a say|Avoir son mot à dire
+Picketing|Manifester devant
+Labour unrest|Les grèves
+At a standstill|Au point mort
+In a deadlock|Dans une impasse
+A pay raise|Une augmentation de salaire
+Promotion|Une promotion
+Demotion|Un déclassement
+Appraisals|Les entretiens d'évaluation
+To dismiss|Licencier
+Dismissals|Les licenciements
+A severance package|Une indemnité de licenciement
+A golden parachute|Un parachute doré
+To apply for a job|Postuler
+An applicant|Un(e) candidat(e)
+A position|Un poste
+An assignment|Une mission
+A reassignment|Une réaffectation
+A job interview|Un entretien d'embauche
+To hire|Embaucher
+A hire|Une nouvelle recrue
+To appoint someone to a position|Nommer quelqu'un à un poste
+An appointment|Une nomination
+Senior executives|Les cadres dirigeants
+The head count|L'effectif
+The parent company|La maison mère
+The headquarters|Le siège social
+A hub|Une plaque tournante
+A subcontractor|Un sous-traitant, un prestataire
+To outsource|Externaliser
+A subsidiary|Une filiale
+A branch|Une succursale
+A public procurement|Un marché public
+A tender|Une offre`},
 {t:"Facts you should know : économie et médias",w:`gross domestic product|produit intérieur brut
 growth|croissance
 economic growth|croissance économique
